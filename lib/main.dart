@@ -1,12 +1,11 @@
 import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/material.dart';
-
 import 'firebase_options.dart';
 import 'screens/home_screen.dart';
+import 'screens/register_screen.dart';
+import 'package:flutter/material.dart';
 import 'screens/level_interest_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/onboarding_screen.dart';
-import 'screens/register_screen.dart';
 import 'screens/settings_screen.dart';
 import 'theme/app_theme.dart';
 
@@ -32,7 +31,8 @@ class MyApp extends StatelessWidget {
       routes: {
         '/login': (_) => const LoginScreen(),
         '/home': (_) => const HomeScreen(),
-        '/register': (_) => RegisterScreen(),
+        '/register': (_) =>  RegisterScreen(),
+
         '/forgot': (_) => const Scaffold(
           body: Center(child: Text('Forgot password')),
         ),

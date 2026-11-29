@@ -1,25 +1,33 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../services/auth_service.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../utils/google_auth_flow.dart';
 import '../widgets/app_text_field.dart';
 import '../widgets/primary_button.dart';
 
-/// S02 - Login. UI only: no backend yet (Sprint 2).
+/// S02 - Login. Email login and Google sign-in use Firebase Auth via AuthService.
 /// Stories: US02 (email login), US03 (Google). Figma: 390 x 957, padding 16.
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key});
+  final AuthService? authService;
+
+  const LoginScreen({super.key, this.authService});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  late final AuthService _authService = widget.authService ?? AuthService();
   final _formKey = GlobalKey<FormState>();
   final _emailCtrl = TextEditingController();
   final _passwordCtrl = TextEditingController();
   bool _hidePassword = true;
   bool _cacheSession = true;
+  bool _isGoogleLoading = false;
   String? _loginError; // shown for a wrong password, email stays filled in (US02)
+  bool _loading = false;
 
   @override
   void dispose() {
@@ -38,12 +46,64 @@ class _LoginScreenState extends State<LoginScreen> {
   String? _validatePassword(String? v) =>
       (v == null || v.isEmpty) ? 'Enter your password' : null;
 
-  void _onLogin() {
+  /// Turns a Firebase login error into a message a user understands.
+  String _loginMessage(Object error) {
+    if (error is FirebaseAuthException) {
+      switch (error.code) {
+        case 'invalid-email':
+          return 'Please enter a valid email address.';
+        case 'user-not-found':
+        case 'wrong-password':
+        case 'invalid-credential':
+          return 'Email or password is incorrect.';
+        case 'user-disabled':
+          return 'This account has been disabled.';
+        case 'too-many-requests':
+          return 'Too many attempts. Please wait a moment and try again.';
+        case 'network-request-failed':
+          return 'No internet connection. Please try again.';
+        default:
+          return 'Login failed (${error.code}). Please try again.';
+      }
+    }
+    return 'Something went wrong. Please try again.';
+  }
+
+  Future<void> _onLogin() async {
+    if (_loading) return;
     setState(() => _loginError = null);
     if (!_formKey.currentState!.validate()) return;
-    // TODO(Sprint 2): call the real login. For now this is a fake success.
-    // To demo the wrong-password message, set: _loginError = 'Wrong email or password';
-    Navigator.pushReplacementNamed(context, '/home');
+
+    setState(() => _loading = true);
+    try {
+      await _authService.signInWithEmailAndPassword(
+        _emailCtrl.text.trim(),
+        _passwordCtrl.text,
+      );
+      if (!mounted) return;
+      Navigator.pushReplacementNamed(context, '/home');
+    } catch (e) {
+      if (!mounted) return;
+      // The email stays filled in; only the error message appears (US02).
+      setState(() => _loginError = _loginMessage(e));
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  Future<void> _handleGoogleSignIn() async {
+    if (_isGoogleLoading) return;
+    setState(() => _isGoogleLoading = true);
+    try {
+      await runGoogleSignInFlow(
+        context: context,
+        authService: _authService,
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _isGoogleLoading = false);
+      }
+    }
   }
 
   void _todo(String what) => ScaffoldMessenger.of(context)
@@ -227,22 +287,28 @@ class _LoginScreenState extends State<LoginScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Row(
-                        children: [
-                          const Icon(Icons.shield_outlined, size: 14, color: AppColors.white),
-                          const SizedBox(width: 4),
-                          Text(
-                            'Khumbu & Annapurna Topo Packs Loaded',
-                            style: AppText.style(
-                              size: 11,
-                              weight: FontWeight.w500,
-                              color: AppColors.white,
-                              letterSpacing: 0.275,
-                              lineHeightPx: 16,
+                      Expanded(
+                        child: Row(
+                          children: [
+                            const Icon(Icons.shield_outlined, size: 14, color: AppColors.white),
+                            const SizedBox(width: 4),
+                            Flexible(
+                              child: Text(
+                                'Khumbu & Annapurna Topo Packs Loaded',
+                                overflow: TextOverflow.ellipsis,
+                                style: AppText.style(
+                                  size: 11,
+                                  weight: FontWeight.w500,
+                                  color: AppColors.white,
+                                  letterSpacing: 0.275,
+                                  lineHeightPx: 16,
+                                ),
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
+                      const SizedBox(width: 8),
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                         decoration: BoxDecoration(
@@ -346,14 +412,16 @@ class _LoginScreenState extends State<LoginScreen> {
                         : null,
                   ),
                   const SizedBox(width: 8),
-                  Text(
-                    'Cache offline session for 30 days',
-                    style: AppText.style(
-                      size: 14,
-                      weight: FontWeight.w400,
-                      color: AppColors.textBody,
-                      letterSpacing: 0.25,
-                      lineHeightPx: 20,
+                  Expanded(
+                    child: Text(
+                      'Cache offline session for 30 days',
+                      style: AppText.style(
+                        size: 14,
+                        weight: FontWeight.w400,
+                        color: AppColors.textBody,
+                        letterSpacing: 0.25,
+                        lineHeightPx: 20,
+                      ),
                     ),
                   ),
                 ],
@@ -364,7 +432,7 @@ class _LoginScreenState extends State<LoginScreen> {
           Padding(
             padding: const EdgeInsets.only(top: 4),
             child: PrimaryButton(
-              label: 'Log In to Trail Pass',
+              label: _loading ? 'Logging in...' : 'Log In to Trail Pass',
               trailingIcon: Icons.arrow_forward,
               onPressed: _onLogin,
             ),
@@ -408,7 +476,8 @@ class _LoginScreenState extends State<LoginScreen> {
           icon: const Text('G',
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: Color(0xFF4285F4))),
           label: 'Continue with Google',
-          onPressed: () => _todo('Google sign-in'),
+          isLoading: _isGoogleLoading,
+          onPressed: _isGoogleLoading ? null : _handleGoogleSignIn,
         ),
         const SizedBox(height: 8),
         SocialButton(
@@ -428,8 +497,11 @@ class _LoginScreenState extends State<LoginScreen> {
       padding: const EdgeInsets.only(top: 24),
       child: Column(
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+          Wrap(
+            alignment: WrapAlignment.center,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 4,
+            runSpacing: 4,
             children: [
               Text(
                 'New to the backcountry?',
@@ -441,7 +513,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   lineHeightPx: 20,
                 ),
               ),
-              const SizedBox(width: 4),
               InkWell(
                 onTap: () => Navigator.pushNamed(context, '/register'),
                 child: Text(
