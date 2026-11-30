@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../services/app_language.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import '../widgets/app_bottom_nav.dart';
@@ -26,7 +27,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _telemetry = false;
   int _unitIndex = 0; // 0 = Metric, 1 = Imperial
   int _navIndex = 4; // Profile
-  String _selectedLanguage = 'English (US)';
+  String get _selectedLanguage => AppLanguage.current(context);
   String _visibilityState = 'Public to Himalayan Community';
   String _selectedDatum = 'WGS 84 / Survey of Nepal Grid';
   String _checkInTime = '17:30';
@@ -34,6 +35,157 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   static const _chevron =
       Icon(Icons.chevron_right, size: 22, color: AppColors.outline);
+
+  static final Map<String, Map<String, String>> _localizedStrings = {
+    'English (US)': {
+      'pageTitle': 'Settings',
+      'pageSubtitle': 'Preferences & Expedition Account',
+      'safetyTitle': 'Safety & Emergency Protocol',
+      'priority': 'Priority 1',
+      'emergencyContacts': 'Emergency Contacts',
+      'emergencyCaption': 'Alerted on SOS dispatch & missed check-ins',
+      'satellitePairing': 'Satellite Device Pairing',
+      'satelliteCaption': 'ANT+ & Bluetooth telemetry bridge active',
+      'overdueCheckIn': 'Overdue Check-in Window',
+      'overdueCaption': 'Auto-flags safety contacts after +45 min',
+      'privacyTitle': 'Privacy & Beacon Visibility',
+      'liveLocation': 'Live Location Sharing',
+      'liveLocationDesc':
+          'Share live breadcrumb trail during active expeditions with expedition party & safety contacts',
+      'profileVisibility': 'Profile & Trail Visibility',
+      'profileVisibilityCap':
+          'Ascents and field reviews visible to vetted mountaineers',
+      'hideCampGeofence': 'Hide Camp & Lodging Geofence',
+      'hideCampDesc':
+          'Automatically conceal start/finish locations within 500m of personal lodgings & basecamps',
+      'telemetryTitle': 'Diagnostic Field Telemetry',
+      'telemetryDesc':
+          'Anonymous barometric drift & battery drain sharing for Himalayan terrain algorithm updates',
+      'preferencesTitle': 'App & Regional Preferences',
+      'languageTitle': 'Language & Dialect',
+      'languageCap': 'English / नेपाली / Sherpa / Tibetan support',
+      'unitsTitle': 'Units of Measurement',
+      'datumTitle': 'Geodetic & Altitude Datum',
+      'datumCaption': 'Calibrated for Sagarmatha / Everest survey 8848.86m',
+      'offlineStorage': 'Offline Topo Map Storage',
+      'offlineStorageCap': 'Available without cellular or satellite uplink',
+      'cloudSync': 'Cloud Sync & Tile Cache',
+      'clearTiles': 'Clear Tiles',
+      'logout': 'Log Out of Yak & Trail',
+      'manageAccount': 'Manage Account & Credentials',
+      'manageSubtitle': 'Password, multi-factor & rescue ID',
+    },
+    'Nepali (नेपाल)': {
+      'pageTitle': 'सेटिङ्हरू',
+      'pageSubtitle': 'प्राथमिकताहरू र पदयात्रा खाता',
+      'safetyTitle': 'सुरक्षा र आपतकालीन प्रोटोकल',
+      'priority': 'प्राथमिकता १',
+      'emergencyContacts': 'आपतकालीन सम्पर्कहरू',
+      'emergencyCaption': 'एसओएस प्रेषण र चेक-इनमा चेतावनी दिइन्छ',
+      'satellitePairing': 'स्याटेलाइट उपकरण जोडी (Garmin inReach)',
+      'satelliteCaption': 'ANT+ र ब्लुटुथ टेलिमेट्री ब्रिज सक्रिय छ',
+      'overdueCheckIn': 'समयनाघेको चेक-इन विन्डो',
+      'overdueCaption': '+४५ मिनेट पछि सुरक्षा सम्पर्कहरूलाई सूचित गर्छ',
+      'privacyTitle': 'गोपनीयता र बीकन दृश्यता',
+      'liveLocation': 'प्रत्यक्ष स्थान साझेदारी (Live Location)',
+      'liveLocationDesc': 'सक्रिय पदयात्रामा प्रत्यक्ष मार्ग ट्रेल साझा गर्नुहोस्',
+      'profileVisibility': 'प्रोफाइल र ट्रेल दृश्यता',
+      'profileVisibilityCap':
+          'आरोहण र क्षेत्र समीक्षाहरू हिमाली पर्वतारोहीहरूलाई दृश्यमान छ',
+      'hideCampGeofence': 'क्याम्प र बसोबास जिओफेन्स लुकाउनुहोस्',
+      'hideCampDesc': '५०० मिटर भित्रका स्थानहरू स्वतः लुकाउनुहोस्',
+      'telemetryTitle': 'निदान क्षेत्र टेलिमेट्री',
+      'telemetryDesc':
+          'हिमाली भूभाग एल्गोरिथ्म अद्यावधिकहरूको लागि अज्ञात डेटा साझेदारी',
+      'preferencesTitle': 'एप र क्षेत्रीय प्राथमिकताहरू',
+      'languageTitle': 'भाषा र बोली',
+      'languageCap': 'नेपाली (नेपाल) चयन गरिएको छ',
+      'unitsTitle': 'मापनका एकाइहरू',
+      'datumTitle': 'जियोडेटिक र उचाइ डेटम',
+      'datumCaption': 'सगरमाथा नाप ८८४८.८६ मिटरका लागि क्यालिब्रेट गरिएको',
+      'offlineStorage': 'अफलाइन टोपो नक्सा भण्डारण',
+      'offlineStorageCap': 'सेलुलर वा स्याटेलाइट बिना उपलब्ध छ',
+      'cloudSync': 'क्लाउड सिङ्क र नक्सा क्यास',
+      'clearTiles': 'क्यास सफा गर्नुहोस्',
+      'logout': 'याक एण्ड ट्रेलबाट लग आउट गर्नुहोस्',
+      'manageAccount': 'खाता र परिचयपत्र प्रबन्ध गर्नुहोस्',
+      'manageSubtitle': 'पासवर्ड, दुई-कारकीय प्रमाणीकरण र उद्धार आईडी',
+    },
+    'Sherpa (Sharwa / ཤར་པའི་སྐད)': {
+      'pageTitle': 'सेटिङ (ཤར་པའི་སྐད)',
+      'pageSubtitle': 'ला रिजेन र टाङपो खाता',
+      'safetyTitle': 'सुरक्षा र आपतकालीन व्यवस्था (སྲུང་སྐྱོབ)',
+      'priority': 'प्राथमिकता १',
+      'emergencyContacts': 'रोमसार आपतकालीन सम्पर्क (རོགས་རམ)',
+      'emergencyCaption': 'SOS चेतावनी र चेक-इन ढिलाइमा सन्देश',
+      'satellitePairing': 'स्याटेलाइट डिभाइस जोडी (Garmin inReach)',
+      'satelliteCaption': 'ANT+ र ब्लुटुथ टेलिमेट्री ब्रिज सक्रिय छ',
+      'overdueCheckIn': 'चेक-इन समय सीमा (Sunset Buffer)',
+      'overdueCaption': '+४५ मिनेटपछि शेर्पा उद्धार टोलीलाई सन्देश',
+      'privacyTitle': 'गोपनीयता र बीकन (གསང་བ)',
+      'liveLocation': 'लाइभ लोकेशन सेयरिङ (Live Trail)',
+      'liveLocationDesc': 'हिमाल यात्रामा साथीहरूसँग प्रत्यक्ष बाटो सेयर',
+      'profileVisibility': 'हिमाली प्रोफाइल र ट्रेल दृश्यता',
+      'profileVisibilityCap': 'शेर्पा पर्वतारोही र गाइडहरूका लागि दृश्यमान',
+      'hideCampGeofence': 'बेस्क्याम्प र क्याम्प क्षेत्र गोप्य राख्नुहोस्',
+      'hideCampDesc': '५०० मिटरको दायरा भित्रको क्याम्प लुकाउने',
+      'telemetryTitle': 'हिमाली टेरेन टेलिमेट्री डाटाहरू',
+      'telemetryDesc': 'अज्ञात ब्याट्री र उचाइ टेलिमेट्री सेयरिङ',
+      'preferencesTitle': 'रीजनल र एप प्रिफरेन्स (Preference)',
+      'languageTitle': 'शेर्पा र क्षेत्रीय भाषा (ཤར་པའི་སྐད)',
+      'languageCap': 'ཤར་པའི་སྐད (Sherpa Dialect) Active',
+      'unitsTitle': 'उचाइ र दूरी एकाइ (Metric/Imperial)',
+      'datumTitle': 'सगरमाथा सर्भे डेटम (WGS 84 / Survey Grid)',
+      'datumCaption': 'जोमोलाङ्मा / सगरमाथा नाप ८८४८.८६m क्यालिब्रेटेड',
+      'offlineStorage': 'अफलाइन तोपो म्याप (Khumbu & Annapurna)',
+      'offlineStorageCap': 'नेटवर्क बिना नै प्रयोग गर्न सकिने',
+      'cloudSync': 'क्लाउड सिंक र म्याप क्यास',
+      'clearTiles': 'क्यास मेट्नुहोस्',
+      'logout': 'याक एण्ड ट्रेलबाट लग आउट गर्नुहोस् (Log Out)',
+      'manageAccount': 'शेर्पा प्रोफाइल र एकाउन्ट म्यानेज',
+      'manageSubtitle': 'पासवर्ड, सेक्युरिटी र उद्धार आईडी',
+    },
+    'Tibetan (Bod Skad / བོད་སྐད)': {
+      'pageTitle': 'སྒྲིག་བཀོད། (Settings)',
+      'pageSubtitle': 'ཁྱད་ཆོས་དང་གངས་རིའི་ཐོ་ཡིག',
+      'safetyTitle': 'ཉེན་རྟོག་དང་མྱུར་སྐྱོབ་ལམ་སྲོལ།',
+      'priority': 'གཙོ་གནད། ༡',
+      'emergencyContacts': 'མྱུར་སྐྱོབ་འབྲེལ་བ་པོ། (Emergency Contacts)',
+      'emergencyCaption': 'SOS བརྡ་རྟགས་གཏོང་སྐབས་འབྲེལ་བ་བྱེད་པ།',
+      'satellitePairing': 'གནམ་སྐར་འཕྲུལ་ཆས་སྦྲེལ་མཐུད།',
+      'satelliteCaption': 'ANT+ དང་ Bluetooth སྦྲེལ་མཐུད་ཡོད།',
+      'overdueCheckIn': 'དུས་ཚོད་བརྒལ་བའི་ཞིབ་བཤེར།',
+      'overdueCaption': 'སྐར་མ་ ༤༥ རྗེས་སུ་རང་འགུལ་གྱིས་བརྡ་གཏོང་བ།',
+      'privacyTitle': 'གསང་དོན་དང་མངོན་གསལ།',
+      'liveLocation': 'གནས་ཡུལ་དངོས་མཉམ་སྤྱོད།',
+      'liveLocationDesc': 'གངས་རི་འཛེགས་སྐབས་ལམ་རྟགས་མཉམ་སྤྱོད།',
+      'profileVisibility': 'གངས་རི་འཛེགས་མཁན་གྱི་མངོན་གསལ།',
+      'profileVisibilityCap': 'གངས་རི་འཛེགས་མཁན་ལ་མཐོང་ཐུབ།',
+      'hideCampGeofence': 'སྒར་ས་གསང་བ་བྱེད་པ།',
+      'hideCampDesc': 'མི་ཊར་ ༥༠༠  ནང་ཁུལ་སྒར་ས་གསང་བ་བྱེད་པ།',
+      'telemetryTitle': 'ས་ཁྲའི་གཞི་གྲངས་རྒྱུད་རིམ།',
+      'telemetryDesc': 'གངས་རིའི་ས་ཁྲ་སྒྲིག་བཟོའི་གཞི་གྲངས།',
+      'preferencesTitle': 'ཉེར་ spy དང་ས་ཁུལ་དགའ་མོས།',
+      'languageTitle': 'སྐད་རིགས་དང་ཡུལ་སྐད། (བོད་སྐད)',
+      'languageCap': 'བོད་སྐད (Tibetan) Active',
+      'unitsTitle': 'འཇལ་བྱེད་ཚད་གཞི། (Metric / Imperial)',
+      'datumTitle': 'ཇོ་མོ་གླང་མའི་མཐོ་ཚད་ཚད་གཞི།',
+      'datumCaption': 'ཇོ་མོ་གླང་མའི་མཐོ་ཚད་ ༨༨༤༨.༨༦m',
+      'offlineStorage': 'དྲ་མེད་ས་ཁྲ་ཉར་ཚགས།',
+      'offlineStorageCap': 'དྲ་རྒྱ་མེད་པར་སྤྱོད་ཐུབ།',
+      'cloudSync': 'སྤྲིན་ཚགས་མཉམ་བྱུང་།',
+      'clearTiles': 'གཞི་གྲངས་གཙང་མ།',
+      'logout': 'ཕྱིར་ཐོན། (Log Out)',
+      'manageAccount': 'ཐོ་ཡིག་བལྟ་སྐྱོང་།',
+      'manageSubtitle': 'གསང་ཚིག་དང་མྱུར་སྐྱོབ་ངོ་རྟགས།',
+    },
+  };
+
+  String _t(String key) {
+    final langMap = _localizedStrings[_selectedLanguage] ??
+        _localizedStrings['English (US)']!;
+    return langMap[key] ?? _localizedStrings['English (US)']![key] ?? key;
+  }
 
   void _showSnackBar(String message) {
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
@@ -57,9 +209,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
         children: [
-          const _PageHeader(),
+          _PageHeader(
+            title: _t('pageTitle'),
+            subtitle: _t('pageSubtitle'),
+          ),
           const SizedBox(height: 20),
           _AccountSummaryCard(
+            manageTitle: _t('manageAccount'),
+            manageSubtitle: _t('manageSubtitle'),
             onManageAccount: () => _showManageAccountDialog(context),
           ),
           const SizedBox(height: 20),
@@ -70,14 +227,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
           _preferencesSection(),
           const SizedBox(height: 20),
           _CloudSyncCard(
+            title: _t('cloudSync'),
+            clearLabel: _t('clearTiles'),
             tilesCleared: _tilesCleared,
             onClearTiles: () {
               setState(() => _tilesCleared = true);
-              _showSnackBar('Offline topo tile cache cleared (2.4 GB freed)');
+              _showSnackBar('${_t('cloudSync')}: Cleared 2.4 GB');
             },
           ),
           const SizedBox(height: 28),
           _LogoutButton(
+            label: _t('logout'),
             onLogout: () => _showLogoutDialog(context),
           ),
           const SizedBox(height: 12),
@@ -95,9 +255,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
         SectionHeader(
           icon: Icons.wb_twilight,
           iconColor: AppColors.rust,
-          title: 'Safety & Emergency Protocol',
+          title: _t('safetyTitle'),
           trailing: Text(
-            'Priority 1',
+            _t('priority'),
             style: AppTextStyles.chip.copyWith(color: AppColors.priority),
           ),
         ),
@@ -109,7 +269,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               icon: Icons.contact_emergency_outlined,
               iconColor: AppColors.error,
               iconBackground: AppColors.errorContainer,
-              title: 'Emergency Contacts',
+              title: _t('emergencyContacts'),
               titleExtra: const PillBadge(
                 text: '3 Active',
                 background: AppColors.divider,
@@ -118,7 +278,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
               description: 'Maya Sharma, HRA Responders,…',
               descriptionStyle: AppTextStyles.body14,
-              caption: 'Alerted on SOS dispatch & missed check-ins',
+              caption: _t('emergencyCaption'),
               trailing: _chevron,
               onTap: () => _showEmergencyContactsSheet(context),
             ),
@@ -126,7 +286,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               icon: Icons.satellite_alt,
               iconColor: Colors.white,
               iconBackground: AppColors.primary,
-              title: 'Satellite Device Pairing',
+              title: _t('satellitePairing'),
               titleExtra: Container(
                 width: 8,
                 height: 8,
@@ -137,7 +297,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
               highlight: 'Garmin inReach Mini 2 (Linked)',
               highlightColor: AppColors.secondary,
-              caption: 'ANT+ & Bluetooth telemetry bridge active',
+              caption: _t('satelliteCaption'),
               trailing: SmallButton(
                 label: 'Configure',
                 onPressed: () => _showSatelliteDialog(context),
@@ -146,9 +306,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
             SettingsTile(
               icon: Icons.schedule,
               iconColor: AppColors.onSurface,
-              title: 'Overdue Check-in Window',
+              title: _t('overdueCheckIn'),
               description: 'Default: $_checkInTime NPT (Teahouse Sunset Buffer)',
-              caption: 'Auto-flags safety contacts after +45 min',
+              caption: _t('overdueCaption'),
               trailing: SmallButton(
                 label: _checkInTime,
                 trailingIcon: Icons.edit,
@@ -169,18 +329,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SectionHeader(
+        SectionHeader(
           icon: Icons.shield,
-          title: 'Privacy & Beacon Visibility',
+          title: _t('privacyTitle'),
         ),
         const SizedBox(height: 8),
         SettingsCard(
           children: [
             SettingsTile(
               icon: Icons.my_location,
-              title: 'Live Location Sharing',
-              description:
-                  'Share live breadcrumb trail during active expeditions with expedition party & safety contacts',
+              title: _t('liveLocation'),
+              description: _t('liveLocationDesc'),
               trailing: AppToggle(
                 value: _liveLocation,
                 onChanged: (v) {
@@ -199,19 +358,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             SettingsTile(
               icon: Icons.visibility_outlined,
-              title: 'Profile & Trail Visibility',
+              title: _t('profileVisibility'),
               highlight: _visibilityState,
-              caption:
-                  'Ascents and field reviews visible to vetted mountaineers',
+              caption: _t('profileVisibilityCap'),
               trailing: const Icon(Icons.unfold_more,
                   size: 20, color: AppColors.outline),
               onTap: () => _showVisibilitySheet(context),
             ),
             SettingsTile(
               icon: Icons.grid_4x4,
-              title: 'Hide Camp & Lodging Geofence',
-              description:
-                  'Automatically conceal start/finish locations within 500m of personal lodgings & basecamps',
+              title: _t('hideCampGeofence'),
+              description: _t('hideCampDesc'),
               trailing: AppToggle(
                 value: _hideGeofence,
                 onChanged: (v) {
@@ -231,9 +388,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
             SettingsTile(
               icon: Icons.analytics_outlined,
               iconColor: AppColors.onSurfaceVariant,
-              title: 'Diagnostic Field Telemetry',
-              description:
-                  'Anonymous barometric drift & battery drain sharing for Himalayan terrain algorithm updates',
+              title: _t('telemetryTitle'),
+              description: _t('telemetryDesc'),
               trailing: AppToggle(
                 value: _telemetry,
                 onChanged: (v) {
@@ -261,24 +417,24 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SectionHeader(
+        SectionHeader(
           icon: Icons.tune,
-          title: 'App & Regional Preferences',
+          title: _t('preferencesTitle'),
         ),
         const SizedBox(height: 8),
         SettingsCard(
           children: [
             SettingsTile(
               icon: Icons.translate,
-              title: 'Language & Dialect',
+              title: _t('languageTitle'),
               highlight: _selectedLanguage,
-              caption: 'अंग्रेजी / नेपाली (नेपाल) • Sherpa & Tibetan support',
+              caption: _t('languageCap'),
               trailing: _chevron,
               onTap: () => _showLanguageSheet(context),
             ),
             SettingsTile(
               icon: Icons.straighten,
-              title: 'Units of Measurement',
+              title: _t('unitsTitle'),
               description: _unitIndex == 0
                   ? 'Meters, Kilometers, Celsius (°C)'
                   : 'Feet, Miles, Fahrenheit (°F)',
@@ -294,22 +450,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             SettingsTile(
               icon: Icons.terrain,
-              title: 'Geodetic & Altitude Datum',
+              title: _t('datumTitle'),
               highlight: _selectedDatum,
               highlightColor: AppColors.onSurfaceVariant,
-              caption: 'Calibrated for Sagarmatha / Everest survey 8848.86m',
+              caption: _t('datumCaption'),
               trailing: const Icon(Icons.tune,
                   size: 20, color: AppColors.outline),
               onTap: () => _showDatumSheet(context),
             ),
             SettingsTile(
               icon: Icons.download_for_offline_outlined,
-              title: 'Offline Topo Map Storage',
+              title: _t('offlineStorage'),
               highlight: _tilesCleared
                   ? 'Cache Empty • 0.0 GB Cached'
                   : '2.4 GB Cached • Khumbu & Annapurna',
               highlightColor: AppColors.secondary,
-              caption: 'Available without cellular or satellite uplink',
+              caption: _t('offlineStorageCap'),
               trailing: SmallButton(
                 label: 'Manage',
                 onPressed: () => _showOfflineStorageDialog(context),
@@ -458,17 +614,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 style: AppTextStyles.pageTitle),
           ),
           for (final opt in options)
-            RadioListTile<String>(
-              value: opt,
-              groupValue: _visibilityState,
+            ListTile(
               title: Text(opt),
-              activeColor: AppColors.primary,
-              onChanged: (val) {
-                if (val != null) {
-                  setState(() => _visibilityState = val);
-                  Navigator.pop(ctx);
-                  _showSnackBar('Visibility updated: $val');
-                }
+              trailing: _visibilityState == opt
+                  ? const Icon(Icons.check_circle, color: AppColors.primary)
+                  : const Icon(Icons.radio_button_unchecked,
+                      color: AppColors.outline),
+              onTap: () {
+                setState(() => _visibilityState = opt);
+                Navigator.pop(ctx);
+                _showSnackBar('Visibility updated: $opt');
               },
             ),
           const SizedBox(height: 12),
@@ -481,8 +636,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final languages = [
       'English (US)',
       'Nepali (नेपाल)',
-      'Sherpa (Sharwa)',
-      'Tibetan (Bod Skad)',
+      'Sherpa (Sharwa / ཤར་པའི་སྐད)',
+      'Tibetan (Bod Skad / བོད་སྐད)',
     ];
     showModalBottomSheet(
       context: context,
@@ -499,17 +654,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 style: AppTextStyles.pageTitle),
           ),
           for (final lang in languages)
-            RadioListTile<String>(
-              value: lang,
-              groupValue: _selectedLanguage,
-              title: Text(lang),
-              activeColor: AppColors.primary,
-              onChanged: (val) {
-                if (val != null) {
-                  setState(() => _selectedLanguage = val);
-                  Navigator.pop(ctx);
-                  _showSnackBar('Language set to $val');
-                }
+            ListTile(
+              title: Text(lang,
+                  style: const TextStyle(fontWeight: FontWeight.w600)),
+              trailing: _selectedLanguage == lang
+                  ? const Icon(Icons.check_circle, color: AppColors.primary)
+                  : const Icon(Icons.radio_button_unchecked,
+                      color: AppColors.outline),
+              onTap: () {
+                AppLanguage.setLanguage(context, lang);
+                Navigator.pop(ctx);
+                _showSnackBar('Language set to $lang');
               },
             ),
           const SizedBox(height: 12),
@@ -539,17 +694,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 style: AppTextStyles.pageTitle),
           ),
           for (final datum in datums)
-            RadioListTile<String>(
-              value: datum,
-              groupValue: _selectedDatum,
+            ListTile(
               title: Text(datum),
-              activeColor: AppColors.primary,
-              onChanged: (val) {
-                if (val != null) {
-                  setState(() => _selectedDatum = val);
-                  Navigator.pop(ctx);
-                  _showSnackBar('Datum updated: $val');
-                }
+              trailing: _selectedDatum == datum
+                  ? const Icon(Icons.check_circle, color: AppColors.primary)
+                  : const Icon(Icons.radio_button_unchecked,
+                      color: AppColors.outline),
+              onTap: () {
+                setState(() => _selectedDatum = datum);
+                Navigator.pop(ctx);
+                _showSnackBar('Datum updated: $datum');
               },
             ),
           const SizedBox(height: 12),
@@ -619,10 +773,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
               title: Text('Himalayan Rescue ID'),
               subtitle: Text('HRA-NEP-8848-2024'),
             ),
-            const ListTile(
-              leading: Icon(Icons.security),
-              title: Text('Two-Factor Authentication'),
-              subtitle: Text('Active (SMS & Authenticator)'),
+            ListTile(
+              leading: const Icon(Icons.tune),
+              title: const Text('Trail Profile & Interests'),
+              subtitle: const Text('Experience levels & activity preferences'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () {
+                Navigator.pop(ctx);
+                Navigator.pushNamed(context, '/edit-profile');
+              },
             ),
             const SizedBox(height: 12),
           ],
@@ -665,7 +824,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
 /// Back button + "Settings" title + version pill.
 class _PageHeader extends StatelessWidget {
-  const _PageHeader();
+  const _PageHeader({required this.title, required this.subtitle});
+
+  final String title;
+  final String subtitle;
 
   @override
   Widget build(BuildContext context) {
@@ -692,9 +854,8 @@ class _PageHeader extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Settings', style: AppTextStyles.pageTitle),
-              Text('Preferences & Expedition Account',
-                  style: AppTextStyles.labelSmall),
+              Text(title, style: AppTextStyles.pageTitle),
+              Text(subtitle, style: AppTextStyles.labelSmall),
             ],
           ),
         ),
@@ -712,8 +873,14 @@ class _PageHeader extends StatelessWidget {
 
 /// Profile photo, name, badges and "Manage Account" link.
 class _AccountSummaryCard extends StatelessWidget {
-  const _AccountSummaryCard({required this.onManageAccount});
+  const _AccountSummaryCard({
+    required this.manageTitle,
+    required this.manageSubtitle,
+    required this.onManageAccount,
+  });
 
+  final String manageTitle;
+  final String manageSubtitle;
   final VoidCallback onManageAccount;
 
   @override
@@ -825,10 +992,8 @@ class _AccountSummaryCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Manage Account & Credentials',
-                          style: AppTextStyles.linkTitle),
-                      Text('Password, multi-factor & rescue ID',
-                          style: AppTextStyles.labelSmall),
+                      Text(manageTitle, style: AppTextStyles.linkTitle),
+                      Text(manageSubtitle, style: AppTextStyles.labelSmall),
                     ],
                   ),
                 ),
@@ -846,10 +1011,14 @@ class _AccountSummaryCard extends StatelessWidget {
 /// Grey card at the bottom: "Cloud Sync & Tile Cache".
 class _CloudSyncCard extends StatelessWidget {
   const _CloudSyncCard({
+    required this.title,
+    required this.clearLabel,
     required this.tilesCleared,
     required this.onClearTiles,
   });
 
+  final String title;
+  final String clearLabel;
   final bool tilesCleared;
   final VoidCallback onClearTiles;
 
@@ -872,7 +1041,7 @@ class _CloudSyncCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Cloud Sync & Tile Cache', style: AppTextStyles.cardTitle),
+                Text(title, style: AppTextStyles.cardTitle),
                 Text(
                     tilesCleared
                         ? 'Cache cleared • 0.0 GB queued'
@@ -883,7 +1052,7 @@ class _CloudSyncCard extends StatelessWidget {
           ),
           const SizedBox(width: 12),
           SmallButton(
-            label: 'Clear\nTiles',
+            label: clearLabel.replaceAll(' ', '\n'),
             background: Colors.white,
             textColor: AppColors.primary,
             fontWeight: FontWeight.w600,
@@ -898,8 +1067,12 @@ class _CloudSyncCard extends StatelessWidget {
 }
 
 class _LogoutButton extends StatelessWidget {
-  const _LogoutButton({required this.onLogout});
+  const _LogoutButton({
+    required this.label,
+    required this.onLogout,
+  });
 
+  final String label;
   final VoidCallback onLogout;
 
   @override
@@ -920,7 +1093,7 @@ class _LogoutButton extends StatelessWidget {
               const Icon(Icons.logout, size: 18, color: AppColors.error),
               const SizedBox(width: 8),
               Text(
-                'Log Out of Yak & Trail',
+                label,
                 style: AppTextStyles.linkTitle.copyWith(color: AppColors.error),
               ),
             ],

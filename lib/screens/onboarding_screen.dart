@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../services/app_language.dart';
 import '../theme/app_colors.dart';
 
 /// S01 - Onboarding Welcome.
@@ -206,7 +207,7 @@ class _TitleBlock extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         Text(
-          'NEPAL BACKCOUNTRY NAVIGATION',
+          AppLanguage.tr(context, 'onboardingSubtitle'),
           textAlign: TextAlign.center,
           style: GoogleFonts.plusJakartaSans(
             fontSize: 12,
@@ -227,8 +228,7 @@ class _Subtitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Text(
-      'Explore the roof of the world — sacred alpine passes, '
-          'glacial ridges, and untouched high Himalayan valleys.',
+      AppLanguage.tr(context, 'onboardingDesc'),
       textAlign: TextAlign.center,
       style: GoogleFonts.plusJakartaSans(
         fontSize: 14,
@@ -327,7 +327,7 @@ class _SheetCard extends StatelessWidget {
           const SizedBox(height: 16),
           const _TrustTiles(),
           const SizedBox(height: 20),
-          _StartButton(onTap: () => Navigator.pushNamed(context, '/login')),
+          _StartButton(onTap: () => Navigator.pushNamed(context, '/home')),
           const SizedBox(height: 16),
           _TrailPassButton(
               onTap: () => Navigator.pushNamed(context, '/login')),
@@ -547,7 +547,7 @@ class _StartButton extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Start Expedition',
+                    AppLanguage.tr(context, 'startExpedition'),
                     style: GoogleFonts.plusJakartaSans(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
@@ -599,7 +599,7 @@ class _TrailPassButton extends StatelessWidget {
                   size: 16, color: Color(0xFF023616)),
               const SizedBox(width: 8),
               Text(
-                'I already have a Trail Pass',
+                AppLanguage.tr(context, 'alreadyHavePass'),
                 style: GoogleFonts.plusJakartaSans(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,

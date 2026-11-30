@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../services/app_language.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import '../widgets/app_bottom_nav.dart';
@@ -121,7 +122,7 @@ class _HomeScreenState extends State<HomeScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Namaste, Pemba! 🙏',
+                AppLanguage.tr(context, 'homeWelcome'),
                 style: AppTextStyles.pageTitle.copyWith(color: Colors.white),
               ),
               InkWell(
@@ -133,13 +134,13 @@ class _HomeScreenState extends State<HomeScreen> {
                     color: Colors.white.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: const Row(
+                  child: Row(
                     children: [
-                      Icon(Icons.settings, size: 16, color: Colors.white),
-                      SizedBox(width: 4),
+                      const Icon(Icons.settings, size: 16, color: Colors.white),
+                      const SizedBox(width: 4),
                       Text(
-                        'Settings',
-                        style: TextStyle(
+                        AppLanguage.tr(context, 'settingsTitle'),
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
@@ -153,7 +154,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           const SizedBox(height: 6),
           Text(
-            'High-Altitude Expedition Engine Active • All saved trails synced.',
+            AppLanguage.tr(context, 'homeSubtitle'),
             style: AppTextStyles.labelSmall
                 .copyWith(color: Colors.white.withValues(alpha: 0.85)),
           ),
@@ -171,11 +172,12 @@ class _HomeScreenState extends State<HomeScreen> {
             const Icon(Icons.bookmark_outlined,
                 size: 20, color: AppColors.primary),
             const SizedBox(width: 8),
-            Text('Saved Trails', style: AppTextStyles.pageTitle),
+            Text(AppLanguage.tr(context, 'savedTrails'),
+                style: AppTextStyles.pageTitle),
           ],
         ),
         PillBadge(
-          text: '${_savedTrails.length} Saved',
+          text: AppLanguage.tr(context, 'savedBadge'),
           background: AppColors.surfaceContainer,
           textColor: AppColors.primary,
         ),
@@ -223,7 +225,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           size: 12, color: AppColors.tertiaryText),
                       const SizedBox(width: 4),
                       Text(
-                        trail.status,
+                        AppLanguage.tr(context, 'readyOffline'),
                         style: AppTextStyles.chip.copyWith(
                           fontSize: 10,
                           color: AppColors.tertiaryText,
