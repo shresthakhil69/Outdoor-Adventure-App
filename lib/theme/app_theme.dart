@@ -32,7 +32,7 @@ class AppShadows {
   ];
 }
 
-/// Theme used by develop's screens.
+/// Theme used by develop's view.
 ThemeData buildAppTheme() {
   return ThemeData(
     useMaterial3: true,
