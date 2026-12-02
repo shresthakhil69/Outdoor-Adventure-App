@@ -1,12 +1,14 @@
+import 'package:provider/provider.dart';
+import 'viewmodel/trail_view_model.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
-import 'screens/home_screen.dart';
-import 'screens/register_screen.dart';
+import 'view/home_screen.dart';
+import 'view/register_screen.dart';
 import 'package:flutter/material.dart';
-import 'screens/level_interest_screen.dart';
-import 'screens/login_screen.dart';
-import 'screens/onboarding_screen.dart';
-import 'screens/settings_screen.dart';
+import 'view/level_interest_screen.dart';
+import 'view/login_screen.dart';
+import 'view/onboarding_screen.dart';
+import 'view/settings_screen.dart';
 import 'theme/app_theme.dart';
 
 Future<void> main() async {
@@ -15,7 +17,14 @@ Future<void> main() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
   debugPrint('Firebase connected: ${Firebase.app().options.projectId}');
-  runApp(const MyApp());
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => TrailViewModel()),
+      ],
+      child: const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
