@@ -252,7 +252,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 }
 
 // ===========================================================================
-// Pieces that are only used on this screens
+// Pieces that are only used on this view
 // ===========================================================================
 
 /// Back button + "Settings" title + version pill.
