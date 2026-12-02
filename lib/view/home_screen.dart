@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 
+import '../models/trail_model.dart';
+import '../viewmodel/trail_view_model.dart';
 import '../widgets/app_bottom_nav.dart';
 import '../widgets/app_top_bar.dart';
 
 /// Home-only tokens from the S05 spec (private, so they don't clash with
-/// the shared AppColors in ../theme/app_colors.dart).
+/// the shared AppColors in ../constants/app_colors.dart).
 class _HomeColors {
   static const bg = Color(0xFFF8FAF6);
   static const surface = Color(0xFFFFFFFF);
@@ -51,8 +54,8 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  int _filter = 0;
   int _navIndex = 0; // Home
+  final _searchCtrl = TextEditingController();
 
   static const _filters = [
     (Icons.hiking, 'All Trails'),
@@ -62,20 +65,27 @@ class _HomeScreenState extends State<HomeScreen> {
     (Icons.local_cafe, 'Teahouse Routes'),
   ];
 
-  static const _trails = [
-    _Trail('Poon Hill Sunrise Trek', 'Ghorepani • Rhododendron Woods',
-        'Moderate', '4.9', '1.2k', '11.8 km', '+1,120m', '4h 30m',
-        'assets/images/poon_hill.jpg'),
-    _Trail('Phewa Lake Ridge Circuit', 'Pokhara Rim • Singletrack MTB',
-        'Intermediate', '4.8', '860', '24.5 km', '+640m', '2h 15m',
-        'assets/images/phewa_ridge.jpg'),
-    _Trail('Sarangkot Viewpoint Trail', 'Old Village Stairway • Valley Panoramas',
-        'Easy', '4.7', '2.1k', '5.2 km', '+520m', '1h 45m',
-        'assets/images/sarangkot.jpg'),
-  ];
+  @override
+  void initState() {
+    super.initState();
+    // Ask the ViewModel to load the trails once the screen is built.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final vm = context.read<TrailViewModel>();
+      if (vm.allTrails.isEmpty) vm.loadTrails();
+    });
+  }
+
+  @override
+  void dispose() {
+    _searchCtrl.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
+    final vm = context.watch<TrailViewModel>();
+    final trails = vm.visibleTrails;
     return Scaffold(
       backgroundColor: _HomeColors.bg,
       appBar: const AppTopBar(),
@@ -96,12 +106,17 @@ class _HomeScreenState extends State<HomeScreen> {
               child: _GreetingHeader(),
             ),
             const SizedBox(height: 24),
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16),
-              child: _SearchBar(),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: _SearchBar(
+                controller: _searchCtrl,
+                filtersActive: vm.hasActiveFilters,
+                onChanged: vm.setQuery,
+                onTune: () => _openFilterSheet(context),
+              ),
             ),
             const SizedBox(height: 12),
-            _buildFilters(),
+            _buildFilters(vm),
             const SizedBox(height: 24),
             const Padding(
               padding: EdgeInsets.symmetric(horizontal: 16),
@@ -114,25 +129,16 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
             const SizedBox(height: 24),
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
               child: _SectionHeader(
                 title: 'Nearby Trails',
                 caption: 'Within 35 km',
-                action: 'See all (24)',
+                action: 'See all (${trails.length})',
               ),
             ),
             const SizedBox(height: 12),
-            SizedBox(
-              height: 318,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-                itemCount: _trails.length,
-                separatorBuilder: (_, __) => const SizedBox(width: 16),
-                itemBuilder: (_, i) => _TrailCard(trail: _trails[i]),
-              ),
-            ),
+            _buildTrailList(vm, trails),
             const SizedBox(height: 24),
             const Padding(
               padding: EdgeInsets.symmetric(horizontal: 16),
@@ -199,7 +205,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildFilters() {
+  Widget _buildFilters(TrailViewModel vm) {
     return SizedBox(
       height: 48,
       child: ListView.separated(
@@ -208,10 +214,10 @@ class _HomeScreenState extends State<HomeScreen> {
         itemCount: _filters.length,
         separatorBuilder: (_, __) => const SizedBox(width: 12),
         itemBuilder: (_, i) {
-          final selected = i == _filter;
+          final selected = i == vm.category;
           final f = _filters[i];
           return GestureDetector(
-            onTap: () => setState(() => _filter = i),
+            onTap: () => vm.setCategory(i),
             child: Container(
               height: 40,
               alignment: Alignment.center,
@@ -239,6 +245,210 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           );
         },
+      ),
+    );
+  }
+
+  /// Loading / error / empty / list states for the trail carousel.
+  Widget _buildTrailList(TrailViewModel vm, List<TrailModel> trails) {
+    if (vm.loading && vm.allTrails.isEmpty) {
+      return const SizedBox(
+        height: 160,
+        child: Center(child: CircularProgressIndicator()),
+      );
+    }
+    if (vm.error != null && vm.allTrails.isEmpty) {
+      return _Message(
+        icon: Icons.cloud_off,
+        text: vm.error!,
+        buttonLabel: 'Try again',
+        onPressed: vm.loadTrails,
+      );
+    }
+    if (trails.isEmpty) {
+      return _Message(
+        icon: Icons.search_off,
+        text: 'No trails match your search.',
+        buttonLabel: 'Clear filters',
+        onPressed: () {
+          _searchCtrl.clear();
+          vm
+            ..setQuery('')
+            ..setCategory(0)
+            ..resetFilters();
+        },
+      );
+    }
+    return SizedBox(
+      height: 318,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+        itemCount: trails.length,
+        separatorBuilder: (_, __) => const SizedBox(width: 16),
+        itemBuilder: (_, i) => _TrailCard(trail: trails[i]),
+      ),
+    );
+  }
+
+  /// Bottom sheet opened by the tune button in the search bar.
+  void _openFilterSheet(BuildContext context) {
+    final vm = context.read<TrailViewModel>();
+    String? difficulty = vm.difficulty;
+    double dist = vm.maxDistanceKm;
+    double gain = vm.maxGainM;
+    double hours = vm.maxHours;
+
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: _HomeColors.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (sheetCtx) => StatefulBuilder(
+        builder: (_, setSheet) {
+          Widget slider(String label, String value, double v, double max,
+              ValueChanged<double> onChanged) =>
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(label, style: _t(13, FontWeight.w600)),
+                      Text(value,
+                          style: _t(13, FontWeight.w600,
+                              color: _HomeColors.accent)),
+                    ],
+                  ),
+                  Slider(
+                    value: v,
+                    min: 0,
+                    max: max,
+                    activeColor: _HomeColors.primary,
+                    onChanged: (x) => setSheet(() => onChanged(x)),
+                  ),
+                ],
+              );
+
+          return Padding(
+            padding: EdgeInsets.fromLTRB(
+                20, 20, 20, 20 + MediaQuery.of(sheetCtx).viewInsets.bottom),
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Filters', style: _t(20, FontWeight.w700)),
+                  const SizedBox(height: 16),
+                  Text('Difficulty', style: _t(13, FontWeight.w600)),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      for (final d in const ['Easy', 'Moderate', 'Hard'])
+                        ChoiceChip(
+                          label: Text(d),
+                          selected: difficulty == d,
+                          selectedColor: _HomeColors.mint,
+                          onSelected: (on) =>
+                              setSheet(() => difficulty = on ? d : null),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  slider(
+                    'Max distance',
+                    dist >= TrailViewModel.maxDistanceLimit
+                        ? 'Any'
+                        : '${dist.round()} km',
+                    dist,
+                    TrailViewModel.maxDistanceLimit,
+                        (x) => dist = x,
+                  ),
+                  slider(
+                    'Max elevation gain',
+                    gain >= TrailViewModel.maxGainLimit
+                        ? 'Any'
+                        : '${gain.round()} m',
+                    gain,
+                    TrailViewModel.maxGainLimit,
+                        (x) => gain = x,
+                  ),
+                  slider(
+                    'Max duration',
+                    hours >= TrailViewModel.maxHoursLimit
+                        ? 'Any'
+                        : '${hours.round()} h',
+                    hours,
+                    TrailViewModel.maxHoursLimit,
+                        (x) => hours = x,
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton(
+                          onPressed: () {
+                            vm.resetFilters();
+                            Navigator.pop(sheetCtx);
+                          },
+                          child: const Text('Reset'),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: FilledButton(
+                          style: FilledButton.styleFrom(
+                              backgroundColor: _HomeColors.primary),
+                          onPressed: () {
+                            vm.applyFilters(
+                              difficulty: difficulty,
+                              maxDistanceKm: dist,
+                              maxGainM: gain,
+                              maxHours: hours,
+                            );
+                            Navigator.pop(sheetCtx);
+                          },
+                          child: const Text('Apply'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+/// Small centered message used for the error and "no results" states.
+class _Message extends StatelessWidget {
+  final IconData icon;
+  final String text, buttonLabel;
+  final VoidCallback onPressed;
+  const _Message({
+    required this.icon,
+    required this.text,
+    required this.buttonLabel,
+    required this.onPressed,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+      child: Column(
+        children: [
+          Icon(icon, size: 36, color: _HomeColors.hint),
+          const SizedBox(height: 8),
+          Text(text, style: _t(14, FontWeight.w500, color: _HomeColors.textSoft)),
+          TextButton(onPressed: onPressed, child: Text(buttonLabel)),
+        ],
       ),
     );
   }
@@ -349,7 +559,16 @@ class _GreetingHeader extends StatelessWidget {
 // ---------------------------------------------------------------------------
 
 class _SearchBar extends StatelessWidget {
-  const _SearchBar();
+  final TextEditingController controller;
+  final ValueChanged<String> onChanged;
+  final VoidCallback onTune;
+  final bool filtersActive;
+  const _SearchBar({
+    required this.controller,
+    required this.onChanged,
+    required this.onTune,
+    required this.filtersActive,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -367,6 +586,8 @@ class _SearchBar extends StatelessWidget {
           const SizedBox(width: 10),
           Expanded(
             child: TextField(
+              controller: controller,
+              onChanged: onChanged,
               style: _t(14, FontWeight.w400, spacing: 0.25),
               decoration: InputDecoration(
                 border: InputBorder.none,
@@ -377,14 +598,22 @@ class _SearchBar extends StatelessWidget {
               ),
             ),
           ),
-          Container(
-            width: 44,
-            height: 44,
-            decoration: const BoxDecoration(
-              color: _HomeColors.surfaceLow,
-              shape: BoxShape.circle,
+          InkWell(
+            onTap: onTune,
+            customBorder: const CircleBorder(),
+            child: Container(
+              width: 44,
+              height: 44,
+              decoration: BoxDecoration(
+                color: filtersActive ? _HomeColors.mint : _HomeColors.surfaceLow,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(Icons.tune,
+                  size: 20,
+                  color: filtersActive
+                      ? _HomeColors.primary
+                      : _HomeColors.textSoft),
             ),
-            child: const Icon(Icons.tune, size: 20, color: _HomeColors.textSoft),
           ),
         ],
       ),
@@ -518,19 +747,12 @@ class _SectionHeader extends StatelessWidget {
 // Nearby trail card
 // ---------------------------------------------------------------------------
 
-class _Trail {
-  final String title, subtitle, level, rating, reviews;
-  final String distance, elevation, duration, image;
-  const _Trail(this.title, this.subtitle, this.level, this.rating,
-      this.reviews, this.distance, this.elevation, this.duration, this.image);
-}
-
 class _TrailCard extends StatelessWidget {
-  final _Trail trail;
+  final TrailModel trail;
   const _TrailCard({required this.trail});
 
   Color get _levelColor {
-    switch (trail.level) {
+    switch (trail.difficulty) {
       case 'Moderate':
         return const Color(0xFF023616);
       case 'Easy':
@@ -560,12 +782,12 @@ class _TrailCard extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  _AppImage(trail.image),
+                  _AppImage(trail.imageUrl ?? ''),
                   Positioned(
                     left: 10,
                     top: 10,
                     child: _GlassPill(
-                      child: Text(trail.level,
+                      child: Text(trail.difficulty,
                           style: _t(11, FontWeight.w700,
                               color: _levelColor, spacing: 0.5)),
                     ),
@@ -580,10 +802,10 @@ class _TrailCard extends StatelessWidget {
                           const Icon(Icons.star,
                               size: 12, color: _HomeColors.star),
                           const SizedBox(width: 4),
-                          Text(trail.rating,
+                          Text(trail.ratingLabel,
                               style: _t(11, FontWeight.w700, spacing: 0.5)),
                           const SizedBox(width: 4),
-                          Text('(${trail.reviews})',
+                          Text('(${trail.reviewsLabel})',
                               style: _t(11, FontWeight.w400,
                                   color: _HomeColors.textSoft, spacing: 0.5)),
                         ],
@@ -600,7 +822,7 @@ class _TrailCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(trail.title,
+                Text(trail.name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: _t(16, FontWeight.w700, height: 24, spacing: 0.15)),
@@ -622,9 +844,9 @@ class _TrailCard extends StatelessWidget {
             ),
             child: Row(
               children: [
-                _Stat('Distance', trail.distance),
-                _Stat('Elev Gain', trail.elevation, color: _HomeColors.accent),
-                _Stat('Duration', trail.duration),
+                _Stat('Distance', trail.distanceLabel),
+                _Stat('Elev Gain', trail.elevationLabel, color: _HomeColors.accent),
+                _Stat('Duration', trail.durationLabel),
               ],
             ),
           ),
