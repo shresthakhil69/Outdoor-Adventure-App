@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
-
+import '../model/expedition_model.dart';
+import 'expedition_detail_screen.dart';
 import '../model/trail_model.dart';
 import '../viewmodel/trail_view_model.dart';
 import '../widgets/app_bottom_nav.dart';
@@ -171,7 +172,10 @@ class _HomeScreenState extends State<HomeScreen> {
                     extraIcon: Icons.cloud_done_outlined,
                     extra: '100% Offline Topo',
                     extraColor: _HomeColors.primary,
-                    onLoad: () {},
+                    onLoad: () => Navigator.of(context).push(MaterialPageRoute(
+                      builder: (_) => const ExpeditionDetailScreen(
+                          expedition: ExpeditionData.annapurna),
+                    )),
                     onBookmark: () {},
                   ),
                   const SizedBox(height: 16),
@@ -193,7 +197,10 @@ class _HomeScreenState extends State<HomeScreen> {
                     extraIcon: Icons.health_and_safety_outlined,
                     extra: 'Low AMS Risk',
                     extraColor: _HomeColors.accent,
-                    onLoad: () {},
+                    onLoad: () => Navigator.of(context).push(MaterialPageRoute(
+                      builder: (_) => const ExpeditionDetailScreen(
+                          expedition: ExpeditionData.langtang),
+                    )),
                     onBookmark: () {},
                   ),
                 ],
@@ -286,8 +293,13 @@ class _HomeScreenState extends State<HomeScreen> {
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
         itemCount: trails.length,
         separatorBuilder: (_, __) => const SizedBox(width: 16),
-        itemBuilder: (_, i) => _TrailCard(trail: trails[i]),
-      ),
+        itemBuilder: (_, i) => GestureDetector(
+          onTap: () => Navigator.of(context).push(MaterialPageRoute(
+            builder: (_) => ExpeditionDetailScreen(
+                expedition: expeditionFromTrail(trails[i])),
+          )),
+          child: _TrailCard(trail: trails[i]),
+        ),      ),
     );
   }
 
