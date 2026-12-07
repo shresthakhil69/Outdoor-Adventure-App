@@ -1,13 +1,16 @@
 import 'package:provider/provider.dart';
 import 'viewmodel/trail_view_model.dart';
+import 'package:firebase_auth/firebase_auth.dart' show User;
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
+import 'view/auth_gate.dart';
+import 'view/map_screen.dart';
+import 'view/forgot_password_screen.dart';
 import 'view/home_screen.dart';
 import 'view/register_screen.dart';
 import 'package:flutter/material.dart';
 import 'view/level_interest_screen.dart';
 import 'view/login_screen.dart';
-import 'view/onboarding_screen.dart';
 import 'view/settings_screen.dart';
 import 'theme/app_theme.dart';
 
@@ -28,7 +31,9 @@ Future<void> main() async {
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  /// Overridable so tests can run without Firebase.
+  final Stream<User?>? authStateChanges;
+  const MyApp({super.key, this.authStateChanges});
 
   @override
   Widget build(BuildContext context) {
@@ -36,18 +41,20 @@ class MyApp extends StatelessWidget {
       title: 'Yak & Trail',
       debugShowCheckedModeBanner: false,
       theme: buildAppTheme(),
-      home: const OnboardingScreen(),
+      home: AuthGate(authStateChanges: authStateChanges),
       routes: {
         '/login': (_) => const LoginScreen(),
         '/home': (_) => const HomeScreen(),
-        '/register': (_) =>  RegisterScreen(),
+        '/register': (_) => const RegisterScreen(),
 
-        '/forgot': (_) => const Scaffold(
-          body: Center(child: Text('Forgot password')),
-        ),
+        '/forgot': (context) {
+          final args = ModalRoute.of(context)?.settings.arguments;
+          final initialEmail = args is String ? args : null;
+          return ForgotPasswordScreen(initialEmail: initialEmail);
+        },
         '/settings': (_) => const SettingsScreen(),
-        '/edit-profile': (_) => const LevelInterestScreen(),
         '/level-interest': (_) => const LevelInterestScreen(),
+        '/map': (_) => const MapScreen(),
       },
     );
   }

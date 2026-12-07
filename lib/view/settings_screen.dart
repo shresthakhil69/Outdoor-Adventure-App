@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../services/biometric_auth_service.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import '../widgets/app_bottom_nav.dart';
@@ -24,6 +25,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _liveLocation = true;
   bool _hideGeofence = true;
   bool _telemetry = false;
+  bool _biometricEnabled = false;
   int _unitIndex = 0; // 0 = Metric, 1 = Imperial
   int _navIndex = 4; // Profile
 
@@ -177,6 +179,53 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 onChanged: (v) => setState(() => _hideGeofence = v),
               ),
               onTap: () => setState(() => _hideGeofence = !_hideGeofence),
+            ),
+            SettingsTile(
+              icon: Icons.fingerprint,
+              title: 'Passkey & Biometric Sign-In',
+              description: 'Quickly sign in securely using Face ID, Fingerprint, or Passkey',
+              trailing: AppToggle(
+                value: _biometricEnabled,
+                onChanged: (v) async {
+                  if (v) {
+                    final result = await BiometricAuthService.instance.authenticateWithDetails(
+                      reason: 'Confirm biometric setup for Outdoor Adventure',
+                    );
+                    if (result != BiometricAuthResult.success) {
+                      if (!mounted) return;
+                      String msg = 'Biometric setup failed or cancelled.';
+                      if (result == BiometricAuthResult.notEnrolled) {
+                        msg = 'No biometrics/screen lock enrolled. Please set up a fingerprint or passcode in device settings.';
+                      } else if (result == BiometricAuthResult.notAvailable) {
+                        msg = 'Biometrics not available on this device.';
+                      }
+                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+                      return;
+                    }
+                  }
+                  setState(() => _biometricEnabled = v);
+                },
+              ),
+              onTap: () async {
+                final newValue = !_biometricEnabled;
+                if (newValue) {
+                  final result = await BiometricAuthService.instance.authenticateWithDetails(
+                    reason: 'Confirm biometric setup for Outdoor Adventure',
+                  );
+                  if (result != BiometricAuthResult.success) {
+                    if (!mounted) return;
+                    String msg = 'Biometric setup failed or cancelled.';
+                    if (result == BiometricAuthResult.notEnrolled) {
+                      msg = 'No biometrics/screen lock enrolled. Please set up a fingerprint or passcode in device settings.';
+                    } else if (result == BiometricAuthResult.notAvailable) {
+                      msg = 'Biometrics not available on this device.';
+                    }
+                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+                    return;
+                  }
+                }
+                setState(() => _biometricEnabled = newValue);
+              },
             ),
             SettingsTile(
               icon: Icons.analytics_outlined,

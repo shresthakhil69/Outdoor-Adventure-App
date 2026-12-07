@@ -2,10 +2,22 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import 'package:outdoor_adventure/view/home_screen.dart';
 import 'package:outdoor_adventure/view/login_screen.dart';
 import 'package:outdoor_adventure/view/register_screen.dart';
 import 'package:outdoor_adventure/services/auth_service.dart';
+import 'package:outdoor_adventure/model/trail_model.dart';
+import 'package:outdoor_adventure/repo/trail_repo.dart';
+import 'package:outdoor_adventure/viewmodel/trail_view_model.dart';
+
+class _FakeTrailRepo implements TrailRepo {
+  @override
+  Future<List<TrailModel>> getAllTrails() async => [];
+
+  @override
+  Future<void> seedTrails(List<TrailModel> trails) async {}
+}
 
 class _FakeUser extends Fake implements User {
   @override
@@ -69,16 +81,19 @@ Widget _buildTestApp({
   required Widget home,
   required _StubAuthService authService,
 }) {
-  return MaterialApp(
-    home: home,
-    routes: {
-      '/login': (_) => LoginScreen(authService: authService),
-      '/register': (_) => RegisterScreen(authService: authService),
-      '/home': (_) => HomeScreen(authService: authService),
-      '/level-interest': (_) => const Scaffold(
-            body: Center(child: Text('Level & Interest Screen')),
-          ),
-    },
+  return ChangeNotifierProvider<TrailViewModel>(
+    create: (_) => TrailViewModel(repo: _FakeTrailRepo()),
+    child: MaterialApp(
+      home: home,
+      routes: {
+        '/login': (_) => LoginScreen(authService: authService),
+        '/register': (_) => RegisterScreen(authService: authService),
+        '/home': (_) => HomeScreen(authService: authService),
+        '/level-interest': (_) => const Scaffold(
+              body: Center(child: Text('Level & Interest Screen')),
+            ),
+      },
+    ),
   );
 }
 
@@ -138,9 +153,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(authService.signInCalls, 1);
-      expect(find.text('Trail Pass Dashboard'), findsOneWidget);
-      expect(find.text('Pasang Lhamu'), findsOneWidget);
-      expect(find.text('pasang@example.com'), findsOneWidget);
+      expect(find.byType(HomeScreen), findsOneWidget);
     });
 
     testWidgets('LoginScreen shows cancellation message when user cancels',

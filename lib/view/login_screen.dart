@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import '../services/auth_service.dart';
+import '../services/biometric_auth_service.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../utils/google_auth_flow.dart';
@@ -28,6 +29,60 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _isGoogleLoading = false;
   String? _loginError; // shown for a wrong password, email stays filled in (US02)
   bool _loading = false;
+  bool _isBiometricLoading = false;
+
+  Future<void> _handleBiometricSignIn() async {
+    if (_isBiometricLoading) return;
+    setState(() => _isBiometricLoading = true);
+    try {
+      final result = await BiometricAuthService.instance.authenticateWithDetails(
+        reason: 'Authenticate to sign in with your biometric passkey',
+      );
+      if (!mounted) return;
+      switch (result) {
+        case BiometricAuthResult.success:
+          // Biometrics only unlocks an existing Firebase session; it must
+          // never create one.
+          if (_authService.currentUser == null) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text(
+                  'Sign in with email or Google once to enable biometric sign-in.',
+                ),
+              ),
+            );
+          } else {
+            Navigator.pushReplacementNamed(context, '/home');
+          }
+          break;
+        case BiometricAuthResult.notEnrolled:
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('No biometrics/screen lock enrolled. Please add a fingerprint or passcode in device settings.'),
+            ),
+          );
+          break;
+        case BiometricAuthResult.notAvailable:
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Biometric authentication is not available on this device.')),
+          );
+          break;
+        case BiometricAuthResult.lockedOut:
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Biometric auth is locked out due to too many attempts.')),
+          );
+          break;
+        case BiometricAuthResult.failed:
+        case BiometricAuthResult.cancelled:
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Biometric authentication failed or cancelled.')),
+          );
+          break;
+      }
+    } finally {
+      if (mounted) setState(() => _isBiometricLoading = false);
+    }
+  }
 
   @override
   void dispose() {
@@ -48,6 +103,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   /// Turns a Firebase login error into a message a user understands.
   String _loginMessage(Object error) {
+    if (error is EmailSignInException) return error.message;
     if (error is FirebaseAuthException) {
       switch (error.code) {
         case 'invalid-email':
@@ -108,6 +164,22 @@ class _LoginScreenState extends State<LoginScreen> {
 
   void _todo(String what) => ScaffoldMessenger.of(context)
       .showSnackBar(SnackBar(content: Text('$what coming in Sprint 2')));
+
+  Future<void> _openForgotPassword() async {
+    final typedEmail = _emailCtrl.text.trim();
+    final result = await Navigator.pushNamed<Object?>(
+      context,
+      '/forgot',
+      arguments: typedEmail.isNotEmpty ? typedEmail : null,
+    );
+    if (!mounted) return;
+    if (result is String && result.isNotEmpty) {
+      setState(() {
+        _emailCtrl.text = result;
+        _loginError = null;
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -264,9 +336,8 @@ class _LoginScreenState extends State<LoginScreen> {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              // Export the photo from Figma as assets/images/login_banner.jpg
               Image.asset(
-                'assets/images/login_banner.jpg',
+                'assets/images/annapurna.jpg',
                 fit: BoxFit.cover,
                 errorBuilder: (_, __, ___) => Container(color: AppColors.surfaceMuted),
               ),
@@ -361,7 +432,7 @@ class _LoginScreenState extends State<LoginScreen> {
             obscureText: _hidePassword,
             validator: _validatePassword,
             labelTrailing: InkWell(
-              onTap: () => Navigator.pushNamed(context, '/forgot'),
+              onTap: _openForgotPassword,
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 4),
                 child: Text(
@@ -485,7 +556,8 @@ class _LoginScreenState extends State<LoginScreen> {
           label: 'Passkey & Biometric Sign-in',
           background: AppColors.passkeyBg,
           gap: 8,
-          onPressed: () => _todo('Passkey sign-in'),
+          isLoading: _isBiometricLoading,
+          onPressed: _isBiometricLoading ? null : _handleBiometricSignIn,
         ),
       ],
     );

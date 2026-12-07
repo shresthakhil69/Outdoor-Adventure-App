@@ -3,9 +3,12 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
 import '../model/trail_model.dart';
+import '../services/auth_service.dart';
 import '../viewmodel/trail_view_model.dart';
 import '../widgets/app_bottom_nav.dart';
+import '../widgets/app_image.dart';
 import '../widgets/app_top_bar.dart';
+import 'trail_detail_screen.dart';
 
 /// Home-only tokens from the S05 spec (private, so they don't clash with
 /// the shared AppColors in ../constants/app_colors.dart).
@@ -47,7 +50,8 @@ const _cardShadow = [
 // ---------------------------------------------------------------------------
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  final AuthService? authService;
+  const HomeScreen({super.key, this.authService});
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -64,6 +68,18 @@ class _HomeScreenState extends State<HomeScreen> {
     (Icons.temple_buddhist, 'Pilgrimage'),
     (Icons.local_cafe, 'Teahouse Routes'),
   ];
+
+  /// First name of the signed-in user, or "Trekker" when there is none.
+  String get _firstName {
+    try {
+      final user = (widget.authService ?? AuthService.instance).currentUser;
+      final name = user?.displayName?.trim() ?? '';
+      if (name.isNotEmpty) return name.split(RegExp(r'\s+')).first;
+    } catch (e) {
+      debugPrint('Could not read the signed-in user: $e');
+    }
+    return 'Trekker';
+  }
 
   @override
   void initState() {
@@ -101,9 +117,9 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16),
-              child: _GreetingHeader(),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: _GreetingHeader(name: _firstName),
             ),
             const SizedBox(height: 24),
             Padding(
@@ -113,6 +129,25 @@ class _HomeScreenState extends State<HomeScreen> {
                 filtersActive: vm.hasActiveFilters,
                 onChanged: vm.setQuery,
                 onTune: () => _openFilterSheet(context),
+              ),
+            ),
+            const SizedBox(height: 12),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: ElevatedButton.icon(
+                onPressed: () => Navigator.pushNamed(context, '/map'),
+                icon: const Icon(Icons.map, color: Colors.white),
+                label: Text(
+                  'Open Trail Map',
+                  style: _t(14, FontWeight.w600, color: Colors.white),
+                ),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: _HomeColors.primary,
+                  minimumSize: const Size(double.infinity, 48),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
               ),
             ),
             const SizedBox(height: 12),
@@ -280,13 +315,21 @@ class _HomeScreenState extends State<HomeScreen> {
       );
     }
     return SizedBox(
-      height: 318,
+      height: 350,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
         itemCount: trails.length,
         separatorBuilder: (_, __) => const SizedBox(width: 16),
-        itemBuilder: (_, i) => _TrailCard(trail: trails[i]),
+        itemBuilder: (context, i) => GestureDetector(
+          onTap: () => Navigator.push(
+            context,
+            MaterialPageRoute<void>(
+              builder: (_) => TrailDetailScreen(trail: trails[i]),
+            ),
+          ),
+          child: _TrailCard(trail: trails[i]),
+        ),
       ),
     );
   }
@@ -459,7 +502,8 @@ class _Message extends StatelessWidget {
 // ---------------------------------------------------------------------------
 
 class _GreetingHeader extends StatelessWidget {
-  const _GreetingHeader();
+  final String name;
+  const _GreetingHeader({required this.name});
 
   @override
   Widget build(BuildContext context) {
@@ -474,7 +518,7 @@ class _GreetingHeader extends StatelessWidget {
               Row(
                 children: [
                   Flexible(
-                    child: Text('Namaste, Tenzing',
+                    child: Text('Namaste, $name',
                         overflow: TextOverflow.ellipsis,
                         style: _t(20, FontWeight.w600,
                             height: 28, spacing: -0.5)),
@@ -782,7 +826,7 @@ class _TrailCard extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  _AppImage(trail.imageUrl ?? ''),
+                  AppImage(trail.imageUrl ?? ''),
                   Positioned(
                     left: 10,
                     top: 10,
@@ -944,7 +988,7 @@ class _ExpeditionCard extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                _AppImage(image),
+                AppImage(image),
                 const DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
@@ -1143,43 +1187,4 @@ class _VDivider extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
       Container(width: 1, height: 16, color: _HomeColors.divider);
-}
-
-// ---------------------------------------------------------------------------
-// Image helper with graceful fallback
-// ---------------------------------------------------------------------------
-
-class _AppImage extends StatelessWidget {
-  final String path;
-  const _AppImage(this.path);
-
-  Widget _fallback() => Container(
-    color: _HomeColors.accent.withOpacity(0.35),
-    child: const Icon(Icons.landscape, color: Colors.white70, size: 40),
-  );
-
-  @override
-  Widget build(BuildContext context) {
-    // Works with a web link ("https://...") or a bundled asset.
-    if (path.startsWith('http')) {
-      return Image.network(
-        path,
-        fit: BoxFit.cover,
-        loadingBuilder: (_, child, progress) => progress == null
-            ? child
-            : Container(
-          color: _HomeColors.chip,
-          alignment: Alignment.center,
-          child: const SizedBox(
-            width: 24,
-            height: 24,
-            child: CircularProgressIndicator(strokeWidth: 2),
-          ),
-        ),
-        errorBuilder: (_, __, ___) => _fallback(),
-      );
-    }
-    return Image.asset(path,
-        fit: BoxFit.cover, errorBuilder: (_, __, ___) => _fallback());
-  }
 }
