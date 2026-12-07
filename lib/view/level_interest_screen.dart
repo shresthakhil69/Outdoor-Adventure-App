@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:outdoor_adventure/models/activity.dart';
-import 'package:outdoor_adventure/models/experience_level.dart';
+import 'package:outdoor_adventure/model/activity.dart';
+import 'package:outdoor_adventure/model/experience_level.dart';
 import 'package:outdoor_adventure/theme/app_colors.dart';
 import 'package:outdoor_adventure/theme/app_text_styles.dart';
 import 'package:outdoor_adventure/widgets/activity_chip.dart';

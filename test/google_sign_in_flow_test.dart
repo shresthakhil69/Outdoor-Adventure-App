@@ -2,9 +2,9 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:outdoor_adventure/screens/home_screen.dart';
-import 'package:outdoor_adventure/screens/login_screen.dart';
-import 'package:outdoor_adventure/screens/register_screen.dart';
+import 'package:outdoor_adventure/view/home_screen.dart';
+import 'package:outdoor_adventure/view/login_screen.dart';
+import 'package:outdoor_adventure/view/register_screen.dart';
 import 'package:outdoor_adventure/services/auth_service.dart';
 
 class _FakeUser extends Fake implements User {
@@ -74,7 +74,7 @@ Widget _buildTestApp({
     routes: {
       '/login': (_) => LoginScreen(authService: authService),
       '/register': (_) => RegisterScreen(authService: authService),
-      '/home': (_) => HomeScreen(authService: authService),
+      '/home': (_) => const HomeScreen(),
       '/level-interest': (_) => const Scaffold(
             body: Center(child: Text('Level & Interest Screen')),
           ),
