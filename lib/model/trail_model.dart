@@ -79,6 +79,13 @@ class TrailModel {
     'imageUrl': imageUrl,
   };
 
+  // ---- Backward compatibility getters ------------------------------------
+  String get title => name;
+  String get location => region;
+  int get elevationGainMeters => elevationGainM.round();
+  double get estimatedHours => durationHours;
+  String get difficultyLevel => difficulty;
+
   // ---- text for the cards -------------------------------------------------
   String get distanceLabel => '${distanceKm.toStringAsFixed(1)} km';
 

@@ -74,7 +74,7 @@ Widget _buildTestApp({
     routes: {
       '/login': (_) => LoginScreen(authService: authService),
       '/register': (_) => RegisterScreen(authService: authService),
-      '/home': (_) => HomeScreen(authService: authService),
+      '/home': (_) => const HomeScreen(),
       '/level-interest': (_) => const Scaffold(
             body: Center(child: Text('Level & Interest Screen')),
           ),
