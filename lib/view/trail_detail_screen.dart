@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../model/trail_model.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
+import '../viewmodel/itinerary_view_model.dart';
 import '../widgets/app_image.dart';
+import '../widgets/primary_button.dart';
+import 'itinerary_screen.dart';
 
 /// Everything we know about one trail. Opened by tapping a card on Home.
 class TrailDetailScreen extends StatelessWidget {
@@ -12,6 +16,7 @@ class TrailDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final days = context.watch<ItineraryViewModel>().daysFor(trail.id);
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
@@ -30,12 +35,18 @@ class TrailDetailScreen extends StatelessWidget {
           if (trail.subtitle.isNotEmpty) Text(trail.subtitle),
           const SizedBox(height: 12),
           _row('Difficulty', trail.difficulty),
+          if (trail.difficultyDescription.isNotEmpty)
+            Text(
+              trail.difficultyDescription,
+              textAlign: TextAlign.right,
+              style: AppTextStyles.body14,
+            ),
           _row('Activity', trail.activity),
           if (trail.region.isNotEmpty) _row('Region', trail.region),
           _row('Distance', trail.distanceLabel),
           _row('Elevation gain', trail.elevationLabel),
           _row('Highest point', '${trail.maxElevationM.round()} m'),
-          _row('Duration', trail.durationLabel),
+          _row('Estimated duration', trail.durationLabel),
           _row('Rating', '${trail.ratingLabel} (${trail.reviewsLabel} reviews)'),
           if (trail.tags.isNotEmpty) ...[
             const SizedBox(height: 12),
@@ -51,6 +62,34 @@ class TrailDetailScreen extends StatelessWidget {
             const SizedBox(height: 8),
             Text(trail.description, style: AppTextStyles.body14),
           ],
+          const SizedBox(height: 20),
+          if (days.isNotEmpty) ...[
+            Text('Your itinerary', style: AppTextStyles.cardTitle),
+            const SizedBox(height: 8),
+            for (var i = 0; i < days.length; i++)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Day ${i + 1}${days[i].title.isEmpty ? '' : ': ${days[i].title}'}',
+                      style: AppTextStyles.cardTitle,
+                    ),
+                    if (days[i].notes.isNotEmpty)
+                      Text(days[i].notes, style: AppTextStyles.body14),
+                  ],
+                ),
+              ),
+            const SizedBox(height: 8),
+          ],
+          PrimaryButton(
+            label: days.isEmpty ? 'Plan itinerary' : 'Edit itinerary',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => ItineraryScreen(trail: trail)),
+            ),
+          ),
         ],
       ),
     );

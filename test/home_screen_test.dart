@@ -7,6 +7,7 @@ import 'package:outdoor_adventure/repo/trail_repo.dart';
 import 'package:outdoor_adventure/services/auth_service.dart';
 import 'package:outdoor_adventure/view/home_screen.dart';
 import 'package:outdoor_adventure/view/trail_detail_screen.dart';
+import 'package:outdoor_adventure/viewmodel/itinerary_view_model.dart';
 import 'package:outdoor_adventure/viewmodel/trail_view_model.dart';
 import 'package:provider/provider.dart';
 
@@ -33,8 +34,12 @@ class _FakeAuth extends AuthService {
   User? get currentUser => _FakeUser(name);
 }
 
-Widget _app(String? name) => ChangeNotifierProvider(
-      create: (_) => TrailViewModel(repo: _FakeRepo()),
+Widget _app(String? name) => MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+            create: (_) => TrailViewModel(repo: _FakeRepo())),
+        ChangeNotifierProvider(create: (_) => ItineraryViewModel()),
+      ],
       child: MaterialApp(home: HomeScreen(authService: _FakeAuth(name))),
     );
 

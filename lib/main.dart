@@ -1,4 +1,5 @@
 import 'package:provider/provider.dart';
+import 'viewmodel/itinerary_view_model.dart';
 import 'viewmodel/trail_view_model.dart';
 import 'package:firebase_auth/firebase_auth.dart' show User;
 import 'package:firebase_core/firebase_core.dart';
@@ -24,6 +25,7 @@ Future<void> main() async {
     MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => TrailViewModel()),
+        ChangeNotifierProvider(create: (_) => ItineraryViewModel()),
       ],
       child: const MyApp(),
     ),

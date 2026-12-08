@@ -89,10 +89,20 @@ class TrailModel {
       final d = (durationHours / 24).round();
       return '$d day${d == 1 ? '' : 's'}';
     }
-    final h = durationHours.floor();
-    final m = ((durationHours - h) * 60).round();
+    // Round to whole minutes first, so 4.999 h reads "5h", not "4h 60m".
+    final total = (durationHours * 60).round();
+    final h = total ~/ 60;
+    final m = total % 60;
     return m == 0 ? '${h}h' : '${h}h ${m}m';
   }
+
+  /// What the difficulty level means, in plain words.
+  String get difficultyDescription => switch (difficulty) {
+    'Easy' => 'Gentle paths, suitable for beginners',
+    'Moderate' => 'Steady climbs, needs reasonable fitness',
+    'Hard' => 'Long, steep or high-altitude, needs experience',
+    _ => '',
+  };
 
   String get ratingLabel => rating.toStringAsFixed(1);
 

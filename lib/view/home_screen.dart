@@ -197,6 +197,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     title: 'Annapurna Circuit: High Alpine Crossing',
                     subtitle: 'Manang & Mustang Districts • Western Nepal',
                     tags: const [
+                      'Hard',
                       'Multi-Day Trek',
                       'Thorong La Pass (5,416m)',
                       'Teahouse Route'
@@ -219,6 +220,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     title: 'Langtang Valley & Kyanjin Gompa',
                     subtitle: 'Rasuwa District • Tamang Heritage Trail',
                     tags: const [
+                      'Moderate',
                       'Glacial Valley',
                       '3,870m Peak',
                       'Tamang Culture'
@@ -801,6 +803,8 @@ class _TrailCard extends StatelessWidget {
         return const Color(0xFF023616);
       case 'Easy':
         return _HomeColors.mintText;
+      case 'Hard':
+        return _HomeColors.danger;
       default:
         return _HomeColors.accent;
     }
