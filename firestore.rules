@@ -1,0 +1,51 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Public / Shared Trails - Signed-in users can read trails
+    match /trails/{trailId} {
+      allow read: if isSignedIn();
+      allow write: if false; // Only admin via console/backend
+    }
+
+    // Markers for trails - Signed-in users can read markers
+    match /markers/{markerId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    // User data, favorites, waypoints, and trips
+    // Each user reads and writes ONLY their own users/{uid} subcollections
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+
+      match /favorites/{favoriteId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /waypoints/{waypointId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /trips/{tripId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    // Root trips collection (if stored at top level with userId attribute)
+    match /trips/{tripId} {
+      allow read, write: if isSignedIn() && request.auth.uid == resource.data.userId;
+      allow create: if isSignedIn() && request.auth.uid == request.resource.data.userId;
+    }
+  }
+}
