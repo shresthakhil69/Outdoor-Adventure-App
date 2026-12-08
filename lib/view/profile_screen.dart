@@ -49,7 +49,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               Navigator.pop(ctx);
               Navigator.of(context).pushNamedAndRemoveUntil(
                 '/login',
-                (route) => false,
+                    (route) => false,
               );
             },
             child: const Text('Log Out', style: TextStyle(color: Colors.white)),
@@ -69,7 +69,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
         currentIndex: _navIndex,
         onTap: (i) {
           if (i == 0) {
-            Navigator.pushReplacementNamed(context, '/home');
+            // Home is already underneath in the stack, so just go back.
+            Navigator.maybePop(context);
           } else {
             setState(() => _navIndex = i);
           }
@@ -289,7 +290,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 trailing: currentLang == lang
                     ? const Icon(Icons.check_circle, color: AppColors.primary)
                     : const Icon(Icons.radio_button_unchecked,
-                        color: AppColors.outline),
+                    color: AppColors.outline),
                 onTap: () {
                   AppLanguage.setLanguage(context, lang);
                   _showSnackBar('Language updated to $lang');
