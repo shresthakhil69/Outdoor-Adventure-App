@@ -56,14 +56,18 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
             icon: const Icon(Icons.satellite_alt,
                 size: 20, color: AppColors.onSurfaceVariant),
           ),
-          Container(
-            width: 32,
-            height: 32,
-            decoration: const BoxDecoration(
-              color: AppColors.darkGreen,
-              shape: BoxShape.circle,
+          InkWell(
+            onTap: () => Navigator.pushNamed(context, '/settings'),
+            borderRadius: BorderRadius.circular(999),
+            child: Container(
+              width: 32,
+              height: 32,
+              decoration: const BoxDecoration(
+                color: AppColors.darkGreen,
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(Icons.person, size: 16, color: Colors.white),
             ),
-            child: const Icon(Icons.person, size: 16, color: Colors.white),
           ),
         ],
       ),

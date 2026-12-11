@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
-
+import '../model/expedition_model.dart';
+import 'expedition_detail_screen.dart';
 import '../model/trail_model.dart';
 import '../services/auth_service.dart';
 import '../viewmodel/trail_view_model.dart';
@@ -98,6 +99,27 @@ class _HomeScreenState extends State<HomeScreen> {
     super.dispose();
   }
 
+  /// Handles bottom navigation taps.
+  void _onNavTap(int i) {
+    if (i == _navIndex) return;
+
+    switch (i) {
+      case 0:
+      // Already on Home
+        break;
+      case 4:
+      // Profile: push the screen, then reset the highlight to Home
+      // when the user comes back.
+        Navigator.pushNamed(context, '/profile').then((_) {
+          if (mounted) setState(() => _navIndex = 0);
+        });
+        break;
+      default:
+      // Other tabs aren't built yet
+        setState(() => _navIndex = i);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final vm = context.watch<TrailViewModel>();
@@ -107,10 +129,7 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: const AppTopBar(),
       bottomNavigationBar: AppBottomNav(
         currentIndex: _navIndex,
-        onTap: (i) {
-          // TODO: navigate to the other tabs the same way SettingsScreen does
-          setState(() => _navIndex = i);
-        },
+        onTap: _onNavTap,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.only(top: 16, bottom: 24),
@@ -207,7 +226,10 @@ class _HomeScreenState extends State<HomeScreen> {
                     extraIcon: Icons.cloud_done_outlined,
                     extra: '100% Offline Topo',
                     extraColor: _HomeColors.primary,
-                    onLoad: () {},
+                    onLoad: () => Navigator.of(context).push(MaterialPageRoute(
+                      builder: (_) => const ExpeditionDetailScreen(
+                          expedition: ExpeditionData.annapurna),
+                    )),
                     onBookmark: () {},
                   ),
                   const SizedBox(height: 16),
@@ -230,7 +252,10 @@ class _HomeScreenState extends State<HomeScreen> {
                     extraIcon: Icons.health_and_safety_outlined,
                     extra: 'Low AMS Risk',
                     extraColor: _HomeColors.accent,
-                    onLoad: () {},
+                    onLoad: () => Navigator.of(context).push(MaterialPageRoute(
+                      builder: (_) => const ExpeditionDetailScreen(
+                          expedition: ExpeditionData.langtang),
+                    )),
                     onBookmark: () {},
                   ),
                 ],

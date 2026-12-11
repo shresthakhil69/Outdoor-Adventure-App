@@ -2,6 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:outdoor_adventure/constants/sample_trails.dart';
+import 'package:outdoor_adventure/model/marker_model.dart';
 import 'package:outdoor_adventure/model/trail_model.dart';
 import 'package:outdoor_adventure/repo/trail_repo.dart';
 import 'package:outdoor_adventure/services/auth_service.dart';
@@ -14,6 +15,15 @@ import 'package:provider/provider.dart';
 class _FakeRepo implements TrailRepo {
   @override
   Future<List<TrailModel>> getAllTrails() async => sampleTrails;
+
+  @override
+  Future<List<TrailModel>> getTrails() async => sampleTrails;
+
+  @override
+  Future<TrailModel?> getTrailById(String id) async => null;
+
+  @override
+  Future<List<MarkerModel>> getPointsOfInterest(String trailId) async => [];
 
   @override
   Future<void> seedTrails(List<TrailModel> trails) async {}

@@ -19,6 +19,7 @@ class TrailViewModel extends ChangeNotifier {
 
   List<TrailModel> get allTrails => _allTrails;
   bool get loading => _loading;
+  bool get isLoading => _loading;
   String? get error => _error;
 
   // ---- filter state -------------------------------------------------------

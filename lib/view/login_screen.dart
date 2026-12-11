@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../services/app_language.dart';
 import '../services/auth_service.dart';
 import '../services/biometric_auth_service.dart';
 import '../theme/app_colors.dart';
@@ -9,7 +10,6 @@ import '../widgets/app_text_field.dart';
 import '../widgets/primary_button.dart';
 
 /// S02 - Login. Email login and Google sign-in use Firebase Auth via AuthService.
-/// Stories: US02 (email login), US03 (Google). Figma: 390 x 957, padding 16.
 class LoginScreen extends StatefulWidget {
   final AuthService? authService;
 
@@ -27,7 +27,7 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _hidePassword = true;
   bool _cacheSession = true;
   bool _isGoogleLoading = false;
-  String? _loginError; // shown for a wrong password, email stays filled in (US02)
+  String? _loginError;
   bool _loading = false;
   bool _isBiometricLoading = false;
 
@@ -140,7 +140,6 @@ class _LoginScreenState extends State<LoginScreen> {
       Navigator.pushReplacementNamed(context, '/home');
     } catch (e) {
       if (!mounted) return;
-      // The email stays filled in; only the error message appears (US02).
       setState(() => _loginError = _loginMessage(e));
     } finally {
       if (mounted) setState(() => _loading = false);
@@ -210,7 +209,6 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  // ---- Top bar: back button (48 circle) + status pill (28 high)
   Widget _topBar() {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
@@ -264,7 +262,6 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  // ---- Logo row, heading, subtitle
   Widget _brandAndHeading() {
     return Padding(
       padding: const EdgeInsets.only(top: 16, bottom: 24),
@@ -281,7 +278,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   borderRadius: BorderRadius.circular(12),
                   boxShadow: AppShadows.soft,
                 ),
-                // TODO: replace with the exported logo SVG (assets/images/logo.svg)
                 child: const Icon(Icons.terrain, size: 20, color: AppColors.white),
               ),
               const SizedBox(width: 8),
@@ -297,9 +293,9 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
             ],
           ),
-          const SizedBox(height: 8), // 4 + 4 from Figma margins
+          const SizedBox(height: 8),
           Text(
-            'Sign In to Trail Pass',
+            AppLanguage.tr(context, 'loginHeader'),
             style: AppText.style(
               size: 26,
               weight: FontWeight.w700,
@@ -310,7 +306,7 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
           const SizedBox(height: 5.4),
           Text(
-            'Access offline Himalayan topo maps, verified Sherpa routes, and TIMS permits seamlessly.',
+            AppLanguage.tr(context, 'loginDesc'),
             style: AppText.style(
               size: 14,
               weight: FontWeight.w400,
@@ -324,7 +320,6 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  // ---- Image card 358 x 112, radius 16, green gradient overlay
   Widget _bannerCard() {
     return Padding(
       padding: const EdgeInsets.only(bottom: 24),
@@ -339,7 +334,7 @@ class _LoginScreenState extends State<LoginScreen> {
               Image.asset(
                 'assets/images/annapurna.jpg',
                 fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => Container(color: AppColors.surfaceMuted),
+                errorBuilder: (context, error, stackTrace) => Container(color: AppColors.surfaceMuted),
               ),
               const DecoratedBox(
                 decoration: BoxDecoration(
@@ -358,35 +353,33 @@ class _LoginScreenState extends State<LoginScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Expanded(
+                      Flexible(
                         child: Row(
-                          children: [
-                            const Icon(Icons.shield_outlined, size: 14, color: AppColors.white),
-                            const SizedBox(width: 4),
-                            Flexible(
-                              child: Text(
-                                'Khumbu & Annapurna Topo Packs Loaded',
-                                overflow: TextOverflow.ellipsis,
-                                style: AppText.style(
-                                  size: 11,
-                                  weight: FontWeight.w500,
-                                  color: AppColors.white,
-                                  letterSpacing: 0.275,
-                                  lineHeightPx: 16,
-                                ),
-                              ),
+                        children: [
+                          const Icon(Icons.shield_outlined, size: 14, color: AppColors.white),
+                          const SizedBox(width: 4),
+                          Flexible(
+                            child: Text(
+                            'Khumbu & Annapurna Topo Packs Loaded',
+                            overflow: TextOverflow.ellipsis,
+                            style: AppText.style(
+                              size: 11,
+                              weight: FontWeight.w500,
+                              color: AppColors.white,
+                              letterSpacing: 0.275,
+                              lineHeightPx: 16,
                             ),
-                          ],
+                            ),
+                          ),
+                        ],
                         ),
                       ),
-                      const SizedBox(width: 8),
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                         decoration: BoxDecoration(
                           color: const Color(0x33FFFFFF),
                           borderRadius: BorderRadius.circular(9999),
                         ),
-                        // Badge text is not visible in the Figma export: check it.
                         child: Text(
                           '3D',
                           style: AppText.style(
@@ -409,7 +402,6 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  // ---- Email, password, cache toggle, Log In button
   Widget _form() {
     return Form(
       key: _formKey,
@@ -417,16 +409,16 @@ class _LoginScreenState extends State<LoginScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           AppTextField(
-            label: 'Email Address',
+            label: AppLanguage.tr(context, 'emailLabel'),
             controller: _emailCtrl,
             prefixIcon: Icons.mail_outline,
             keyboardType: TextInputType.emailAddress,
             validator: _validateEmail,
-            hint: 'name@example.com',
+            hint: AppLanguage.tr(context, 'emailHint'),
           ),
           const SizedBox(height: 16),
           AppTextField(
-            label: 'Password',
+            label: AppLanguage.tr(context, 'passwordLabel'),
             controller: _passwordCtrl,
             prefixIcon: Icons.lock_outline,
             obscureText: _hidePassword,
@@ -436,7 +428,7 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 4),
                 child: Text(
-                  'Forgot password?',
+                  AppLanguage.tr(context, 'forgotPassword'),
                   style: AppText.style(
                     size: 12,
                     weight: FontWeight.w600,
@@ -485,7 +477,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      'Cache offline session for 30 days',
+                      AppLanguage.tr(context, 'cacheSession'),
                       style: AppText.style(
                         size: 14,
                         weight: FontWeight.w400,
@@ -503,7 +495,7 @@ class _LoginScreenState extends State<LoginScreen> {
           Padding(
             padding: const EdgeInsets.only(top: 4),
             child: PrimaryButton(
-              label: _loading ? 'Logging in...' : 'Log In to Trail Pass',
+              label: _loading ? '...' : AppLanguage.tr(context, 'loginBtn'),
               trailingIcon: Icons.arrow_forward,
               onPressed: _onLogin,
             ),
@@ -513,7 +505,6 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  // ---- "OR CONTINUE WITH" divider
   Widget _divider() {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 24),
@@ -522,7 +513,7 @@ class _LoginScreenState extends State<LoginScreen> {
           const Expanded(child: Divider(height: 1, thickness: 1, color: AppColors.pill)),
           const SizedBox(width: 16),
           Text(
-            'OR CONTINUE WITH',
+            AppLanguage.tr(context, 'orContinueWith'),
             style: AppText.style(
               size: 11,
               weight: FontWeight.w500,
@@ -538,22 +529,20 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  // ---- Google + Passkey buttons (gap 8)
   Widget _socialButtons() {
     return Column(
       children: [
         SocialButton(
-          // TODO: replace with the exported Google "G" SVG (flutter_svg)
           icon: const Text('G',
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: Color(0xFF4285F4))),
-          label: 'Continue with Google',
+          label: AppLanguage.tr(context, 'continueGoogle'),
           isLoading: _isGoogleLoading,
           onPressed: _isGoogleLoading ? null : _handleGoogleSignIn,
         ),
         const SizedBox(height: 8),
         SocialButton(
           icon: const Icon(Icons.fingerprint, size: 18, color: AppColors.accent),
-          label: 'Passkey & Biometric Sign-in',
+          label: AppLanguage.tr(context, 'passkeySignIn'),
           background: AppColors.passkeyBg,
           gap: 8,
           isLoading: _isBiometricLoading,
@@ -563,7 +552,6 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  // ---- Register link + trust line
   Widget _footer() {
     return Padding(
       padding: const EdgeInsets.only(top: 24),
@@ -572,11 +560,9 @@ class _LoginScreenState extends State<LoginScreen> {
           Wrap(
             alignment: WrapAlignment.center,
             crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: 4,
-            runSpacing: 4,
             children: [
               Text(
-                'New to the backcountry?',
+                AppLanguage.tr(context, 'newBackcountry'),
                 style: AppText.style(
                   size: 14,
                   weight: FontWeight.w400,
@@ -585,10 +571,11 @@ class _LoginScreenState extends State<LoginScreen> {
                   lineHeightPx: 20,
                 ),
               ),
+              const SizedBox(width: 4),
               InkWell(
                 onTap: () => Navigator.pushNamed(context, '/register'),
                 child: Text(
-                  'Register Trail Pass',
+                  AppLanguage.tr(context, 'registerPass'),
                   style: AppText.style(
                     size: 14,
                     weight: FontWeight.w700,
