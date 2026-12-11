@@ -58,6 +58,20 @@ class TripRepoImpl implements TripRepo {
   }
 
   @override
+  Future<void> deleteTrip(String tripId, String userId) async {
+    try {
+      await _firestore
+          .collection('users')
+          .doc(userId)
+          .collection('trips')
+          .doc(tripId)
+          .delete();
+    } catch (_) {}
+
+    _localTrips.removeWhere((t) => t.id == tripId);
+  }
+
+  @override
   Future<void> updateItinerary(
       String tripId, String userId, String itineraryNotes) async {
     try {

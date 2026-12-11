@@ -5,12 +5,15 @@ import 'package:provider/provider.dart';
 import 'firebase_options.dart';
 import 'services/app_language.dart';
 import 'theme/app_theme.dart';
+import 'view/create_trip_screen.dart';
 import 'view/home_screen.dart';
 import 'view/level_interest_screen.dart';
 import 'view/login_screen.dart';
+import 'view/my_trips_screen.dart';
 import 'view/onboarding_screen.dart';
 import 'view/profile_screen.dart';
 import 'view/register_screen.dart';
+import 'view/saved_screen.dart';
 import 'view/settings_screen.dart';
 import 'viewmodel/favorite_view_model.dart';
 import 'viewmodel/trail_view_model.dart';
@@ -76,6 +79,9 @@ class _MyAppState extends State<MyApp> {
           '/profile': (_) => const ProfileScreen(),
           '/edit-profile': (_) => const LevelInterestScreen(),
           '/level-interest': (_) => const LevelInterestScreen(),
+          '/saved': (_) => const SavedScreen(),
+          '/my-trips': (_) => const MyTripsScreen(),
+          '/create-trip': (_) => const CreateTripScreen(),
         },
       ),
     );

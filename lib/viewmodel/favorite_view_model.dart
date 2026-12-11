@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../model/favorite_model.dart';
+import '../model/trail_model.dart';
 import '../repo/favorite_repo.dart';
 import '../repo/favorite_repo_implement.dart';
 
@@ -32,6 +33,25 @@ class FavoriteViewModel extends ChangeNotifier {
 
   bool isFavorite(String trailId) {
     return _favoriteTrailIds.contains(trailId);
+  }
+
+  /// US20: saved trails grouped by activity, in a fixed order.
+  /// Groups with no saved trail are left out.
+  static const List<String> activityOrder = [
+    'Camping',
+    'Hiking',
+    'Cycling',
+    'Trekking',
+  ];
+
+  Map<String, List<TrailModel>> groupedByActivity(List<TrailModel> allTrails) {
+    final saved = allTrails.where((t) => isFavorite(t.id)).toList();
+    final groups = <String, List<TrailModel>>{};
+    for (final activity in activityOrder) {
+      final inGroup = saved.where((t) => t.activity == activity).toList();
+      if (inGroup.isNotEmpty) groups[activity] = inGroup;
+    }
+    return groups;
   }
 
   Future<void> addFavorite(String userId, String trailId) async {

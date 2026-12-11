@@ -2,8 +2,11 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 
 import '../model/expedition_model.dart';
+import '../utils/current_user.dart';
+import '../viewmodel/favorite_view_model.dart';
 import '../widgets/app_bottom_nav.dart';
 import '../widgets/app_top_bar.dart';
 
@@ -45,7 +48,11 @@ const _shadow = [
 
 class ExpeditionDetailScreen extends StatefulWidget {
   final ExpeditionModel expedition;
-  const ExpeditionDetailScreen({super.key, required this.expedition});
+  /// Id used to save this trail to favorites (the TrailModel id).
+  /// When null the expedition id is used.
+  final String? trailId;
+  const ExpeditionDetailScreen(
+      {super.key, required this.expedition, this.trailId});
 
   @override
   State<ExpeditionDetailScreen> createState() => _ExpeditionDetailScreenState();
@@ -60,7 +67,7 @@ class _ExpeditionDetailScreenState extends State<ExpeditionDetailScreen> {
   ];
 
   int _tab = 0;
-  bool _saved = false;
+  String get _favId => widget.trailId ?? e.id;
   final Set<String> _packed = {};
 
   ExpeditionModel get e => widget.expedition;
@@ -202,14 +209,20 @@ class _ExpeditionDetailScreenState extends State<ExpeditionDetailScreen> {
                     size: 44,
                     onTap: () => _toast('Sharing "${e.title}"…')),
                 const SizedBox(width: 4),
-                _GlassBtn(
-                  icon: _saved ? Icons.favorite : Icons.favorite_border,
-                  size: 44,
-                  onTap: () {
-                    setState(() => _saved = !_saved);
-                    _toast(_saved ? 'Saved to favorites' : 'Removed from favorites');
-                  },
-                ),
+                Builder(builder: (ctx) {
+                  final favs = ctx.watch<FavoriteViewModel>();
+                  final saved = favs.isFavorite(_favId);
+                  return _GlassBtn(
+                    icon: saved ? Icons.favorite : Icons.favorite_border,
+                    size: 44,
+                    onTap: () {
+                      favs.toggleFavorite(currentUserId(), _favId);
+                      _toast(saved
+                          ? 'Removed from saved places'
+                          : 'Saved to your saved places');
+                    },
+                  );
+                }),
               ],
             ),
           ),

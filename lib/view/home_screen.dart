@@ -4,9 +4,13 @@ import 'package:provider/provider.dart';
 import '../model/expedition_model.dart';
 import 'expedition_detail_screen.dart';
 import '../model/trail_model.dart';
+import '../utils/current_user.dart';
+import '../viewmodel/favorite_view_model.dart';
 import '../viewmodel/trail_view_model.dart';
 import '../widgets/app_bottom_nav.dart';
 import '../widgets/app_top_bar.dart';
+import '../widgets/favorite_button.dart';
+import '../widgets/quick_actions_row.dart';
 
 /// Home-only tokens from the S05 spec (private, so they don't clash with
 /// the shared AppColors in ../constants/app_colors.dart).
@@ -74,6 +78,8 @@ class _HomeScreenState extends State<HomeScreen> {
       if (!mounted) return;
       final vm = context.read<TrailViewModel>();
       if (vm.allTrails.isEmpty) vm.loadTrails();
+      // Needed so the heart on every trail shows the right state.
+      context.read<FavoriteViewModel>().loadFavorites(currentUserId());
     });
   }
 
@@ -107,6 +113,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final vm = context.watch<TrailViewModel>();
+    final favs = context.watch<FavoriteViewModel>();
     final trails = vm.visibleTrails;
     return Scaffold(
       backgroundColor: _HomeColors.bg,
@@ -123,6 +130,11 @@ class _HomeScreenState extends State<HomeScreen> {
             const Padding(
               padding: EdgeInsets.symmetric(horizontal: 16),
               child: _GreetingHeader(),
+            ),
+            const SizedBox(height: 16),
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16),
+              child: QuickActionsRow(),
             ),
             const SizedBox(height: 24),
             Padding(
@@ -192,9 +204,12 @@ class _HomeScreenState extends State<HomeScreen> {
                     extraColor: _HomeColors.primary,
                     onLoad: () => Navigator.of(context).push(MaterialPageRoute(
                       builder: (_) => const ExpeditionDetailScreen(
-                          expedition: ExpeditionData.annapurna),
+                          expedition: ExpeditionData.annapurna,
+                          trailId: 'annapurna'),
                     )),
-                    onBookmark: () {},
+                    bookmarked: favs.isFavorite('annapurna'),
+                    onBookmark: () =>
+                        favs.toggleFavorite(currentUserId(), 'annapurna'),
                   ),
                   const SizedBox(height: 16),
                   _ExpeditionCard(
@@ -217,9 +232,12 @@ class _HomeScreenState extends State<HomeScreen> {
                     extraColor: _HomeColors.accent,
                     onLoad: () => Navigator.of(context).push(MaterialPageRoute(
                       builder: (_) => const ExpeditionDetailScreen(
-                          expedition: ExpeditionData.langtang),
+                          expedition: ExpeditionData.langtang,
+                          trailId: 'langtang'),
                     )),
-                    onBookmark: () {},
+                    bookmarked: favs.isFavorite('langtang'),
+                    onBookmark: () =>
+                        favs.toggleFavorite(currentUserId(), 'langtang'),
                   ),
                 ],
               ),
@@ -314,7 +332,8 @@ class _HomeScreenState extends State<HomeScreen> {
         itemBuilder: (_, i) => GestureDetector(
           onTap: () => Navigator.of(context).push(MaterialPageRoute(
             builder: (_) => ExpeditionDetailScreen(
-                expedition: expeditionFromTrail(trails[i])),
+                expedition: expeditionFromTrail(trails[i]),
+                trailId: trails[i].id),
           )),
           child: _TrailCard(trail: trails[i]),
         ),
@@ -843,6 +862,12 @@ class _TrailCard extends StatelessWidget {
                       ),
                     ),
                   ),
+                  // Save button (heart)
+                  Positioned(
+                    right: 10,
+                    bottom: 10,
+                    child: FavoriteButton(trailId: trail.id),
+                  ),
                 ],
               ),
             ),
@@ -938,6 +963,7 @@ class _ExpeditionCard extends StatelessWidget {
   final String distance, duration, extra;
   final Color extraColor;
   final VoidCallback onLoad, onBookmark;
+  final bool bookmarked;
 
   const _ExpeditionCard({
     required this.image,
@@ -955,6 +981,7 @@ class _ExpeditionCard extends StatelessWidget {
     required this.extraColor,
     required this.onLoad,
     required this.onBookmark,
+    this.bookmarked = false,
   });
 
   @override
@@ -1129,8 +1156,14 @@ class _ExpeditionCard extends StatelessWidget {
                         child: InkWell(
                           borderRadius: BorderRadius.circular(12),
                           onTap: onBookmark,
-                          child: const Icon(Icons.bookmark_border,
-                              size: 22, color: _HomeColors.textSoft),
+                          child: Icon(
+                              bookmarked
+                                  ? Icons.bookmark
+                                  : Icons.bookmark_border,
+                              size: 22,
+                              color: bookmarked
+                                  ? _HomeColors.primary
+                                  : _HomeColors.textSoft),
                         ),
                       ),
                     ),
