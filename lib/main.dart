@@ -4,7 +4,7 @@ import 'package:provider/provider.dart';
 
 import 'firebase_options.dart';
 import 'services/app_language.dart';
-import 'theme/app_theme.dart';
+import 'constants/app_theme.dart';
 import 'view/home_screen.dart';
 import 'view/level_interest_screen.dart';
 import 'view/login_screen.dart';
@@ -12,9 +12,12 @@ import 'view/onboarding_screen.dart';
 import 'view/profile_screen.dart';
 import 'view/register_screen.dart';
 import 'view/settings_screen.dart';
+import 'view/create_trip_screen.dart';
 import 'viewmodel/favorite_view_model.dart';
 import 'viewmodel/trail_view_model.dart';
 import 'viewmodel/trip_view_model.dart';
+
+
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -76,6 +79,8 @@ class _MyAppState extends State<MyApp> {
           '/profile': (_) => const ProfileScreen(),
           '/edit-profile': (_) => const LevelInterestScreen(),
           '/level-interest': (_) => const LevelInterestScreen(),
+
+          '/create-trip': (_) => const CreateTripScreen(),
         },
       ),
     );
