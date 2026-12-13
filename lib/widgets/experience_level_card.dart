@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:outdoor_adventure/model/experience_level.dart';
-import 'package:outdoor_adventure/theme/app_colors.dart';
-import 'package:outdoor_adventure/theme/app_shadows.dart';
-import 'package:outdoor_adventure/theme/app_text_styles.dart';
+import 'package:outdoor_adventure/constants/app_colors.dart';
+import 'package:outdoor_adventure/constants/app_shadows.dart';
+import 'package:outdoor_adventure/constants/app_text_styles.dart';
 import 'package:outdoor_adventure/widgets/profile_pill_badge.dart';
 /// One radio-style card in the "Experience Level" section.
 class ExperienceLevelCard extends StatelessWidget {

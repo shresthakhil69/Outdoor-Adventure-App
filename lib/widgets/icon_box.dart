@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_colors.dart';
+import '../constants/app_colors.dart';
 
 /// Rounded square that holds an icon (the grey boxes in the design).
 class IconBox extends StatelessWidget {

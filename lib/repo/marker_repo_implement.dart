@@ -2,10 +2,10 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import '../model/marker_model.dart';
 import 'marker_repo.dart';
 
-class MarkerRepoImpl implements MarkerRepo {
+class MarkerRepoImplement implements MarkerRepo {
   final FirebaseFirestore _firestore;
 
-  MarkerRepoImpl({FirebaseFirestore? firestore})
+  MarkerRepoImplement({FirebaseFirestore? firestore})
       : _firestore = firestore ?? FirebaseFirestore.instance;
 
   final List<MarkerModel> _localMarkers = [

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:outdoor_adventure/theme/app_text_styles.dart';
+import 'package:outdoor_adventure/constants/app_text_styles.dart';
 
 /// Section title + subtitle on the left, optional widget on the right.
 /// Named ProfileSectionHeader so it doesn't clash with SectionHeader in section_header.dart.

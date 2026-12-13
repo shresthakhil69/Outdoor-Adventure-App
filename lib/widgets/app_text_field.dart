@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../theme/app_colors.dart';
-import '../theme/app_theme.dart';
+import '../constants/app_colors.dart';
+import '../constants/app_theme.dart';
 
 /// Labelled input: 12px label, 56 high white field, radius 16, icon on the left.
 class AppTextField extends StatelessWidget {

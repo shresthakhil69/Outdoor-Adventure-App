@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_text_styles.dart';
+import '../constants/app_text_styles.dart';
 
 /// Small rounded label, e.g. "3 Active", "v2.4.1 Online", "Alpine Pro Member".
 class PillBadge extends StatelessWidget {
