@@ -33,6 +33,7 @@ class TrailViewModel extends ChangeNotifier {
   double _maxDistanceKm = maxDistanceLimit;
   double _maxGainM = maxGainLimit;
   double _maxHours = maxHoursLimit;
+  String _sortMode = 'rating'; // 'rating' | 'popularity'
 
   String get query => _query;
   int get category => _category;
@@ -40,6 +41,7 @@ class TrailViewModel extends ChangeNotifier {
   double get maxDistanceKm => _maxDistanceKm;
   double get maxGainM => _maxGainM;
   double get maxHours => _maxHours;
+  String get sortMode => _sortMode;
 
   bool get hasActiveFilters =>
       _difficulty != null ||
@@ -107,11 +109,18 @@ class TrailViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// US19: Set sort mode ('rating' | 'popularity')
+  void setSort(String mode) {
+    _sortMode = mode;
+    notifyListeners();
+  }
+
   void resetFilters() {
     _difficulty = null;
     _maxDistanceKm = maxDistanceLimit;
     _maxGainM = maxGainLimit;
     _maxHours = maxHoursLimit;
+    _sortMode = 'rating';
     notifyListeners();
   }
 
@@ -133,7 +142,7 @@ class TrailViewModel extends ChangeNotifier {
 
   List<TrailModel> get visibleTrails {
     final q = _query.trim().toLowerCase();
-    return _allTrails.where((t) {
+    final filtered = _allTrails.where((t) {
       final matchesText = q.isEmpty ||
           t.name.toLowerCase().contains(q) ||
           t.region.toLowerCase().contains(q) ||
@@ -146,5 +155,13 @@ class TrailViewModel extends ChangeNotifier {
           t.elevationGainM <= _maxGainM &&
           t.durationHours <= _maxHours;
     }).toList();
+
+    if (_sortMode == 'popularity' || _sortMode == 'review_count') {
+      filtered.sort((a, b) => b.reviewCount.compareTo(a.reviewCount));
+    } else {
+      filtered.sort((a, b) => b.rating.compareTo(a.rating));
+    }
+
+    return filtered;
   }
 }

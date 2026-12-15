@@ -13,6 +13,7 @@ import 'view/profile_screen.dart';
 import 'view/register_screen.dart';
 import 'view/settings_screen.dart';
 import 'viewmodel/favorite_view_model.dart';
+import 'viewmodel/map_view_model.dart';
 import 'viewmodel/trail_view_model.dart';
 import 'viewmodel/trip_view_model.dart';
 
@@ -33,6 +34,7 @@ Future<void> main() async {
         ChangeNotifierProvider(create: (_) => TrailViewModel()),
         ChangeNotifierProvider(create: (_) => FavoriteViewModel()),
         ChangeNotifierProvider(create: (_) => TripViewModel()),
+        ChangeNotifierProvider(create: (_) => MapViewModel()),
       ],
       child: const MyApp(),
     ),
