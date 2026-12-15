@@ -8,6 +8,7 @@ import '../theme/app_theme.dart';
 import '../utils/google_auth_flow.dart';
 import '../widgets/app_text_field.dart';
 import '../widgets/primary_button.dart';
+import 'onboarding_screen.dart'; // adjust path if OnboardingScreen lives elsewhere
 
 /// S02 - Login. Email login and Google sign-in use Firebase Auth via AuthService.
 class LoginScreen extends StatefulWidget {
@@ -41,8 +42,6 @@ class _LoginScreenState extends State<LoginScreen> {
       if (!mounted) return;
       switch (result) {
         case BiometricAuthResult.success:
-          // Biometrics only unlocks an existing Firebase session; it must
-          // never create one.
           if (_authService.currentUser == null) {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
@@ -58,24 +57,34 @@ class _LoginScreenState extends State<LoginScreen> {
         case BiometricAuthResult.notEnrolled:
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
-              content: Text('No biometrics/screen lock enrolled. Please add a fingerprint or passcode in device settings.'),
+              content: Text(
+                'No biometrics/screen lock enrolled. Please add a fingerprint or passcode in device settings.',
+              ),
             ),
           );
           break;
         case BiometricAuthResult.notAvailable:
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Biometric authentication is not available on this device.')),
+            const SnackBar(
+              content: Text(
+                'Biometric authentication is not available on this device.',
+              ),
+            ),
           );
           break;
         case BiometricAuthResult.lockedOut:
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Biometric auth is locked out due to too many attempts.')),
+            const SnackBar(
+              content: Text('Biometric auth is locked out due to too many attempts.'),
+            ),
           );
           break;
         case BiometricAuthResult.failed:
         case BiometricAuthResult.cancelled:
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Biometric authentication failed or cancelled.')),
+            const SnackBar(
+              content: Text('Biometric authentication failed or cancelled.'),
+            ),
           );
           break;
       }
@@ -215,17 +224,31 @@ class _LoginScreenState extends State<LoginScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Container(
-            width: 48,
-            height: 48,
-            decoration: const BoxDecoration(
-              color: AppColors.surfaceMuted,
-              shape: BoxShape.circle,
-              boxShadow: AppShadows.soft,
-            ),
-            child: IconButton(
-              icon: const Icon(Icons.arrow_back, size: 20, color: AppColors.textDark),
-              onPressed: () => Navigator.maybePop(context),
+          InkWell(
+            borderRadius: BorderRadius.circular(9999),
+            onTap: () {
+              if (Navigator.canPop(context)) {
+                Navigator.pop(context);
+              } else {
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(builder: (_) => const OnboardingScreen()),
+                );
+              }
+            },
+            child: Container(
+              width: 48,
+              height: 48,
+              decoration: const BoxDecoration(
+                color: AppColors.surfaceMuted,
+                shape: BoxShape.circle,
+                boxShadow: AppShadows.soft,
+              ),
+              child: const Icon(
+                Icons.arrow_back,
+                size: 20,
+                color: AppColors.textDark,
+              ),
             ),
           ),
           Container(
@@ -241,7 +264,10 @@ class _LoginScreenState extends State<LoginScreen> {
                 Container(
                   width: 8,
                   height: 8,
-                  decoration: const BoxDecoration(color: AppColors.accent, shape: BoxShape.circle),
+                  decoration: const BoxDecoration(
+                    color: AppColors.accent,
+                    shape: BoxShape.circle,
+                  ),
                 ),
                 const SizedBox(width: 4),
                 Text(
@@ -334,7 +360,8 @@ class _LoginScreenState extends State<LoginScreen> {
               Image.asset(
                 'assets/images/annapurna.jpg',
                 fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) => Container(color: AppColors.surfaceMuted),
+                errorBuilder: (context, error, stackTrace) =>
+                    Container(color: AppColors.surfaceMuted),
               ),
               const DecoratedBox(
                 decoration: BoxDecoration(
@@ -355,27 +382,34 @@ class _LoginScreenState extends State<LoginScreen> {
                     children: [
                       Flexible(
                         child: Row(
-                        children: [
-                          const Icon(Icons.shield_outlined, size: 14, color: AppColors.white),
-                          const SizedBox(width: 4),
-                          Flexible(
-                            child: Text(
-                            'Khumbu & Annapurna Topo Packs Loaded',
-                            overflow: TextOverflow.ellipsis,
-                            style: AppText.style(
-                              size: 11,
-                              weight: FontWeight.w500,
+                          children: [
+                            const Icon(
+                              Icons.shield_outlined,
+                              size: 14,
                               color: AppColors.white,
-                              letterSpacing: 0.275,
-                              lineHeightPx: 16,
                             ),
+                            const SizedBox(width: 4),
+                            Flexible(
+                              child: Text(
+                                'Khumbu & Annapurna Topo Packs Loaded',
+                                overflow: TextOverflow.ellipsis,
+                                style: AppText.style(
+                                  size: 11,
+                                  weight: FontWeight.w500,
+                                  color: AppColors.white,
+                                  letterSpacing: 0.275,
+                                  lineHeightPx: 16,
+                                ),
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
                         ),
                       ),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 2,
+                        ),
                         decoration: BoxDecoration(
                           color: const Color(0x33FFFFFF),
                           borderRadius: BorderRadius.circular(9999),
@@ -441,7 +475,9 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
             suffix: IconButton(
               icon: Icon(
-                _hidePassword ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+                _hidePassword
+                    ? Icons.visibility_outlined
+                    : Icons.visibility_off_outlined,
                 size: 20,
                 color: AppColors.textBody,
               ),
@@ -451,8 +487,14 @@ class _LoginScreenState extends State<LoginScreen> {
           if (_loginError != null)
             Padding(
               padding: const EdgeInsets.only(top: 8, left: 4),
-              child: Text(_loginError!,
-                  style: AppText.style(size: 12, weight: FontWeight.w500, color: Colors.redAccent)),
+              child: Text(
+                _loginError!,
+                style: AppText.style(
+                  size: 12,
+                  weight: FontWeight.w500,
+                  color: Colors.redAccent,
+                ),
+              ),
             ),
           const SizedBox(height: 16),
           InkWell(
@@ -467,7 +509,9 @@ class _LoginScreenState extends State<LoginScreen> {
                     decoration: BoxDecoration(
                       color: _cacheSession ? AppColors.primary : AppColors.white,
                       borderRadius: BorderRadius.circular(8),
-                      border: _cacheSession ? null : Border.all(color: AppColors.textMuted),
+                      border: _cacheSession
+                          ? null
+                          : Border.all(color: AppColors.textMuted),
                       boxShadow: AppShadows.soft,
                     ),
                     child: _cacheSession
@@ -510,7 +554,9 @@ class _LoginScreenState extends State<LoginScreen> {
       padding: const EdgeInsets.symmetric(vertical: 24),
       child: Row(
         children: [
-          const Expanded(child: Divider(height: 1, thickness: 1, color: AppColors.pill)),
+          const Expanded(
+            child: Divider(height: 1, thickness: 1, color: AppColors.pill),
+          ),
           const SizedBox(width: 16),
           Text(
             AppLanguage.tr(context, 'orContinueWith'),
@@ -523,7 +569,9 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
           ),
           const SizedBox(width: 16),
-          const Expanded(child: Divider(height: 1, thickness: 1, color: AppColors.pill)),
+          const Expanded(
+            child: Divider(height: 1, thickness: 1, color: AppColors.pill),
+          ),
         ],
       ),
     );
@@ -533,8 +581,14 @@ class _LoginScreenState extends State<LoginScreen> {
     return Column(
       children: [
         SocialButton(
-          icon: const Text('G',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: Color(0xFF4285F4))),
+          icon: const Text(
+            'G',
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.w700,
+              color: Color(0xFF4285F4),
+            ),
+          ),
           label: AppLanguage.tr(context, 'continueGoogle'),
           isLoading: _isGoogleLoading,
           onPressed: _isGoogleLoading ? null : _handleGoogleSignIn,
