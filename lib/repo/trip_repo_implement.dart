@@ -2,10 +2,10 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import '../model/trip_model.dart';
 import 'trip_repo.dart';
 
-class TripRepoImpl implements TripRepo {
+class TripRepoImplement implements TripRepo {
   final FirebaseFirestore _firestore;
 
-  TripRepoImpl({FirebaseFirestore? firestore})
+  TripRepoImplement({FirebaseFirestore? firestore})
       : _firestore = firestore ?? FirebaseFirestore.instance;
 
   final List<TripModel> _localTrips = [];

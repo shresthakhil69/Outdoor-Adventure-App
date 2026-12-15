@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../theme/app_colors.dart';
-import '../theme/app_theme.dart';
+import '../constants/app_colors.dart';
+import '../constants/app_theme.dart';
 
 /// Forest-green main button (56 high, radius 16) with an optional trailing icon.
 class PrimaryButton extends StatelessWidget {

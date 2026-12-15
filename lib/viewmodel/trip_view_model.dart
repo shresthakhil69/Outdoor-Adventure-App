@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../model/trip_model.dart';
 import '../repo/trip_repo.dart';
-import '../repo/trip_repo_impl.dart';
+import '../repo/trip_repo_implement.dart';
 
 class PackingItem {
   final String id;
@@ -29,7 +29,7 @@ class TripViewModel extends ChangeNotifier {
   final Map<String, List<String>> _invitedParticipants = {};
 
   TripViewModel({TripRepo? tripRepo})
-      : _tripRepo = tripRepo ?? TripRepoImpl() {
+      : _tripRepo = tripRepo ?? TripRepoImplement() {
     _initChecklists();
   }
 

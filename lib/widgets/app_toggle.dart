@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_colors.dart';
+import '../constants/app_colors.dart';
 
 /// Green on / grey off switch from the design.
 class AppToggle extends StatelessWidget {

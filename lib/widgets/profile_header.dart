@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:outdoor_adventure/theme/app_colors.dart';
-import 'package:outdoor_adventure/theme/app_shadows.dart';
-import 'package:outdoor_adventure/theme/app_text_styles.dart';
+import 'package:outdoor_adventure/constants/app_colors.dart';
+import 'package:outdoor_adventure/constants/app_shadows.dart';
+import 'package:outdoor_adventure/constants/app_text_styles.dart';
 
 /// Back button, "Step 3 of 3 • Profile 80%" pill, and help icon.
 class ProfileHeader extends StatelessWidget {
