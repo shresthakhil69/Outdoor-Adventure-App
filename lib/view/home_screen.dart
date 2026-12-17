@@ -9,7 +9,6 @@ import '../viewmodel/trail_view_model.dart';
 import '../widgets/app_bottom_nav.dart';
 import '../widgets/app_image.dart';
 import '../widgets/app_top_bar.dart';
-import 'trail_detail_screen.dart';
 
 /// Home-only tokens from the S05 spec (private, so they don't clash with
 /// the shared AppColors in ../constants/app_colors.dart).
@@ -85,7 +84,6 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    // Ask the ViewModel to load the trails once the screen is built.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final vm = context.read<TrailViewModel>();
@@ -99,23 +97,18 @@ class _HomeScreenState extends State<HomeScreen> {
     super.dispose();
   }
 
-  /// Handles bottom navigation taps.
   void _onNavTap(int i) {
     if (i == _navIndex) return;
 
     switch (i) {
       case 0:
-      // Already on Home
         break;
       case 4:
-      // Profile: push the screen, then reset the highlight to Home
-      // when the user comes back.
         Navigator.pushNamed(context, '/profile').then((_) {
           if (mounted) setState(() => _navIndex = 0);
         });
         break;
       default:
-      // Other tabs aren't built yet
         setState(() => _navIndex = i);
     }
   }
@@ -348,15 +341,8 @@ class _HomeScreenState extends State<HomeScreen> {
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
         itemCount: trails.length,
         separatorBuilder: (_, __) => const SizedBox(width: 16),
-        itemBuilder: (context, i) => GestureDetector(
-          onTap: () => Navigator.push(
-            context,
-            MaterialPageRoute<void>(
-              builder: (_) => TrailDetailScreen(trail: trails[i]),
-            ),
-          ),
-          child: _TrailCard(trail: trails[i]),
-        ),
+        // Trail detail screen was removed — cards are display-only for now.
+        itemBuilder: (context, i) => _TrailCard(trail: trails[i]),
       ),
     );
   }

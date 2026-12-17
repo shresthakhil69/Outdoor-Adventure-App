@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../services/auth_service.dart';
-import '../theme/app_colors.dart';
-import '../theme/app_theme.dart';
+import '../constants/app_colors.dart';
+import '../constants/app_theme.dart';
 import '../utils/validators.dart';
 import '../widgets/app_text_field.dart';
 import '../widgets/primary_button.dart';
@@ -291,7 +291,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               const SizedBox(height: 8),
               Text(
                 'We sent a password reset link to $sentEmail. '
-                'Open the link in your email to set a new password, then come back to log in.',
+                    'Open the link in your email to set a new password, then come back to log in.',
                 style: AppText.style(
                   size: 14,
                   weight: FontWeight.w400,

@@ -3,12 +3,12 @@ import 'package:flutter/material.dart';
 import '../services/app_language.dart';
 import '../services/auth_service.dart';
 import '../services/biometric_auth_service.dart';
-import '../theme/app_colors.dart';
-import '../theme/app_theme.dart';
+import '../constants/app_colors.dart';
+import '../constants/app_theme.dart';
 import '../utils/google_auth_flow.dart';
 import '../widgets/app_text_field.dart';
 import '../widgets/primary_button.dart';
-import 'onboarding_screen.dart'; // adjust path if OnboardingScreen lives elsewhere
+import 'onboarding_screen.dart';
 
 /// S02 - Login. Email login and Google sign-in use Firebase Auth via AuthService.
 class LoginScreen extends StatefulWidget {
@@ -21,7 +21,7 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  late final AuthService _authService = widget.authService ?? AuthService();
+  late final AuthService _authService = widget.authService ?? AuthService.instance;
   final _formKey = GlobalKey<FormState>();
   final _emailCtrl = TextEditingController();
   final _passwordCtrl = TextEditingController();

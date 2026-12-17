@@ -5,7 +5,7 @@ import 'package:provider/provider.dart';
 
 import 'firebase_options.dart';
 import 'services/app_language.dart';
-import 'theme/app_theme.dart';
+import 'constants/app_theme.dart';
 import 'view/auth_gate.dart';
 import 'view/forgot_password_screen.dart';
 import 'view/home_screen.dart';

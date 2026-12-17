@@ -7,8 +7,6 @@ import 'package:outdoor_adventure/model/trail_model.dart';
 import 'package:outdoor_adventure/repo/trail_repo.dart';
 import 'package:outdoor_adventure/services/auth_service.dart';
 import 'package:outdoor_adventure/view/home_screen.dart';
-import 'package:outdoor_adventure/view/trail_detail_screen.dart';
-import 'package:outdoor_adventure/viewmodel/itinerary_view_model.dart';
 import 'package:outdoor_adventure/viewmodel/trail_view_model.dart';
 import 'package:provider/provider.dart';
 
@@ -45,13 +43,12 @@ class _FakeAuth extends AuthService {
 }
 
 Widget _app(String? name) => MultiProvider(
-      providers: [
-        ChangeNotifierProvider(
-            create: (_) => TrailViewModel(repo: _FakeRepo())),
-        ChangeNotifierProvider(create: (_) => ItineraryViewModel()),
-      ],
-      child: MaterialApp(home: HomeScreen(authService: _FakeAuth(name))),
-    );
+  providers: [
+    ChangeNotifierProvider(
+        create: (_) => TrailViewModel(repo: _FakeRepo())),
+  ],
+  child: MaterialApp(home: HomeScreen(authService: _FakeAuth(name))),
+);
 
 void main() {
   testWidgets('greets the signed-in user by first name', (tester) async {
@@ -66,20 +63,16 @@ void main() {
     expect(find.text('Namaste, Trekker'), findsOneWidget);
   });
 
-  testWidgets('tapping a trail card opens its details', (tester) async {
+  testWidgets('renders the nearby trail card with its stats', (tester) async {
     await tester.pumpWidget(_app('Asha'));
     await tester.pumpAndSettle();
     final trail = sampleTrails.first;
     await tester.ensureVisible(find.text(trail.name));
     await tester.pumpAndSettle();
-    await tester.tap(find.text(trail.name));
-    await tester.pumpAndSettle();
-    expect(find.byType(TrailDetailScreen), findsOneWidget);
-    expect(find.text(trail.distanceLabel), findsOneWidget);
-    expect(find.text(trail.elevationLabel), findsOneWidget);
 
-    await tester.pageBack();
-    await tester.pumpAndSettle();
-    expect(find.byType(TrailDetailScreen), findsNothing);
+    // Trail cards are display-only now that TrailDetailScreen was removed.
+    expect(find.text(trail.name), findsOneWidget);
+    expect(find.text(trail.distanceLabel), findsAtLeastNWidgets(1));
+    expect(find.text(trail.durationLabel), findsAtLeastNWidgets(1));
   });
 }

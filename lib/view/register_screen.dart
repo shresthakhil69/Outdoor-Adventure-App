@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../services/auth_service.dart';
-import '../theme/app_colors.dart';
-import '../theme/app_theme.dart';
+import '../constants/app_colors.dart';
+import '../constants/app_theme.dart';
 import '../utils/google_auth_flow.dart';
 
 /// Sign-Up screen for creating a new Trail Pass.

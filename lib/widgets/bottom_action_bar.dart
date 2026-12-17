@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:outdoor_adventure/theme/app_colors.dart';
-import 'package:outdoor_adventure/theme/app_shadows.dart';
-import 'package:outdoor_adventure/theme/app_text_styles.dart';
+import 'package:outdoor_adventure/constants/app_colors.dart';
+import 'package:outdoor_adventure/constants/app_shadows.dart';
+import 'package:outdoor_adventure/constants/app_text_styles.dart';
 
 /// Docked bottom bar with the main button and a helper line.
 class BottomActionBar extends StatelessWidget {

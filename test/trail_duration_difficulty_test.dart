@@ -1,10 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:provider/provider.dart';
 
 import 'package:outdoor_adventure/model/trail_model.dart';
-import 'package:outdoor_adventure/view/trail_detail_screen.dart';
-import 'package:outdoor_adventure/viewmodel/itinerary_view_model.dart';
 
 TrailModel _trail({double hours = 4.5, String difficulty = 'Hard'}) =>
     TrailModel(
@@ -39,21 +35,5 @@ void main() {
     expect(texts, hasLength(3));
     expect(texts, isNot(contains('')));
     expect(_trail(difficulty: 'Unknown').difficultyDescription, '');
-  });
-
-  testWidgets('trail screen shows difficulty and estimated duration',
-      (tester) async {
-    final trail = _trail();
-    await tester.pumpWidget(
-      ChangeNotifierProvider(
-        create: (_) => ItineraryViewModel(),
-        child: MaterialApp(home: TrailDetailScreen(trail: trail)),
-      ),
-    );
-
-    expect(find.text('Hard'), findsOneWidget);
-    expect(find.text(trail.difficultyDescription), findsOneWidget);
-    expect(find.text('Estimated duration'), findsOneWidget);
-    expect(find.text('4h 30m'), findsOneWidget);
   });
 }
