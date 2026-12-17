@@ -12,6 +12,7 @@ import 'view/home_screen.dart';
 import 'view/level_interest_screen.dart';
 import 'view/login_screen.dart';
 import 'view/map_screen.dart';
+import 'view/my_trips_screen.dart';
 import 'view/profile_screen.dart';
 import 'view/register_screen.dart';
 import 'view/settings_screen.dart';
@@ -86,6 +87,7 @@ class _MyAppState extends State<MyApp> {
           '/edit-profile': (_) => const LevelInterestScreen(),
           '/level-interest': (_) => const LevelInterestScreen(),
           '/map': (_) => const MapScreen(),
+          '/my-trips': (_) => const MyTripsScreen(),
         },
       ),
     );
