@@ -314,6 +314,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
         SettingsCard(
           children: [
             SettingsTile(
+              icon: Icons.luggage_outlined,
+              iconColor: Colors.white,
+              iconBackground: AppColors.secondary,
+              title: 'My Trips',
+              caption: 'Upcoming trips and itineraries',
+              trailing: const Icon(Icons.chevron_right,
+                  size: 22, color: AppColors.outline),
+              onTap: () => Navigator.pushNamed(context, '/my-trips'),
+            ),
+            SettingsTile(
               icon: Icons.contact_emergency_outlined,
               iconColor: AppColors.error,
               iconBackground: AppColors.errorContainer,
