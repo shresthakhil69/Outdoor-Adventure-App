@@ -4,6 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../model/expedition_model.dart';
+import '../viewmodel/offline_map_view_model.dart';
+import '../viewmodel/trail_favorite_view_model.dart';
+import '../viewmodel/trail_map_view_model.dart';
+import 'expedition_map_screen.dart';
+import '../utils/directions_launcher.dart';
 import '../widgets/app_bottom_nav.dart';
 import '../widgets/app_top_bar.dart';
 
@@ -45,7 +50,11 @@ const _shadow = [
 
 class ExpeditionDetailScreen extends StatefulWidget {
   final ExpeditionModel expedition;
-  const ExpeditionDetailScreen({super.key, required this.expedition});
+
+  /// Overridable so tests can run without Firebase.
+  final TrailFavoriteViewModel Function()? createFavorites;
+  const ExpeditionDetailScreen(
+      {super.key, required this.expedition, this.createFavorites});
 
   @override
   State<ExpeditionDetailScreen> createState() => _ExpeditionDetailScreenState();
@@ -60,10 +69,122 @@ class _ExpeditionDetailScreenState extends State<ExpeditionDetailScreen> {
   ];
 
   int _tab = 0;
-  bool _saved = false;
+  final OfflineMapViewModel _offline = OfflineMapViewModel();
+  final TrailMapViewModel _trail = TrailMapViewModel(); // for the trailhead
+  late final TrailFavoriteViewModel _favorites =
+      widget.createFavorites?.call() ?? TrailFavoriteViewModel();
   final Set<String> _packed = {};
 
   ExpeditionModel get e => widget.expedition;
+
+  @override
+  void initState() {
+    super.initState();
+    _favorites.addListener(_showFavoriteError);
+    _favorites.watch(e.id);
+    _offline.addListener(_showDownloadError);
+    _offline.load(e.id);
+    _trail.load(e.id);
+  }
+
+  @override
+  void dispose() {
+    _offline.dispose();
+    _trail.dispose();
+    _favorites.dispose();
+    super.dispose();
+  }
+
+  Future<void> _onOfflineTap() async {
+    if (_offline.state == OfflineState.downloading) {
+      await _offline.cancel();
+      _toast('Download cancelled');
+      return;
+    }
+    if (_offline.state == OfflineState.downloaded) {
+      return _showOfflineMap();
+    }
+    if (_trail.isLoading) return _toast('Map data is still loading.');
+    await _offline.download(_trail.route);
+    // Failures during a download are shown by _showDownloadError.
+    final message = _offline.message;
+    if (mounted &&
+        message != null &&
+        _offline.state != OfflineState.downloading &&
+        _offline.state != OfflineState.failed) {
+      _toast(message);
+    }
+  }
+
+  OfflineState? _lastOfflineState;
+
+  void _showDownloadError() {
+    final state = _offline.state;
+    if (mounted &&
+        state == OfflineState.failed &&
+        _lastOfflineState != OfflineState.failed) {
+      _toast(_offline.message ?? 'Download failed.');
+    }
+    _lastOfflineState = state;
+  }
+
+  Future<void> _showOfflineMap() async {
+    final delete = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Offline map saved'),
+        content: Text('${_offline.tileCount} tiles, '
+            '${_offline.sizeMb.toStringAsFixed(1)} MB on this phone.'),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text('Delete')),
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('Close')),
+        ],
+      ),
+    );
+    if (delete != true || !mounted) return;
+    final ok = await _offline.delete();
+    if (mounted) {
+      _toast(ok ? 'Offline map deleted' : 'Could not delete the offline map.');
+    }
+  }
+
+  String _offlineLabel() {
+    switch (_offline.state) {
+      case OfflineState.downloading:
+        final p = _offline.progress;
+        return '${p.percent.toStringAsFixed(0)}% • ${p.saved} tiles';
+      case OfflineState.downloaded:
+        return 'Offline ${_offline.sizeMb.toStringAsFixed(1)} MB';
+      case OfflineState.unavailable:
+        return 'Offline unavailable';
+      case OfflineState.notDownloaded:
+        return 'Download map';
+      case OfflineState.failed:
+        return 'Retry download';
+    }
+  }
+
+  Future<void> _toggleFavorite(bool isFavorite) async {
+    final message = await _favorites.toggle(isFavorite);
+    if (mounted) _toast(message);
+  }
+
+  void _showFavoriteError() {
+    final message = _favorites.error;
+    if (mounted && message != null) _toast(message);
+  }
+
+  Future<void> _getDirections() async {
+    // Until the route has loaded, use the expedition's own start point.
+    final head = _trail.route?.trailhead;
+    final ok = await openDirections(
+        head?.latitude ?? e.lat, head?.longitude ?? e.lng);
+    if (!ok && mounted) _toast('Could not open Google Maps.');
+  }
 
   void _toast(String msg) {
     ScaffoldMessenger.of(context)
@@ -172,29 +293,52 @@ class _ExpeditionDetailScreenState extends State<ExpeditionDetailScreen> {
                     size: 48,
                     onTap: () => Navigator.of(context).pop()),
                 const Spacer(),
-                Container(
-                  height: 40,
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  decoration: BoxDecoration(
-                    color: const Color(0xD9FFFFFF),
-                    borderRadius: BorderRadius.circular(999),
-                  ),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 8,
-                        height: 8,
-                        decoration: const BoxDecoration(
-                            color: _C.accent, shape: BoxShape.circle),
+                ListenableBuilder(
+                  listenable: _offline,
+                  builder: (_, _) {
+                    final done = _offline.state == OfflineState.downloaded;
+                    final busy = _offline.state == OfflineState.downloading;
+                    return Material(
+                      color: const Color(0xD9FFFFFF),
+                      borderRadius: BorderRadius.circular(999),
+                      child: InkWell(
+                        key: const Key('offlineBadge'),
+                        borderRadius: BorderRadius.circular(999),
+                        onTap: _onOfflineTap,
+                        child: Container(
+                          height: 40,
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          child: Row(
+                            children: [
+                              Container(
+                                width: 8,
+                                height: 8,
+                                decoration: BoxDecoration(
+                                    color: done ? _C.accent : _C.star,
+                                    shape: BoxShape.circle),
+                              ),
+                              const SizedBox(width: 6),
+                              Text(_offlineLabel(),
+                                  style: _t(11, FontWeight.w600)),
+                              const SizedBox(width: 6),
+                              busy
+                                  ? const SizedBox(
+                                      width: 14,
+                                      height: 14,
+                                      child: CircularProgressIndicator(
+                                          strokeWidth: 2))
+                                  : Icon(
+                                      done
+                                          ? Icons.cloud_done_outlined
+                                          : Icons.cloud_download_outlined,
+                                      size: 15,
+                                      color: _C.accent),
+                            ],
+                          ),
+                        ),
                       ),
-                      const SizedBox(width: 6),
-                      Text(e.offlineMb > 0 ? 'Offline ${e.offlineMb} MB' : 'GPX offline',
-                          style: _t(11, FontWeight.w600)),
-                      const SizedBox(width: 6),
-                      const Icon(Icons.cloud_done_outlined,
-                          size: 15, color: _C.accent),
-                    ],
-                  ),
+                    );
+                  },
                 ),
                 const SizedBox(width: 4),
                 _GlassBtn(
@@ -202,12 +346,16 @@ class _ExpeditionDetailScreenState extends State<ExpeditionDetailScreen> {
                     size: 44,
                     onTap: () => _toast('Sharing "${e.title}"…')),
                 const SizedBox(width: 4),
-                _GlassBtn(
-                  icon: _saved ? Icons.favorite : Icons.favorite_border,
-                  size: 44,
-                  onTap: () {
-                    setState(() => _saved = !_saved);
-                    _toast(_saved ? 'Saved to favorites' : 'Removed from favorites');
+                StreamBuilder<bool>(
+                  stream: _favorites.isFavoriteStream,
+                  initialData: false,
+                  builder: (_, snap) {
+                    final saved = snap.data ?? false;
+                    return _GlassBtn(
+                      icon: saved ? Icons.favorite : Icons.favorite_border,
+                      size: 44,
+                      onTap: () => _toggleFavorite(saved),
+                    );
                   },
                 ),
               ],
@@ -809,7 +957,9 @@ class _ExpeditionDetailScreenState extends State<ExpeditionDetailScreen> {
             SizedBox(
               height: 52,
               child: ElevatedButton.icon(
-                onPressed: () => _toast('Opening topographic map…'),
+                onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+                    builder: (_) =>
+                        ExpeditionMapScreen(expedition: widget.expedition))),
                 icon: const Icon(Icons.explore_outlined, size: 18),
                 label: Text('Map',
                     style: _t(14, FontWeight.w700,
@@ -823,7 +973,28 @@ class _ExpeditionDetailScreenState extends State<ExpeditionDetailScreen> {
                 ),
               ),
             ),
-            const SizedBox(width: 10),
+            const SizedBox(width: 8),
+            SizedBox(
+              height: 52,
+              width: 52,
+              child: Tooltip(
+                message: 'Get directions',
+                child: ElevatedButton(
+                  key: const Key('getDirectionsButton'),
+                  onPressed: _getDirections,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.white,
+                    foregroundColor: _C.deep,
+                    elevation: 0.5,
+                    padding: EdgeInsets.zero,
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16)),
+                  ),
+                  child: const Icon(Icons.directions, size: 22),
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
             Expanded(
               child: SizedBox(
                 height: 52,

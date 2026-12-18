@@ -6,8 +6,9 @@ import 'package:provider/provider.dart';
 
 import '../model/trail_model.dart';
 import '../viewmodel/trail_view_model.dart';
+import '../widgets/trail_tile_layer.dart';
 
-/// Interactive map (flutter_map + OpenStreetMap tiles) with one marker per trail.
+/// Interactive map (flutter_map, cached tiles) with one marker per trail.
 class MapScreen extends StatelessWidget {
   const MapScreen({super.key});
 
@@ -37,10 +38,7 @@ class MapScreen extends StatelessWidget {
           initialZoom: trails.isEmpty ? 12.0 : 8.0,
         ),
         children: [
-          TileLayer(
-            urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-            userAgentPackageName: 'com.outdooradventure.outdoor_adventure',
-          ),
+          const TrailTiles(),
           MarkerLayer(
             markers: [
               for (final t in trails)

@@ -16,6 +16,7 @@ import 'view/my_trips_screen.dart';
 import 'view/profile_screen.dart';
 import 'view/register_screen.dart';
 import 'view/settings_screen.dart';
+import 'repo/offline_map_repo.dart';
 import 'viewmodel/favorite_view_model.dart';
 import 'viewmodel/itinerary_view_model.dart';
 import 'viewmodel/trail_view_model.dart';
@@ -31,6 +32,8 @@ Future<void> main() async {
   } catch (e) {
     debugPrint('Firebase init warning: $e');
   }
+
+  await OfflineMapRepo.init(); // tile cache for offline maps
 
   runApp(
     MultiProvider(

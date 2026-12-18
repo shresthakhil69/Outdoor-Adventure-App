@@ -50,6 +50,9 @@ class ExpeditionModel {
   final String reviewCount;
   final int photos, offlineMb;
 
+  /// Trailhead / start point, used by the map screen.
+  final double lat, lng;
+
   // Metric tiles
   final String distance, distanceSub, gain, gainSub, pace, paceSub, grade, gradeSub;
 
@@ -85,6 +88,8 @@ class ExpeditionModel {
     required this.reviewCount,
     required this.photos,
     required this.offlineMb,
+    required this.lat,
+    required this.lng,
     required this.distance,
     required this.distanceSub,
     required this.gain,
@@ -128,6 +133,8 @@ class ExpeditionData {
     reviewCount: '1,842',
     photos: 18,
     offlineMb: 54,
+    lat: 28.2333, // Besisahar trailhead
+    lng: 84.3833,
     distance: '160 km',
     distanceSub: 'Circuit Loop',
     gain: '+5,416 m',
@@ -322,6 +329,8 @@ class ExpeditionData {
     reviewCount: '1,260',
     photos: 14,
     offlineMb: 38,
+    lat: 28.1597, // Syabrubesi trailhead
+    lng: 85.3380,
     distance: '68 km',
     distanceSub: 'Out & Back',
     gain: '+3,480 m',
@@ -1176,7 +1185,7 @@ ExpeditionModel expeditionFromTrail(TrailModel t) {
   final profile = useRelative ? derived.profile : c!.profile;
 
   return ExpeditionModel(
-    id: lower.replaceAll(' ', '-'),
+    id: t.id,
     image: t.imageUrl ?? '',
     title: name,
     region: t.subtitle,
@@ -1187,6 +1196,8 @@ ExpeditionModel expeditionFromTrail(TrailModel t) {
     reviewCount: t.reviewsLabel,
     photos: 1,
     offlineMb: 0,
+    lat: t.lat,
+    lng: t.lng,
     distance: t.distanceLabel,
     distanceSub: 'Trail length',
     gain: t.elevationLabel,
