@@ -20,7 +20,10 @@ dependencies:
   provider: ^6.1.5+1
   local_auth: ^2.3.0
   flutter_map: ^8.4.0
-  latlong2: ^0.10.1
+  geolocator: ^14.0.2
+  url_launcher: ^6.3.1
+  latlong2: ^0.9.1
+  flutter_map_tile_caching: ^10.1.1
 
 
 dev_dependencies:
@@ -34,3 +37,5 @@ flutter:
 
   assets:
     - assets/images/
+    - assets/data/trail_routes.json
+    - assets/data/trail_pois.json
