@@ -29,8 +29,12 @@ service cloud.firestore {
     match /users/{userId} {
       allow read, write: if isOwner(userId);
 
-      match /favorites/{favoriteId} {
-        allow read, write: if isOwner(userId);
+      // Favorite doc id = trail id. Only the owner can read or change it,
+      // and the stored userId must be the owner's own uid.
+      match /favorites/{trailId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && request.resource.data.userId == userId;
       }
 
       match /waypoints/{waypointId} {
