@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import 'firebase_options.dart';
 import 'services/app_language.dart';
 import 'constants/app_theme.dart';
+import 'view/activity_summary_screen.dart';
 import 'view/auth_gate.dart';
 import 'view/forgot_password_screen.dart';
 import 'view/home_screen.dart';
@@ -95,6 +96,7 @@ class _MyAppState extends State<MyApp> {
           '/map': (_) => const MapScreen(),
           '/my-trips': (_) => const MyTripsScreen(),
           '/history': (_) => const RouteHistoryScreen(),
+          '/summary': (_) => const ActivitySummaryScreen(),
         },
       ),
     );
