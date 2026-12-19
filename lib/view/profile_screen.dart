@@ -314,6 +314,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
         SettingsCard(
           children: [
             SettingsTile(
+              icon: Icons.route_outlined,
+              iconColor: Colors.white,
+              iconBackground: AppColors.primary,
+              title: 'My activities',
+              caption: 'Past hikes and rides',
+              trailing: const Icon(Icons.chevron_right,
+                  size: 22, color: AppColors.outline),
+              onTap: () => Navigator.pushNamed(context, '/history'),
+            ),
+            SettingsTile(
               icon: Icons.luggage_outlined,
               iconColor: Colors.white,
               iconBackground: AppColors.secondary,
