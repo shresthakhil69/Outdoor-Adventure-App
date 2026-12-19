@@ -15,6 +15,7 @@ import 'view/map_screen.dart';
 import 'view/my_trips_screen.dart';
 import 'view/profile_screen.dart';
 import 'view/register_screen.dart';
+import 'view/route_history_screen.dart';
 import 'view/settings_screen.dart';
 import 'repo/offline_map_repo.dart';
 import 'viewmodel/favorite_view_model.dart';
@@ -93,6 +94,7 @@ class _MyAppState extends State<MyApp> {
           '/level-interest': (_) => const LevelInterestScreen(),
           '/map': (_) => const MapScreen(),
           '/my-trips': (_) => const MyTripsScreen(),
+          '/history': (_) => const RouteHistoryScreen(),
         },
       ),
     );
