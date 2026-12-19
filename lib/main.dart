@@ -18,6 +18,7 @@ import 'view/register_screen.dart';
 import 'view/settings_screen.dart';
 import 'repo/offline_map_repo.dart';
 import 'viewmodel/favorite_view_model.dart';
+import 'viewmodel/history_view_model.dart';
 import 'viewmodel/itinerary_view_model.dart';
 import 'viewmodel/trail_view_model.dart';
 import 'viewmodel/trip_view_model.dart';
@@ -42,6 +43,7 @@ Future<void> main() async {
         ChangeNotifierProvider(create: (_) => ItineraryViewModel()),
         ChangeNotifierProvider(create: (_) => FavoriteViewModel()),
         ChangeNotifierProvider(create: (_) => TripViewModel()),
+        ChangeNotifierProvider(create: (_) => HistoryViewModel()),
       ],
       child: const MyApp(),
     ),
