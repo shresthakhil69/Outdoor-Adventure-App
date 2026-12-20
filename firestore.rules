@@ -40,6 +40,11 @@ service cloud.firestore {
         allow read, write: if isOwner(userId);
       }
 
+      // Recorded hikes and rides (My activities)
+      match /activities/{activityId} {
+        allow read, write: if isOwner(userId);
+      }
+
       // US33: packing checklists
       match /packingLists/{listId} {
         allow read, write: if isOwner(userId);

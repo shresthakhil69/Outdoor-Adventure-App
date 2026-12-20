@@ -9,7 +9,9 @@ import '../widgets/history_tile.dart';
 
 /// "My activities": past hikes and rides, newest first.
 class RouteHistoryScreen extends StatefulWidget {
-  const RouteHistoryScreen({super.key});
+  /// Overridable so tests can run without Firebase.
+  final String? Function()? currentUserId;
+  const RouteHistoryScreen({super.key, this.currentUserId});
 
   @override
   State<RouteHistoryScreen> createState() => _RouteHistoryScreenState();
@@ -28,7 +30,9 @@ class _RouteHistoryScreenState extends State<RouteHistoryScreen> {
 
   void _load() {
     if (!mounted) return;
-    final uid = FirebaseAuth.instance.currentUser?.uid;
+    final uid = widget.currentUserId != null
+        ? widget.currentUserId!()
+        : FirebaseAuth.instance.currentUser?.uid;
     if (uid == null) {
       setState(() => _loggedOut = true);
       return;
@@ -74,7 +78,12 @@ class _RouteHistoryScreenState extends State<RouteHistoryScreen> {
       );
     }
     if (history.activities.isEmpty) {
-      return _message(icon: Icons.hiking, text: 'No activities yet');
+      return _message(
+        illustration: const _EmptyIllustration(),
+        text: 'No activities yet',
+        detail: 'Your hikes and rides will show up here. '
+            'Get out there and record your first adventure!',
+      );
     }
 
     return ListView.separated(
@@ -93,8 +102,10 @@ class _RouteHistoryScreenState extends State<RouteHistoryScreen> {
   }
 
   Widget _message({
-    required IconData icon,
+    IconData? icon,
+    Widget? illustration,
     required String text,
+    String? detail,
     Widget? action,
   }) {
     return Center(
@@ -103,12 +114,41 @@ class _RouteHistoryScreenState extends State<RouteHistoryScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 48, color: AppColors.outline),
+            illustration ?? Icon(icon, size: 48, color: AppColors.outline),
             const SizedBox(height: 12),
             Text(text, textAlign: TextAlign.center, style: AppTextStyles.body),
+            if (detail != null) ...[
+              const SizedBox(height: 8),
+              Text(detail,
+                  textAlign: TextAlign.center, style: AppTextStyles.caption),
+            ],
             if (action != null) ...[const SizedBox(height: 8), action],
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// A hiker and a bike in a soft circle.
+class _EmptyIllustration extends StatelessWidget {
+  const _EmptyIllustration();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 120,
+      height: 120,
+      decoration: const BoxDecoration(
+        color: AppColors.mint,
+        shape: BoxShape.circle,
+      ),
+      child: const Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(Icons.hiking, size: 48, color: AppColors.primary),
+          Icon(Icons.directions_bike, size: 40, color: AppColors.primary),
+        ],
       ),
     );
   }
