@@ -844,6 +844,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
+  Future<void> _logOut() async {
+    final navigator = Navigator.of(context);
+    try {
+      await (widget.authService ?? AuthService.instance).signOut();
+    } catch (e) {
+      debugPrint('Could not sign out: $e');
+      if (mounted) _showSnackBar('Could not log out. Please try again.');
+      return;
+    }
+    navigator.pushNamedAndRemoveUntil('/login', (route) => false);
+  }
+
   void _showLogoutDialog(BuildContext context) {
     showDialog(
       context: context,
@@ -859,10 +871,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             style: ElevatedButton.styleFrom(backgroundColor: AppColors.error),
             onPressed: () {
               Navigator.pop(ctx);
-              Navigator.of(context).pushNamedAndRemoveUntil(
-                '/login',
-                (route) => false,
-              );
+              _logOut();
             },
             child: const Text('Log Out', style: TextStyle(color: Colors.white)),
           ),
