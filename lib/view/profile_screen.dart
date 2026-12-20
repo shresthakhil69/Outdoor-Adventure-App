@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import '../services/app_language.dart';
+import '../services/auth_service.dart';
+import '../utils/user_identity.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_text_styles.dart';
 import '../widgets/app_bottom_nav.dart';
@@ -12,7 +14,9 @@ import '../widgets/settings_tile.dart';
 
 /// Expedition User Profile Screen with Language selection and Log Out button.
 class ProfileScreen extends StatefulWidget {
-  const ProfileScreen({super.key});
+  /// Overridable so tests can run without Firebase.
+  final AuthService? authService;
+  const ProfileScreen({super.key, this.authService});
 
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
@@ -192,7 +196,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     Row(
                       children: [
                         Flexible(
-                          child: Text('Pemba Dorje',
+                          child: Text(UserIdentity.current(widget.authService).name,
                               style: AppTextStyles.cardTitle),
                         ),
                         const SizedBox(width: 6),
@@ -200,7 +204,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             size: 16, color: AppColors.primary),
                       ],
                     ),
-                    Text('@pemba_dorje • Solukhumbu, Nepal',
+                    Text(UserIdentity.current(widget.authService).email,
                         style: AppTextStyles.labelSmall),
                     const SizedBox(height: 6),
                     Wrap(

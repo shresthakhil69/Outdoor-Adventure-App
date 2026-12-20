@@ -32,6 +32,9 @@ class _FakeUser extends Fake implements User {
 
   @override
   final String? displayName;
+
+  @override
+  String? get email => null;
 }
 
 class _FakeAuth extends AuthService {

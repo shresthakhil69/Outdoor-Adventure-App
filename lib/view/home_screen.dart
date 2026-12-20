@@ -5,6 +5,7 @@ import '../model/expedition_model.dart';
 import 'expedition_detail_screen.dart';
 import '../model/trail_model.dart';
 import '../services/auth_service.dart';
+import '../utils/user_identity.dart';
 import '../viewmodel/trail_view_model.dart';
 import '../widgets/app_bottom_nav.dart';
 import '../widgets/app_image.dart';
@@ -69,17 +70,8 @@ class _HomeScreenState extends State<HomeScreen> {
     (Icons.local_cafe, 'Teahouse Routes'),
   ];
 
-  /// First name of the signed-in user, or "Trekker" when there is none.
-  String get _firstName {
-    try {
-      final user = (widget.authService ?? AuthService.instance).currentUser;
-      final name = user?.displayName?.trim() ?? '';
-      if (name.isNotEmpty) return name.split(RegExp(r'\s+')).first;
-    } catch (e) {
-      debugPrint('Could not read the signed-in user: $e');
-    }
-    return 'Trekker';
-  }
+  String get _firstName =>
+      UserIdentity.current(widget.authService).firstName;
 
   @override
   void initState() {

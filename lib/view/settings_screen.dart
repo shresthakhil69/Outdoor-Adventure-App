@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../services/biometric_auth_service.dart';
 import '../services/app_language.dart';
+import '../services/auth_service.dart';
+import '../utils/user_identity.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_text_styles.dart';
 import '../widgets/app_bottom_nav.dart';
@@ -16,7 +18,9 @@ import '../widgets/settings_tile.dart';
 import '../widgets/small_button.dart';
 
 class SettingsScreen extends StatefulWidget {
-  const SettingsScreen({super.key});
+  /// Overridable so tests can run without Firebase.
+  final AuthService? authService;
+  const SettingsScreen({super.key, this.authService});
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
@@ -219,6 +223,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           _AccountSummaryCard(
             manageTitle: _t('manageAccount'),
             manageSubtitle: _t('manageSubtitle'),
+            user: UserIdentity.current(widget.authService),
             onManageAccount: () => _showManageAccountDialog(context),
           ),
           const SizedBox(height: 20),
@@ -812,10 +817,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
           children: [
             Text('Expedition Account', style: AppTextStyles.pageTitle),
             const SizedBox(height: 12),
-            const ListTile(
-              leading: Icon(Icons.person_outline),
-              title: Text('Pemba Dorje'),
-              subtitle: Text('@pemba_dorje'),
+            ListTile(
+              leading: const Icon(Icons.person_outline),
+              title: Text(UserIdentity.current(widget.authService).name),
+              subtitle: Text(UserIdentity.current(widget.authService).email),
             ),
             const ListTile(
               leading: Icon(Icons.badge_outlined),
@@ -925,11 +930,13 @@ class _AccountSummaryCard extends StatelessWidget {
   const _AccountSummaryCard({
     required this.manageTitle,
     required this.manageSubtitle,
+    required this.user,
     required this.onManageAccount,
   });
 
   final String manageTitle;
   final String manageSubtitle;
+  final UserIdentity user;
   final VoidCallback onManageAccount;
 
   @override
@@ -985,7 +992,7 @@ class _AccountSummaryCard extends StatelessWidget {
                     Row(
                       children: [
                         Flexible(
-                          child: Text('Pemba Dorje',
+                          child: Text(user.name,
                               style: AppTextStyles.cardTitle),
                         ),
                         const SizedBox(width: 6),
@@ -993,7 +1000,7 @@ class _AccountSummaryCard extends StatelessWidget {
                             size: 16, color: AppColors.primary),
                       ],
                     ),
-                    Text('@pemba_dorje • Solukhumbu, Nepal',
+                    Text(user.email,
                         style: AppTextStyles.labelSmall),
                     const SizedBox(height: 4),
                     Wrap(
