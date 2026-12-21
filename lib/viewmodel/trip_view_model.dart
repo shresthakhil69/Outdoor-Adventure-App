@@ -1,11 +1,12 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 import '../model/invite_model.dart';
 import '../model/trip_model.dart';
 import '../repo/trip_repo.dart';
-import '../repo/trip_repo_impl.dart';
+import '../repo/trip_repo_implement.dart';
 import '../utils/invite_validator.dart';
 import '../utils/ride_estimate.dart';
+import '../repo/trip_repo_implement.dart';
 
 class PackingItem {
   final String id;
@@ -43,7 +44,7 @@ class TripViewModel extends ChangeNotifier {
   final Map<String, List<InviteModel>> _invites = {};
 
   TripViewModel({TripRepo? tripRepo})
-      : _tripRepo = tripRepo ?? TripRepoImpl() {
+      : _tripRepo = tripRepo ?? TripRepoImplement() {
     _initChecklists();
   }
 
@@ -361,8 +362,8 @@ class TripViewModel extends ChangeNotifier {
     final duration = estimateRideDuration(routeDistanceKm, avgSpeedKmh);
     final estimatedEndTime = startTime.add(duration);
 
-    final notes = 'Weekend Cycling Ride • Distance: ${routeDistanceKm.toStringAsFixed(1)}km • '
-        'Avg Speed: ${avgSpeedKmh.toStringAsFixed(0)}km/h • '
+    final notes = 'Weekend Cycling Ride â€¢ Distance: ${routeDistanceKm.toStringAsFixed(1)}km â€¢ '
+        'Avg Speed: ${avgSpeedKmh.toStringAsFixed(0)}km/h â€¢ '
         'Est. Duration: ${formatDuration(duration)}';
 
     return await createTrip(

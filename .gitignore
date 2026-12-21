@@ -56,3 +56,6 @@ app.*.map.json
 .vscode/
 .DS_Store
 Thumbs.db
+
+serviceAccountKey*.json
+*.json.json

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_colors.dart';
+import '../constants/app_colors.dart';
 
 /// White rounded card that stacks its children with dividers in between.
 class SettingsCard extends StatelessWidget {

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:outdoor_adventure/theme/app_colors.dart';
-import 'package:outdoor_adventure/theme/app_text_styles.dart';
+import 'package:outdoor_adventure/constants/app_colors.dart';
+import 'package:outdoor_adventure/constants/app_text_styles.dart';
 
 /// Small rounded label: "Single Choice", "Recommended".
 /// Named ProfilePillBadge so it doesn't clash with PillBadge in pill_badge.dart.

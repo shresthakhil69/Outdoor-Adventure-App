@@ -1,11 +1,12 @@
-import 'package:firebase_core/firebase_core.dart';
+﻿import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'firebase_options.dart';
 import 'services/app_language.dart';
-import 'theme/app_theme.dart';
+import 'constants/app_theme.dart';
 import 'view/create_trip_screen.dart';
+import 'constants/app_theme.dart';
 import 'view/home_screen.dart';
 import 'view/level_interest_screen.dart';
 import 'view/login_screen.dart';
@@ -15,9 +16,12 @@ import 'view/profile_screen.dart';
 import 'view/register_screen.dart';
 import 'view/saved_screen.dart';
 import 'view/settings_screen.dart';
+import 'view/create_trip_screen.dart';
 import 'viewmodel/favorite_view_model.dart';
 import 'viewmodel/trail_view_model.dart';
 import 'viewmodel/trip_view_model.dart';
+
+
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
