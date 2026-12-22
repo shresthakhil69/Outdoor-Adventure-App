@@ -1173,7 +1173,7 @@ ExpeditionModel expeditionFromTrail(TrailModel t) {
   final derived = _derive(t, c);
   final stages = c?.stages ?? derived.stages;
   final useRelative = !(c != null && c.profile.length >= 2);
-  final profile = useRelative ? derived.profile : c!.profile;
+  final profile = useRelative ? derived.profile : c.profile;
 
   return ExpeditionModel(
     id: lower.replaceAll(' ', '-'),
@@ -1295,8 +1295,8 @@ _Derived _derive(TrailModel t, _Curated? c) {
   final gain = _firstNum(t.elevationLabel);
   final hrs = _hours(t.durationLabel);
   final hasProfile = c != null && c.profile.length >= 2;
-  final start = hasProfile ? c!.profile.first.name : 'Trailhead';
-  final end = hasProfile ? c!.profile.last.name : 'End of Trail';
+  final start = hasProfile ? c.profile.first.name : 'Trailhead';
+  final end = hasProfile ? c.profile.last.name : 'End of Trail';
   const df = [0.35, 0.40, 0.25];
   const gf = [0.30, 0.50, 0.20];
 
