@@ -1,4 +1,4 @@
-import '../model/trip_model.dart';
+﻿import '../model/trip_model.dart';
 
 abstract class TripRepo {
   Future<String> createTrip(TripModel trip);

@@ -1,4 +1,4 @@
-import 'dart:math' as math;
+﻿import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -10,7 +10,7 @@ import '../viewmodel/favorite_view_model.dart';
 import '../widgets/app_bottom_nav.dart';
 import '../widgets/app_top_bar.dart';
 
-/// S08 – Trail Details. Opened from "Load Expedition GPX" on the home screen.
+/// S08 â€“ Trail Details. Opened from "Load Expedition GPX" on the home screen.
 /// Uses the SAME AppTopBar / AppBottomNav as every other screen.
 
 class _C {
@@ -207,7 +207,7 @@ class _ExpeditionDetailScreenState extends State<ExpeditionDetailScreen> {
                 _GlassBtn(
                     icon: Icons.share_outlined,
                     size: 44,
-                    onTap: () => _toast('Sharing "${e.title}"…')),
+                    onTap: () => _toast('Sharing "${e.title}"â€¦')),
                 const SizedBox(width: 4),
                 Builder(builder: (ctx) {
                   final favs = ctx.watch<FavoriteViewModel>();
@@ -822,7 +822,7 @@ class _ExpeditionDetailScreenState extends State<ExpeditionDetailScreen> {
             SizedBox(
               height: 52,
               child: ElevatedButton.icon(
-                onPressed: () => _toast('Opening topographic map…'),
+                onPressed: () => _toast('Opening topographic mapâ€¦'),
                 icon: const Icon(Icons.explore_outlined, size: 18),
                 label: Text('Map',
                     style: _t(14, FontWeight.w700,
@@ -954,7 +954,7 @@ class _ExpeditionDetailScreenState extends State<ExpeditionDetailScreen> {
                       : () {
                     Navigator.pop(ctx);
                     _toast(
-                        'Plan saved: ${e.title} • ${date!.day}/${date!.month}/${date!.year} • $people ${people == 1 ? 'person' : 'people'}${guide ? ' • with guide' : ''}');
+                        'Plan saved: ${e.title} â€¢ ${date!.day}/${date!.month}/${date!.year} â€¢ $people ${people == 1 ? 'person' : 'people'}${guide ? ' â€¢ with guide' : ''}');
                   },
                   child: Text('Confirm Plan',
                       style: _t(14, FontWeight.w700, color: Colors.white)),
@@ -1268,7 +1268,7 @@ class _ReviewCard extends StatelessWidget {
                             size: 15, color: _C.accent),
                       ],
                     ),
-                    Text('${r.role} • ${r.date}',
+                    Text('${r.role} â€¢ ${r.date}',
                         style: _t(11, FontWeight.w500,
                             color: _C.textSoft, spacing: 0.4)),
                   ],
@@ -1292,7 +1292,7 @@ class _ReviewCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12),
-          Text('“${r.text}”',
+          Text('â€œ${r.text}â€',
               style: _t(14, FontWeight.w400, height: 23, spacing: 0.25)),
           const SizedBox(height: 12),
           const Divider(height: 1, color: _C.chip),
@@ -1309,7 +1309,7 @@ class _ReviewCard extends StatelessWidget {
                       style: _t(11, FontWeight.w500, color: _C.textSoft)),
                 ],
               ),
-              Text('Read all reviews →',
+              Text('Read all reviews â†’',
                   style: _t(11, FontWeight.w700, color: _C.deep)),
             ],
           ),

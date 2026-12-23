@@ -1,4 +1,4 @@
-import '../model/marker_model.dart';
+﻿import '../model/marker_model.dart';
 
 abstract class MarkerRepo {
   Future<List<MarkerModel>> getMarkersForTrail(String trailId);

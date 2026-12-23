@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../services/auth_service.dart';
 
 /// Shared handler for passwordless Google Sign-In from Login and Register view.

@@ -1,4 +1,4 @@
-import 'package:firebase_auth/firebase_auth.dart';
+﻿import 'package:firebase_auth/firebase_auth.dart';
 
 /// Id of the logged-in user. Falls back to 'guest' when nobody is signed in
 /// or Firebase is not ready, so the screens still work while testing.

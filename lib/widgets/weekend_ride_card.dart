@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../model/trail_model.dart';
-import '../theme/app_colors.dart';
-import '../theme/app_text_styles.dart';
+import '../constants/app_colors.dart';
+import '../constants/app_text_styles.dart';
 import '../utils/current_user.dart';
 import '../utils/ride_estimate.dart';
 import '../view/my_trips_screen.dart';

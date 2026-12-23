@@ -1,4 +1,4 @@
-import '../model/trail_model.dart';
+﻿import '../model/trail_model.dart';
 
 /// Sample trails: used to fill the Firestore `trails` collection once
 /// (TrailViewModel.seedSampleTrails) and as a fallback while it is empty.
@@ -7,7 +7,7 @@ const sampleTrails = <TrailModel>[
   TrailModel(
     id: 'poon-hill',
     name: 'Poon Hill Sunrise Trek',
-    subtitle: 'Ghorepani • Rhododendron Woods',
+    subtitle: 'Ghorepani â€¢ Rhododendron Woods',
     region: 'Annapurna',
     activity: 'Trekking',
     difficulty: 'Moderate',
@@ -25,7 +25,7 @@ const sampleTrails = <TrailModel>[
   TrailModel(
     id: 'phewa-ridge',
     name: 'Phewa Lake Ridge Circuit',
-    subtitle: 'Pokhara Rim • Singletrack MTB',
+    subtitle: 'Pokhara Rim â€¢ Singletrack MTB',
     region: 'Pokhara',
     activity: 'Cycling',
     difficulty: 'Moderate',
@@ -42,7 +42,7 @@ const sampleTrails = <TrailModel>[
   TrailModel(
     id: 'sarangkot',
     name: 'Sarangkot Viewpoint Trail',
-    subtitle: 'Old Village Stairway • Valley Panoramas',
+    subtitle: 'Old Village Stairway â€¢ Valley Panoramas',
     region: 'Pokhara',
     activity: 'Hiking',
     difficulty: 'Easy',
@@ -59,7 +59,7 @@ const sampleTrails = <TrailModel>[
   TrailModel(
     id: 'abc',
     name: 'Annapurna Base Camp Trek',
-    subtitle: 'Modi Khola Valley • Sanctuary Trail',
+    subtitle: 'Modi Khola Valley â€¢ Sanctuary Trail',
     region: 'Annapurna',
     activity: 'Trekking',
     difficulty: 'Hard',
@@ -77,7 +77,7 @@ const sampleTrails = <TrailModel>[
   TrailModel(
     id: 'shivapuri',
     name: 'Shivapuri Nagarjun Day Hike',
-    subtitle: 'Kathmandu Valley Rim • Forest Trail',
+    subtitle: 'Kathmandu Valley Rim â€¢ Forest Trail',
     region: 'Kathmandu',
     activity: 'Hiking',
     difficulty: 'Easy',
@@ -93,7 +93,7 @@ const sampleTrails = <TrailModel>[
   TrailModel(
     id: 'langtang',
     name: 'Langtang Valley & Kyanjin Gompa',
-    subtitle: 'Rasuwa District • Tamang Heritage',
+    subtitle: 'Rasuwa District â€¢ Tamang Heritage',
     region: 'Langtang',
     activity: 'Trekking',
     difficulty: 'Moderate',
@@ -111,7 +111,7 @@ const sampleTrails = <TrailModel>[
   TrailModel(
     id: 'phulchoki',
     name: 'Phulchoki Hill Ride',
-    subtitle: 'Godawari • Forest Road Climb',
+    subtitle: 'Godawari â€¢ Forest Road Climb',
     region: 'Kathmandu',
     activity: 'Cycling',
     difficulty: 'Moderate',
@@ -127,7 +127,7 @@ const sampleTrails = <TrailModel>[
   TrailModel(
     id: 'muktinath',
     name: 'Muktinath Pilgrimage Route',
-    subtitle: 'Mustang • Sacred Temple Trail',
+    subtitle: 'Mustang â€¢ Sacred Temple Trail',
     region: 'Mustang',
     activity: 'Trekking',
     difficulty: 'Moderate',
@@ -144,7 +144,7 @@ const sampleTrails = <TrailModel>[
   TrailModel(
     id: 'panchase',
     name: 'Panchase Ridge Campsite Trail',
-    subtitle: 'Pokhara • Ridge Camping',
+    subtitle: 'Pokhara â€¢ Ridge Camping',
     region: 'Pokhara',
     activity: 'Camping',
     difficulty: 'Easy',

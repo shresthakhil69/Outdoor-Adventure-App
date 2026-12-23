@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 /// Shadows for the Level and Interests screen (Biraj).
 /// Named ProfileShadows so it doesn't clash with AppShadows in app_theme.dart.

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 import 'trail_model.dart';
 
@@ -120,8 +120,8 @@ class ExpeditionData {
     id: 'annapurna',
     image: 'assets/images/annapurna.jpg',
     title: 'Annapurna Circuit: Thorong La Pass',
-    region: 'Manang & Mustang • Gandaki, Nepal',
-    levelBadge: 'Moderate • ACAP + TIMS',
+    region: 'Manang & Mustang â€¢ Gandaki, Nepal',
+    levelBadge: 'Moderate â€¢ ACAP + TIMS',
     maxAltLabel: 'Max 5,416 m',
     rankLabel: 'Top Ranked #1 Nepal Trek',
     rating: 4.9,
@@ -132,13 +132,13 @@ class ExpeditionData {
     distanceSub: 'Circuit Loop',
     gain: '+5,416 m',
     gainSub: 'Thorong La Pass',
-    pace: '12–14 Days',
+    pace: '12â€“14 Days',
     paceSub: 'Teahouse Trek',
     grade: 'Mod / Alpine',
     gradeSub: 'Class 2 Non-tech',
     advisoryTitle: 'Mandatory Altitude Protocol',
     advisoryText:
-    'Minimum 48-hour acclimatization required in Manang (3,519m). Current reports indicate compact hardpack snow & wind chill -14°C above Thorong Phedi (4,525m).',
+    'Minimum 48-hour acclimatization required in Manang (3,519m). Current reports indicate compact hardpack snow & wind chill -14Â°C above Thorong Phedi (4,525m).',
     profile: [
       ExpeditionWaypoint('Besisahar', 820),
       ExpeditionWaypoint('Bahundanda', 1310),
@@ -156,7 +156,7 @@ class ExpeditionData {
     avgClimb: 'Avg climb: +580m / day',
     descent: 'Descent: -1,850m day 10',
     about:
-    'A quintessential Himalayan traverse circumambulating the Annapurna massif. Walk through subtropical bamboo forests and rhododendron woods before ascending into the rain-shadow high alpine plateaus of the Tibetan borderland. Teahouses every 3–5 hours offer warm wood stoves, garlic dal bhat, and bed shelter.',
+    'A quintessential Himalayan traverse circumambulating the Annapurna massif. Walk through subtropical bamboo forests and rhododendron woods before ascending into the rain-shadow high alpine plateaus of the Tibetan borderland. Teahouses every 3â€“5 hours offer warm wood stoves, garlic dal bhat, and bed shelter.',
     highlights: [
       ExpeditionHighlight(Icons.local_cafe_outlined, 'Teahouses & Dal Bhat'),
       ExpeditionHighlight(Icons.cloud_done_outlined, '100% Topo Map Offline'),
@@ -169,86 +169,86 @@ class ExpeditionData {
     stages: [
       ExpeditionStage(
         number: '01',
-        title: 'Besisahar → Bahundanda',
-        detail: '820m → 1,310m • ~5h trek',
+        title: 'Besisahar â†’ Bahundanda',
+        detail: '820m â†’ 1,310m â€¢ ~5h trek',
         note:
         'Start in the Marsyangdi valley. Many trekkers take a jeep for the first days to save time, which is fine.',
       ),
       ExpeditionStage(
         number: '02',
-        title: 'Bahundanda → Chamje',
-        detail: '1,310m → 1,430m • via Jagat • ~6h',
+        title: 'Bahundanda â†’ Chamje',
+        detail: '1,310m â†’ 1,430m â€¢ via Jagat â€¢ ~6h',
         note:
         'Rice terraces, waterfalls and suspension bridges. The valley narrows and the climate is still warm and subtropical.',
       ),
       ExpeditionStage(
         number: '03',
-        title: 'Chamje → Dharapani',
-        detail: '1,430m → 1,860m • via Tal • ~6h',
+        title: 'Chamje â†’ Dharapani',
+        detail: '1,430m â†’ 1,860m â€¢ via Tal â€¢ ~6h',
         note:
         'You enter Manang district near Tal, a village beside a wide river flat. The landscape starts turning alpine.',
       ),
       ExpeditionStage(
         number: '04',
-        title: 'Dharapani → Chame',
-        detail: '1,860m → 2,670m • pine forest • ~6h',
+        title: 'Dharapani â†’ Chame',
+        detail: '1,860m â†’ 2,670m â€¢ pine forest â€¢ ~6h',
         note:
         'Pine and fir forest with the first views of Annapurna II. Chame is the district headquarters and has natural hot springs nearby.',
       ),
       ExpeditionStage(
         number: '05',
-        title: 'Chame → Pisang',
-        detail: '2,670m → 3,300m • apple orchards • ~5h',
+        title: 'Chame â†’ Pisang',
+        detail: '2,670m â†’ 3,300m â€¢ apple orchards â€¢ ~5h',
         note:
         'The valley turns drier and more Tibetan in feel, under the huge curved rock face of Paungda Danda. Choose Lower or Upper Pisang.',
       ),
       ExpeditionStage(
         number: '06',
-        title: 'Pisang → Manang',
-        detail: '3,300m → 3,519m • high route via Ngawal • ~6h',
+        title: 'Pisang â†’ Manang',
+        detail: '3,300m â†’ 3,519m â€¢ high route via Ngawal â€¢ ~6h',
         note:
         'The high route via Ngawal has far better views of Annapurna III and Gangapurna and helps with acclimatization.',
       ),
       ExpeditionStage(
         number: '07',
         title: 'Manang Rest Day (Acclimatize)',
-        detail: '3,519m • Ice Lake side hike to ~4,600m • sleep low',
+        detail: '3,519m â€¢ Ice Lake side hike to ~4,600m â€¢ sleep low',
         note:
         'Spend two nights in Manang. Walk to Gangapurna Lake or climb toward Ice Lake, then sleep back at 3,500m. The local altitude clinic gives daily talks.',
       ),
       ExpeditionStage(
         number: '08',
-        title: 'Manang → Yak Kharka',
-        detail: '3,519m → 4,018m • ~4h',
+        title: 'Manang â†’ Yak Kharka',
+        detail: '3,519m â†’ 4,018m â€¢ ~4h',
         note:
         'A short day above the treeline. Walk slowly and drink plenty of water. Short days here protect you on the pass.',
       ),
       ExpeditionStage(
         number: '09',
-        title: 'Yak Kharka → Thorong High Camp',
-        detail: '4,018m → 4,880m • via Thorong Phedi 4,525m • ~5–6h',
+        title: 'Yak Kharka â†’ Thorong High Camp',
+        detail: '4,018m â†’ 4,880m â€¢ via Thorong Phedi 4,525m â€¢ ~5â€“6h',
         note:
         'Take care on the steep slope near Phedi and watch for falling rock. Sleep at Phedi or push up to High Camp for a shorter pass day.',
       ),
       ExpeditionStage(
         number: '10',
-        title: 'Thorong High Camp → Muktinath',
-        detail: 'Pass summit 5,416m • 04:00 AM start',
+        title: 'Thorong High Camp â†’ Muktinath',
+        detail: 'Pass summit 5,416m â€¢ 04:00 AM start',
         note:
-        'Leave by 4 AM and cross before the afternoon winds. Roughly 8–10 hours to Muktinath. Do not attempt in poor visibility.',
+        'Leave by 4 AM and cross before the afternoon winds. Roughly 8â€“10 hours to Muktinath. Do not attempt in poor visibility.',
         crux: true,
       ),
       ExpeditionStage(
         number: '11',
-        title: 'Muktinath → Jomsom',
-        detail: '3,800m → 2,720m • via Kagbeni • ~7h',
+        title: 'Muktinath â†’ Jomsom',
+        detail: '3,800m â†’ 2,720m â€¢ via Kagbeni â€¢ ~7h',
         note:
         'A windy Kali Gandaki valley. Start early because the afternoon wind is strong. Kagbeni is a medieval-looking village worth a stop.',
       ),
       ExpeditionStage(
         number: '12',
-        title: 'Jomsom → Pokhara',
-        detail: '2,720m → 822m • fly ~25 min or drive',
+        title: 'Jomsom â†’ Pokhara',
+        detail: '2,720m â†’ 822m â€¢ fly ~25 min or drive',
         note:
         'Flights run in the morning when the wind is calm and can be delayed by weather. Keep a spare day in your plan.',
       ),
@@ -273,10 +273,10 @@ class ExpeditionData {
       ),
     ],
     bestSeason: [
-      'Oct – Nov: Clear skies, stable weather, busiest season',
-      'Mar – May: Rhododendrons in bloom, warmer, some haze',
-      'Dec – Feb: Cold, pass often closed by snow',
-      'Jun – Sep: Monsoon rain on the southern side; the upper circuit is drier',
+      'Oct â€“ Nov: Clear skies, stable weather, busiest season',
+      'Mar â€“ May: Rhododendrons in bloom, warmer, some haze',
+      'Dec â€“ Feb: Cold, pass often closed by snow',
+      'Jun â€“ Sep: Monsoon rain on the southern side; the upper circuit is drier',
     ],
     permits: [
       'ACAP (Annapurna Conservation Area Permit)',
@@ -285,8 +285,8 @@ class ExpeditionData {
       'Fees change often. Confirm current prices with the Nepal Tourism Board',
     ],
     packing: [
-      'Layered warm clothing + down jacket (-15°C)',
-      'Sleeping bag rated to -10°C',
+      'Layered warm clothing + down jacket (-15Â°C)',
+      'Sleeping bag rated to -10Â°C',
       'Microspikes / crampons for the pass',
       'Trekking poles',
       'Water purification tablets or filter',
@@ -298,7 +298,7 @@ class ExpeditionData {
     acclimatization: [
       'Above 3,000m, sleep no more than 500m higher than the previous night',
       'Rest day in Manang is mandatory, not optional',
-      'Drink 3–4 litres of water daily',
+      'Drink 3â€“4 litres of water daily',
       'Headache, nausea, or dizziness: do not go higher. Descend if it worsens',
       'Never trek alone on the pass day',
     ],
@@ -314,8 +314,8 @@ class ExpeditionData {
     id: 'langtang',
     image: 'assets/images/langtang.jpg',
     title: 'Langtang Valley & Kyanjin Gompa',
-    region: 'Rasuwa District • Tamang Heritage Trail',
-    levelBadge: 'Moderate • LNP + TIMS',
+    region: 'Rasuwa District â€¢ Tamang Heritage Trail',
+    levelBadge: 'Moderate â€¢ LNP + TIMS',
     maxAltLabel: 'Max 4,984 m',
     rankLabel: 'Top Ranked Short Trek',
     rating: 4.8,
@@ -326,7 +326,7 @@ class ExpeditionData {
     distanceSub: 'Out & Back',
     gain: '+3,480 m',
     gainSub: 'To Tserko Ri',
-    pace: '6–7 Days',
+    pace: '6â€“7 Days',
     paceSub: 'Teahouse Trek',
     grade: 'Moderate',
     gradeSub: 'Low AMS Risk',
@@ -355,51 +355,51 @@ class ExpeditionData {
     stages: [
       ExpeditionStage(
         number: '01',
-        title: 'Syabrubesi → Lama Hotel',
-        detail: '1,503m → 2,470m • forest climb • ~6h',
+        title: 'Syabrubesi â†’ Lama Hotel',
+        detail: '1,503m â†’ 2,470m â€¢ forest climb â€¢ ~6h',
         note:
         'Climb through dense oak and rhododendron forest along the Langtang Khola. Langur monkeys and, with luck, red pandas live here.',
       ),
       ExpeditionStage(
         number: '02',
-        title: 'Lama Hotel → Langtang Village',
-        detail: '2,470m → 3,430m • ~6h',
+        title: 'Lama Hotel â†’ Langtang Village',
+        detail: '2,470m â†’ 3,430m â€¢ ~6h',
         note:
         'The forest opens into a wide U-shaped valley with big views of Langtang Lirung (7,227m).',
       ),
       ExpeditionStage(
         number: '03',
-        title: 'Langtang → Kyanjin Gompa',
-        detail: '3,430m → 3,870m • ~3h',
+        title: 'Langtang â†’ Kyanjin Gompa',
+        detail: '3,430m â†’ 3,870m â€¢ ~3h',
         note:
         'A short day. Spend the afternoon at the cheese factory and the gompa, and sleep here two nights to acclimatize.',
       ),
       ExpeditionStage(
         number: '04',
-        title: 'Kyanjin Gompa → Tserko Ri',
-        detail: 'Summit 4,984m • 04:30 AM start',
+        title: 'Kyanjin Gompa â†’ Tserko Ri',
+        detail: 'Summit 4,984m â€¢ 04:30 AM start',
         note:
         'Steep, but not technical. Leave in the dark to catch sunrise and be back for breakfast. Turn around if the weather closes in.',
         crux: true,
       ),
       ExpeditionStage(
         number: '05',
-        title: 'Kyanjin Gompa → Lama Hotel',
-        detail: '3,870m → 2,470m • long descent • ~7h',
+        title: 'Kyanjin Gompa â†’ Lama Hotel',
+        detail: '3,870m â†’ 2,470m â€¢ long descent â€¢ ~7h',
         note:
         'Retrace the valley downhill. Your knees will thank you for trekking poles.',
       ),
       ExpeditionStage(
         number: '06',
-        title: 'Lama Hotel → Syabrubesi',
-        detail: '2,470m → 1,503m • ~5h',
+        title: 'Lama Hotel â†’ Syabrubesi',
+        detail: '2,470m â†’ 1,503m â€¢ ~5h',
         note:
         'Easy descent through forest. Celebrate with hot springs at nearby Tatopani if time allows.',
       ),
       ExpeditionStage(
         number: '07',
-        title: 'Syabrubesi → Kathmandu',
-        detail: '1,503m → ~1,400m • 7–8h by bus or jeep',
+        title: 'Syabrubesi â†’ Kathmandu',
+        detail: '1,503m â†’ ~1,400m â€¢ 7â€“8h by bus or jeep',
         note:
         'Roads can be slow in monsoon. Book your seat the day before and leave early.',
       ),
@@ -424,10 +424,10 @@ class ExpeditionData {
       ),
     ],
     bestSeason: [
-      'Mar – May: Rhododendron bloom, clear mornings',
-      'Oct – Nov: Best visibility and stable weather',
-      'Dec – Feb: Cold but quiet, snow above Langtang village',
-      'Jun – Sep: Monsoon, leeches and landslide risk. Not recommended',
+      'Mar â€“ May: Rhododendron bloom, clear mornings',
+      'Oct â€“ Nov: Best visibility and stable weather',
+      'Dec â€“ Feb: Cold but quiet, snow above Langtang village',
+      'Jun â€“ Sep: Monsoon, leeches and landslide risk. Not recommended',
     ],
     permits: [
       'Langtang National Park entry permit',
@@ -436,8 +436,8 @@ class ExpeditionData {
       'Fees change often. Confirm current prices before you travel',
     ],
     packing: [
-      'Warm layers + down jacket (-10°C at Kyanjin)',
-      'Sleeping bag rated to -5°C',
+      'Warm layers + down jacket (-10Â°C at Kyanjin)',
+      'Sleeping bag rated to -5Â°C',
       'Waterproof shell + trekking poles',
       'Water purification tablets or filter',
       'Sunglasses + sunscreen SPF 50',
@@ -452,7 +452,7 @@ class ExpeditionData {
       'Headache or nausea: rest or descend. Do not push on',
     ],
     proTips: [
-      'Take the early bus from Kathmandu to Syabrubesi (7–8 hours)',
+      'Take the early bus from Kathmandu to Syabrubesi (7â€“8 hours)',
       'Try the fresh yak cheese and apple pie at Kyanjin',
       'Respect the mani walls: pass them on the left side',
       'The offline GPX works even where phone signal fails',
@@ -522,51 +522,51 @@ const Map<String, _Curated> _curated = {
     stages: [
       ExpeditionStage(
         number: '01',
-        title: 'Nayapul → Ghandruk',
-        detail: '1,070m → 1,940m • stone steps • ~6h',
+        title: 'Nayapul â†’ Ghandruk',
+        detail: '1,070m â†’ 1,940m â€¢ stone steps â€¢ ~6h',
         note:
         'A steady climb past terraced fields to a large Gurung village. A jeep can shorten this day.',
       ),
       ExpeditionStage(
         number: '02',
-        title: 'Ghandruk → Chhomrong',
-        detail: '1,940m → 2,170m • ups and downs • ~6h',
+        title: 'Ghandruk â†’ Chhomrong',
+        detail: '1,940m â†’ 2,170m â€¢ ups and downs â€¢ ~6h',
         note:
         'A long day across the Kyumnu Khola valley. Chhomrong is the last big village with shops.',
       ),
       ExpeditionStage(
         number: '03',
-        title: 'Chhomrong → Himalaya',
-        detail: '2,170m → 2,873m • via Sinuwa & Bamboo • ~7h',
+        title: 'Chhomrong â†’ Himalaya',
+        detail: '2,170m â†’ 2,873m â€¢ via Sinuwa & Bamboo â€¢ ~7h',
         note:
         'Quiet bamboo and rhododendron forest. Snow can linger on the upper sections in winter and spring.',
       ),
       ExpeditionStage(
         number: '04',
-        title: 'Himalaya → Machapuchare Base Camp',
-        detail: '2,873m → 3,700m • via Deurali • ~6h',
+        title: 'Himalaya â†’ Machapuchare Base Camp',
+        detail: '2,873m â†’ 3,700m â€¢ via Deurali â€¢ ~6h',
         note:
         'The valley opens up as you leave the trees. Sleep at MBC to be close for sunrise.',
       ),
       ExpeditionStage(
         number: '05',
-        title: 'MBC → Annapurna Base Camp',
-        detail: '3,700m → 4,130m • sunrise at base camp • ~3h',
+        title: 'MBC â†’ Annapurna Base Camp',
+        detail: '3,700m â†’ 4,130m â€¢ sunrise at base camp â€¢ ~3h',
         note:
         'Reach the basin for first light. Avoid this section after fresh snowfall because of avalanche risk.',
         crux: true,
       ),
       ExpeditionStage(
         number: '06',
-        title: 'ABC → Bamboo',
-        detail: '4,130m → 2,310m • long descent • ~8h',
+        title: 'ABC â†’ Bamboo',
+        detail: '4,130m â†’ 2,310m â€¢ long descent â€¢ ~8h',
         note:
         'A big drop in one day. Poles help your knees, and Bamboo has simple lodges.',
       ),
       ExpeditionStage(
         number: '07',
-        title: 'Bamboo → Jhinu → Nayapul',
-        detail: '2,310m → 1,780m → 1,070m • hot springs • ~7h',
+        title: 'Bamboo â†’ Jhinu â†’ Nayapul',
+        detail: '2,310m â†’ 1,780m â†’ 1,070m â€¢ hot springs â€¢ ~7h',
         note:
         'Soak in the natural hot springs near Jhinu, then walk or drive out to Nayapul for the road to Pokhara.',
       ),
@@ -609,9 +609,9 @@ const Map<String, _Curated> _curated = {
       ExpeditionHighlight(Icons.cloud_done_outlined, 'Offline GPX'),
     ],
     stageTitles: [
-      'Old Village Stairway → Stone Steps',
-      'Stone Steps → Upper Ridge',
-      'Upper Ridge → Sarangkot Viewpoint',
+      'Old Village Stairway â†’ Stone Steps',
+      'Stone Steps â†’ Upper Ridge',
+      'Upper Ridge â†’ Sarangkot Viewpoint',
     ],
     stageNotes: [
       'Start on the old stairway through the village. The start altitude is approximate and comes from this trail ascent.',
@@ -619,9 +619,9 @@ const Map<String, _Curated> _curated = {
       'The path levels out near the top. Find a spot on the viewpoint terrace early for the best light.',
     ],
     bestSeason: [
-      'Oct – Apr: clearest sunrise views',
-      'Jun – Sep: monsoon, cloud often hides the peaks',
-      'Dec – Feb: cold mornings but crisp air',
+      'Oct â€“ Apr: clearest sunrise views',
+      'Jun â€“ Sep: monsoon, cloud often hides the peaks',
+      'Dec â€“ Feb: cold mornings but crisp air',
     ],
     tips: [
       'Reach the top about 30 minutes before sunrise',
@@ -642,9 +642,9 @@ const Map<String, _Curated> _curated = {
       ExpeditionHighlight(Icons.cloud_done_outlined, 'Offline GPX'),
     ],
     stageTitles: [
-      'Trailhead → Forest Climb',
-      'Forest Climb → Ridge Line',
-      'Ridge Line → Campsite Viewpoint',
+      'Trailhead â†’ Forest Climb',
+      'Forest Climb â†’ Ridge Line',
+      'Ridge Line â†’ Campsite Viewpoint',
     ],
     stageNotes: [
       'A steady start through mixed forest. Easy to moderate walking.',
@@ -652,9 +652,9 @@ const Map<String, _Curated> _curated = {
       'Arrive in the afternoon to pitch your tent and enjoy the sunset over the valley.',
     ],
     bestSeason: [
-      'Mar – Apr: rhododendron bloom and clear mornings',
-      'Oct – Nov: stable weather and sharp views',
-      'Jun – Sep: monsoon, leeches and cloud',
+      'Mar â€“ Apr: rhododendron bloom and clear mornings',
+      'Oct â€“ Nov: stable weather and sharp views',
+      'Jun â€“ Sep: monsoon, leeches and cloud',
     ],
     permits: [
       'A local forest or community fee may apply',
@@ -697,23 +697,23 @@ const Map<String, _Curated> _curated = {
     stages: [
       ExpeditionStage(
         number: '01',
-        title: 'Ulleri → Ghorepani',
-        detail: '2,070m → 2,874m • stone staircases • ~4h',
+        title: 'Ulleri â†’ Ghorepani',
+        detail: '2,070m â†’ 2,874m â€¢ stone staircases â€¢ ~4h',
         note:
         'The famous Ulleri steps are the hard part. Take it slowly and stop often.',
       ),
       ExpeditionStage(
         number: '02',
         title: 'Poon Hill Sunrise',
-        detail: '2,874m → 3,210m • 04:45 AM start • 45 min climb',
+        detail: '2,874m â†’ 3,210m â€¢ 04:45 AM start â€¢ 45 min climb',
         note:
         'Reach the viewpoint before dawn. It is cold and busy, so find your spot early.',
         crux: true,
       ),
       ExpeditionStage(
         number: '03',
-        title: 'Ghorepani → Ghandruk (optional)',
-        detail: 'Via Tadapani • rhododendron forest',
+        title: 'Ghorepani â†’ Ghandruk (optional)',
+        detail: 'Via Tadapani â€¢ rhododendron forest',
         note:
         'Easier walking with big views. Ghandruk is a large Gurung village with a museum.',
       ),
@@ -727,10 +727,10 @@ const Map<String, _Curated> _curated = {
       'Fees change. Confirm current prices before you go',
     ],
     bestSeason: [
-      'Mar – May: rhododendron in bloom',
-      'Oct – Nov: clearest mountain views',
-      'Dec – Feb: cold, snow near Ghorepani',
-      'Jun – Sep: monsoon. Not recommended',
+      'Mar â€“ May: rhododendron in bloom',
+      'Oct â€“ Nov: clearest mountain views',
+      'Dec â€“ Feb: cold, snow near Ghorepani',
+      'Jun â€“ Sep: monsoon. Not recommended',
     ],
   ),
   'australian camp': _Curated(
@@ -815,22 +815,22 @@ const Map<String, _Curated> _curated = {
     stages: [
       ExpeditionStage(
         number: '01',
-        title: 'Kande → Forest Camp',
-        detail: '1,770m → 2,520m • steady forest climb',
+        title: 'Kande â†’ Forest Camp',
+        detail: '1,770m â†’ 2,520m â€¢ steady forest climb',
         note:
         'Easy first day through oak and rhododendron forest, with several teahouses.',
       ),
       ExpeditionStage(
         number: '02',
-        title: 'Forest Camp → High Camp',
-        detail: '2,520m → 3,580m • open ridge above the trees',
+        title: 'Forest Camp â†’ High Camp',
+        detail: '2,520m â†’ 3,580m â€¢ open ridge above the trees',
         note:
         'The forest ends and the ridge begins. Weather can change quickly here.',
       ),
       ExpeditionStage(
         number: '03',
-        title: 'High Camp → Mardi Base Camp',
-        detail: '3,580m → 4,500m • start before sunrise',
+        title: 'High Camp â†’ Mardi Base Camp',
+        detail: '3,580m â†’ 4,500m â€¢ start before sunrise',
         note:
         'A long day on a narrow ridge. Start early and turn back if wind or snow rises.',
         crux: true,
@@ -888,43 +888,43 @@ const Map<String, _Curated> _curated = {
     stages: [
       ExpeditionStage(
         number: '01',
-        title: 'Syabrubesi → Lama Hotel',
-        detail: '1,503m → 2,470m • forest climb • ~6h',
+        title: 'Syabrubesi â†’ Lama Hotel',
+        detail: '1,503m â†’ 2,470m â€¢ forest climb â€¢ ~6h',
         note:
         'Climb through oak and rhododendron forest along the Langtang Khola. Langur monkeys and, with luck, red pandas live here.',
       ),
       ExpeditionStage(
         number: '02',
-        title: 'Lama Hotel → Langtang Village',
-        detail: '2,470m → 3,430m • ~6h',
+        title: 'Lama Hotel â†’ Langtang Village',
+        detail: '2,470m â†’ 3,430m â€¢ ~6h',
         note:
         'The forest opens into a wide U-shaped valley with big views of Langtang Lirung.',
       ),
       ExpeditionStage(
         number: '03',
-        title: 'Langtang → Kyanjin Gompa',
-        detail: '3,430m → 3,870m • ~3h',
+        title: 'Langtang â†’ Kyanjin Gompa',
+        detail: '3,430m â†’ 3,870m â€¢ ~3h',
         note:
         'A short day. Visit the cheese factory and gompa, and sleep here two nights to acclimatize.',
       ),
       ExpeditionStage(
         number: '04',
-        title: 'Kyanjin Gompa → Kyanjin Ri',
-        detail: '3,870m → 4,773m • 04:30 AM start • ~4h round trip',
+        title: 'Kyanjin Gompa â†’ Kyanjin Ri',
+        detail: '3,870m â†’ 4,773m â€¢ 04:30 AM start â€¢ ~4h round trip',
         note:
         'Steep, but not technical. Leave in the dark to catch sunrise. Tserko Ri (4,984m) is a harder option.',
         crux: true,
       ),
       ExpeditionStage(
         number: '05',
-        title: 'Kyanjin Gompa → Lama Hotel',
-        detail: '3,870m → 2,470m • long descent • ~7h',
+        title: 'Kyanjin Gompa â†’ Lama Hotel',
+        detail: '3,870m â†’ 2,470m â€¢ long descent â€¢ ~7h',
         note: 'Retrace the valley downhill. Poles help your knees.',
       ),
       ExpeditionStage(
         number: '06',
-        title: 'Lama Hotel → Syabrubesi',
-        detail: '2,470m → 1,503m • ~5h',
+        title: 'Lama Hotel â†’ Syabrubesi',
+        detail: '2,470m â†’ 1,503m â€¢ ~5h',
         note:
         'An easy descent through forest, then a bus or jeep back toward Kathmandu.',
       ),
@@ -967,9 +967,9 @@ const Map<String, _Curated> _curated = {
       ExpeditionHighlight(Icons.cloud_done_outlined, 'Offline GPX'),
     ],
     stageTitles: [
-      'Budhanilkantha → Park Gate',
-      'Park Gate → Forest Climb',
-      'Forest Climb → Nagi Gompa',
+      'Budhanilkantha â†’ Park Gate',
+      'Park Gate â†’ Forest Climb',
+      'Forest Climb â†’ Nagi Gompa',
     ],
     stageNotes: [
       'Start on the valley edge and register at the park gate. Carry your ID.',
@@ -981,9 +981,9 @@ const Map<String, _Curated> _curated = {
       'Carry ID and some cash',
     ],
     bestSeason: [
-      'Oct – Nov and Mar – Apr: clear air and good views',
-      'Dec – Feb: cold, mornings can be foggy',
-      'Jun – Sep: monsoon, leeches and slippery paths',
+      'Oct â€“ Nov and Mar â€“ Apr: clear air and good views',
+      'Dec â€“ Feb: cold, mornings can be foggy',
+      'Jun â€“ Sep: monsoon, leeches and slippery paths',
     ],
   ),
   'phewa': _Curated(
@@ -998,9 +998,9 @@ const Map<String, _Curated> _curated = {
       ExpeditionHighlight(Icons.cloud_done_outlined, 'Offline GPX'),
     ],
     stageTitles: [
-      'Lakeside → Ridge Climb',
-      'Ridge Climb → Singletrack Section',
-      'Singletrack → Descent to Lake',
+      'Lakeside â†’ Ridge Climb',
+      'Ridge Climb â†’ Singletrack Section',
+      'Singletrack â†’ Descent to Lake',
     ],
     stageNotes: [
       'Warm up on the approach, then settle into a steady climbing rhythm.',
@@ -1014,7 +1014,7 @@ const Map<String, _Curated> _curated = {
     packing: [
       'Helmet + gloves',
       'Spare tube, pump and multi-tool',
-      'Water (1.5–2 litres)',
+      'Water (1.5â€“2 litres)',
       'Sunglasses + sunscreen',
       'Light rain jacket',
       'Charged phone + power bank',
@@ -1049,9 +1049,9 @@ const Map<String, _Curated> _curated = {
       ExpeditionHighlight(Icons.cloud_done_outlined, 'Offline GPX'),
     ],
     stageTitles: [
-      'Godawari → Forest Road Climb',
-      'Forest Road → Upper Ridge',
-      'Upper Ridge → Phulchoki Summit',
+      'Godawari â†’ Forest Road Climb',
+      'Forest Road â†’ Upper Ridge',
+      'Upper Ridge â†’ Phulchoki Summit',
     ],
     stageNotes: [
       'A gentle start from Godawari. The Botanical Garden nearby is worth a visit.',
@@ -1059,9 +1059,9 @@ const Map<String, _Curated> _curated = {
       'The final push to the summit shrine. Rest, eat and enjoy the view before the descent.',
     ],
     bestSeason: [
-      'Mar – Apr: rhododendrons in bloom',
-      'Oct – Nov: clear air and long views',
-      'Jun – Sep: monsoon, slippery road and leeches',
+      'Mar â€“ Apr: rhododendrons in bloom',
+      'Oct â€“ Nov: clear air and long views',
+      'Jun â€“ Sep: monsoon, slippery road and leeches',
     ],
     permits: [
       'No trekking permit needed',
@@ -1104,22 +1104,22 @@ const Map<String, _Curated> _curated = {
     stages: [
       ExpeditionStage(
         number: '01',
-        title: 'Jomsom → Kagbeni',
-        detail: '2,720m → 2,810m • windy river valley • ~3h',
+        title: 'Jomsom â†’ Kagbeni',
+        detail: '2,720m â†’ 2,810m â€¢ windy river valley â€¢ ~3h',
         note:
         'A flat walk along the riverbed. The wind rises through the day, so start early.',
       ),
       ExpeditionStage(
         number: '02',
-        title: 'Kagbeni → Jharkot',
-        detail: '2,810m → 3,550m • steady climb • ~4h',
+        title: 'Kagbeni â†’ Jharkot',
+        detail: '2,810m â†’ 3,550m â€¢ steady climb â€¢ ~4h',
         note:
         'Leave the river and climb through dry hills to Jharkot, a village with an old fortified gompa.',
       ),
       ExpeditionStage(
         number: '03',
-        title: 'Jharkot → Muktinath',
-        detail: '3,550m → 3,800m • temple visit • ~2h',
+        title: 'Jharkot â†’ Muktinath',
+        detail: '3,550m â†’ 3,800m â€¢ temple visit â€¢ ~2h',
         note:
         'A short last climb to the temple complex. Take it slowly because the altitude is noticeable.',
         crux: true,
@@ -1134,9 +1134,9 @@ const Map<String, _Curated> _curated = {
       'Fees change. Confirm current prices before you go',
     ],
     bestSeason: [
-      'Mar – May and Sep – Nov: best weather',
+      'Mar â€“ May and Sep â€“ Nov: best weather',
       'Mustang sits in a rain shadow, so the monsoon is milder here',
-      'Dec – Feb: very cold, some snow',
+      'Dec â€“ Feb: very cold, some snow',
     ],
     safetyTitle: 'Altitude & Safety',
     safety: [
@@ -1180,7 +1180,7 @@ ExpeditionModel expeditionFromTrail(TrailModel t) {
     image: t.imageUrl ?? '',
     title: name,
     region: t.subtitle,
-    levelBadge: '${t.difficulty} • Nearby Trail',
+    levelBadge: '${t.difficulty} â€¢ Nearby Trail',
     maxAltLabel: c?.maxAlt ?? '${t.elevationLabel} gain',
     rankLabel: 'Nearby Trail',
     rating: double.tryParse(t.ratingLabel) ?? 0,
@@ -1220,9 +1220,9 @@ ExpeditionModel expeditionFromTrail(TrailModel t) {
     reviews: const [], // no invented reviews for real trails
     bestSeason: c?.bestSeason ??
         const [
-          'Oct – Nov and Mar – Apr: clearest views, best conditions',
-          'Dec – Feb: cold mornings but crisp, clear skies',
-          'Jun – Sep: monsoon, slippery trail, leeches and cloud',
+          'Oct â€“ Nov and Mar â€“ Apr: clearest views, best conditions',
+          'Dec â€“ Feb: cold mornings but crisp, clear skies',
+          'Jun â€“ Sep: monsoon, slippery trail, leeches and cloud',
         ],
     permits: c?.permits ??
         const [
@@ -1232,7 +1232,7 @@ ExpeditionModel expeditionFromTrail(TrailModel t) {
         ],
     packing: c?.packing ??
         const [
-          'Water (1–2 litres)',
+          'Water (1â€“2 litres)',
           'Sturdy shoes with good grip',
           'Rain jacket',
           'Sun hat + sunscreen',
@@ -1289,7 +1289,7 @@ String _num(double v) =>
 String _time(double h) => h < 1 ? '${(h * 60).round()} min' : '${_num(h)} h';
 
 /// Splits a trail into 3 sections (easy start, main climb, final push) using
-/// the trail's own totals. Values are approximate and labelled with "≈".
+/// the trail's own totals. Values are approximate and labelled with "â‰ˆ".
 _Derived _derive(TrailModel t, _Curated? c) {
   final dist = _firstNum(t.distanceLabel);
   final gain = _firstNum(t.elevationLabel);
@@ -1302,14 +1302,14 @@ _Derived _derive(TrailModel t, _Curated? c) {
 
   String detail(int i) {
     final parts = <String>[];
-    if (dist != null) parts.add('≈ ${_num(dist * df[i])} km');
-    if (gain != null) parts.add('≈ +${(gain * gf[i]).round()} m');
-    if (hrs != null) parts.add('≈ ${_time(hrs * df[i])}');
-    return parts.isEmpty ? 'Section ${i + 1} of 3' : parts.join(' • ');
+    if (dist != null) parts.add('â‰ˆ ${_num(dist * df[i])} km');
+    if (gain != null) parts.add('â‰ˆ +${(gain * gf[i]).round()} m');
+    if (hrs != null) parts.add('â‰ˆ ${_time(hrs * df[i])}');
+    return parts.isEmpty ? 'Section ${i + 1} of 3' : parts.join(' â€¢ ');
   }
 
   final titles = c?.stageTitles ??
-      ['$start → Midway Rest', 'Midway Rest → Upper Section', 'Upper Section → $end'];
+      ['$start â†’ Midway Rest', 'Midway Rest â†’ Upper Section', 'Upper Section â†’ $end'];
   final notes = c?.stageNotes ??
       [
         'Warm up gently on the easier first section. Approximate split of this trail\'s distance, ascent and time.',

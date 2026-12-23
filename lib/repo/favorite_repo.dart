@@ -1,4 +1,4 @@
-import '../model/favorite_model.dart';
+﻿import '../model/favorite_model.dart';
 
 abstract class FavoriteRepo {
   Future<void> addFavorite(String userId, String trailId);

@@ -1,4 +1,4 @@
-/// US38: ride time = distance / average speed.
+﻿/// US38: ride time = distance / average speed.
 Duration estimateRideDuration(double distanceKm, double avgSpeedKmh) {
   if (distanceKm <= 0 || avgSpeedKmh <= 0) return Duration.zero;
   return Duration(minutes: (distanceKm / avgSpeedKmh * 60).round());

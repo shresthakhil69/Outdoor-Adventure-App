@@ -1,10 +1,12 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:outdoor_adventure/constants/app_colors.dart';
+import 'package:outdoor_adventure/constants/app_text_styles.dart';
 import 'package:provider/provider.dart';
 
 import '../model/trail_model.dart';
 import '../model/trip_model.dart';
-import '../theme/app_colors.dart';
-import '../theme/app_text_styles.dart';
+import '../constants/app_colors.dart';
+import '../constants/app_text_styles.dart';
 import '../utils/current_user.dart';
 import '../viewmodel/trail_view_model.dart';
 import '../viewmodel/trip_view_model.dart';
@@ -50,7 +52,7 @@ class _MyTripsScreenState extends State<MyTripsScreen> {
     if (sameDay) {
       final from = TimeOfDay.fromDateTime(s).format(context);
       final to = TimeOfDay.fromDateTime(e).format(context);
-      return '${_day(s)}  •  $from - $to';
+      return '${_day(s)}  â€¢  $from - $to';
     }
     return '${_day(s)} - ${_day(e)}';
   }

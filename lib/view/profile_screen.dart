@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../services/app_language.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_text_styles.dart';
@@ -200,7 +200,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             size: 16, color: AppColors.primary),
                       ],
                     ),
-                    Text('@pemba_dorje • Solukhumbu, Nepal',
+                    Text('@pemba_dorje â€¢ Solukhumbu, Nepal',
                         style: AppTextStyles.labelSmall),
                     const SizedBox(height: 6),
                     Wrap(
@@ -266,9 +266,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget _buildLanguageSection(BuildContext context, String currentLang) {
     final languages = [
       'English (US)',
-      'Nepali (नेपाल)',
-      'Sherpa (Sharwa / ཤར་པའི་སྐད)',
-      'Tibetan (Bod Skad / བོད་སྐད)',
+      'Nepali (à¤¨à¥‡à¤ªà¤¾à¤²)',
+      'Sherpa (Sharwa / à½¤à½¢à¼‹à½”à½ à½²à¼‹à½¦à¾à½‘)',
+      'Tibetan (Bod Skad / à½–à½¼à½‘à¼‹à½¦à¾à½‘)',
     ];
 
     return Column(
@@ -388,7 +388,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
         const SizedBox(height: 4),
         Text(
-          'Yak & Trail v2.4.1 (Build 8848) • High-Altitude Expedition Engine',
+          'Yak & Trail v2.4.1 (Build 8848) â€¢ High-Altitude Expedition Engine',
           textAlign: TextAlign.center,
           style: AppTextStyles.footerSmall,
         ),

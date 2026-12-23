@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../model/expedition_model.dart';
@@ -155,7 +155,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 title: 'Weather Advisory',
                 updated: 'Updated 15m ago',
                 message:
-                'Thorong La Pass (5,416m) — Heavy snowfall warning above 4,800m. Technical crampons required.',
+                'Thorong La Pass (5,416m) â€” Heavy snowfall warning above 4,800m. Technical crampons required.',
                 linkText: 'View Mountain Safety Protocol',
               ),
             ),
@@ -191,14 +191,14 @@ class _HomeScreenState extends State<HomeScreen> {
                     badgeFilled: true,
                     secondBadge: 'TIMS Required',
                     title: 'Annapurna Circuit: High Alpine Crossing',
-                    subtitle: 'Manang & Mustang Districts • Western Nepal',
+                    subtitle: 'Manang & Mustang Districts â€¢ Western Nepal',
                     tags: const [
                       'Multi-Day Trek',
                       'Thorong La Pass (5,416m)',
                       'Teahouse Route'
                     ],
                     distance: '160 km',
-                    duration: '12–14 Days',
+                    duration: '12â€“14 Days',
                     extraIcon: Icons.cloud_done_outlined,
                     extra: '100% Offline Topo',
                     extraColor: _HomeColors.primary,
@@ -219,14 +219,14 @@ class _HomeScreenState extends State<HomeScreen> {
                     badgeFilled: false,
                     secondBadge: 'Permit Available On-Trail',
                     title: 'Langtang Valley & Kyanjin Gompa',
-                    subtitle: 'Rasuwa District • Tamang Heritage Trail',
+                    subtitle: 'Rasuwa District â€¢ Tamang Heritage Trail',
                     tags: const [
                       'Glacial Valley',
                       '3,870m Peak',
                       'Tamang Culture'
                     ],
                     distance: '68 km',
-                    duration: '6–7 Days',
+                    duration: '6â€“7 Days',
                     extraIcon: Icons.health_and_safety_outlined,
                     extra: 'Low AMS Risk',
                     extraColor: _HomeColors.accent,
@@ -548,7 +548,7 @@ class _GreetingHeader extends StatelessWidget {
                     const Icon(Icons.my_location,
                         size: 13, color: _HomeColors.accent),
                     const SizedBox(width: 6),
-                    Text('Pokhara (822m) • Clear 18°C',
+                    Text('Pokhara (822m) â€¢ Clear 18Â°C',
                         style: _t(11, FontWeight.w500,
                             color: _HomeColors.textSoft, spacing: 0.5)),
                   ],

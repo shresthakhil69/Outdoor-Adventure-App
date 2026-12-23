@@ -1,4 +1,4 @@
-import '../model/invite_model.dart';
+﻿import '../model/invite_model.dart';
 
 /// Checks what the organizer types in the "Invite friends" box (US35).
 class InviteValidator {

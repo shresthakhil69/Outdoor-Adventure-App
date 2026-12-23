@@ -1,4 +1,4 @@
-enum InviteMethod { username, phone }
+﻿enum InviteMethod { username, phone }
 
 enum InviteStatus { pending, accepted, declined }
 

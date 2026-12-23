@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../model/favorite_model.dart';
 import '../model/trail_model.dart';
 import '../repo/favorite_repo.dart';

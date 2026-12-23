@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:outdoor_adventure/model/activity.dart';
 import 'package:outdoor_adventure/model/experience_level.dart';
 import 'package:outdoor_adventure/constants/app_colors.dart';
@@ -53,8 +53,8 @@ class _LevelInterestScreenState extends State<LevelInterestScreen> {
             child: Column(
               children: [
                 const AlpineStatusBar(
-                  statusLabel: 'Alpine Grid • Active',
-                  gpsLabel: 'GPS: 28.3949° N',
+                  statusLabel: 'Alpine Grid â€¢ Active',
+                  gpsLabel: 'GPS: 28.3949Â° N',
                 ),
                 ProfileHeader(
                   stepLabel: 'Step 3 of 3',

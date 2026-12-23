@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 class ExperienceLevel {
   final String id;
@@ -35,8 +35,8 @@ const List<ExperienceLevel> experienceLevels = [
     id: 'intermediate',
     title: 'Intermediate / Trekker',
     description:
-        'High alpine passes, multi-day routes (3,000m – 5,000m), Annapurna Circuit, Langtang.',
-    altitudeTag: '3,000m – 5,416m',
+        'High alpine passes, multi-day routes (3,000m â€“ 5,000m), Annapurna Circuit, Langtang.',
+    altitudeTag: '3,000m â€“ 5,416m',
     note: 'Thorong La Pass ready',
     icon: Icons.hiking,
     recommended: true,

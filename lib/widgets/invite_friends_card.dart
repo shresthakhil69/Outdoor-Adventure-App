@@ -1,10 +1,10 @@
-import 'package:flutter/foundation.dart';
+﻿import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../model/invite_model.dart';
-import '../theme/app_colors.dart';
-import '../theme/app_text_styles.dart';
+import '../constants/app_colors.dart';
+import '../constants/app_text_styles.dart';
 import '../viewmodel/trip_view_model.dart';
 import 'pill_badge.dart';
 import 'planning_card.dart';
@@ -92,7 +92,7 @@ class _InviteFriendsCardState extends State<InviteFriendsCard> {
             )
           else ...[
             Text(
-              '$accepted accepted  •  $pending pending',
+              '$accepted accepted  â€¢  $pending pending',
               style: AppTextStyles.caption,
             ),
             const SizedBox(height: 4),

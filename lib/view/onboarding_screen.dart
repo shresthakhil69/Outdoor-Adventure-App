@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../services/app_language.dart';
 import '../constants/app_colors.dart';
@@ -143,7 +143,7 @@ class _StatusBadge extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           Text(
-            'NEPAL ALPINE GRID • ACTIVE',
+            'NEPAL ALPINE GRID â€¢ ACTIVE',
             style: GoogleFonts.plusJakartaSans(
               fontSize: 11,
               fontWeight: FontWeight.w600,

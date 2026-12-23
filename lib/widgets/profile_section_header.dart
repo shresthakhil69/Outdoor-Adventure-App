@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:outdoor_adventure/constants/app_text_styles.dart';
 
 /// Section title + subtitle on the left, optional widget on the right.

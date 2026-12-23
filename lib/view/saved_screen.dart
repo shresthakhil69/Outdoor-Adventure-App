@@ -1,11 +1,12 @@
-import 'package:flutter/foundation.dart';
+﻿import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:outdoor_adventure/constants/app_colors.dart';
 import 'package:provider/provider.dart';
 
 import '../model/expedition_model.dart';
 import '../model/trail_model.dart';
-import '../theme/app_colors.dart';
-import '../theme/app_text_styles.dart';
+import '../constants/app_colors.dart';
+import '../constants/app_text_styles.dart';
 import '../utils/current_user.dart';
 import '../viewmodel/favorite_view_model.dart';
 import '../viewmodel/trail_view_model.dart';
@@ -233,7 +234,7 @@ class _SavedCard extends StatelessWidget {
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           DifficultyBadge(trail.difficulty),
-                          Text('${trail.distanceLabel}  •  ${trail.durationLabel}',
+                          Text('${trail.distanceLabel}  â€¢  ${trail.durationLabel}',
                               style: AppTextStyles.caption),
                         ],
                       ),
