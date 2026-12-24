@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Yak &amp; Trail shared plan</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f8faf6;color:#191c1a;max-width:32rem;margin:auto;padding:1.5rem;line-height:1.6}
+h1{color:#023616;font-size:1.5rem}
+p{white-space:pre-wrap}
+a{display:inline-block;background:#1e4d2b;color:#fff;padding:.8rem 1.2rem;border-radius:.75rem}
+</style>
+</head>
+<body>
+<h1 id="title">Loading…</h1>
+<p id="info"></p>
+<a id="map" hidden target="_blank" rel="noopener">Open in Google Maps</a>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="/__/firebase/init.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const day = t => t.toDate().toLocaleDateString('en-GB', {dateStyle: 'medium', timeZone: 'Asia/Kathmandu'});
+const time = t => t.toDate().toLocaleString('en-GB', {dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kathmandu'}) + ' (Nepal time)';
+function ended() {
+  $('title').textContent = 'This link is not available';
+  $('info').textContent = 'Sharing was stopped, or the link is wrong.';
+  $('map').hidden = true;
+}
+const id = new URLSearchParams(location.search).get('id');
+if (!id) ended();
+else firebase.firestore().collection('shares').doc(id).onSnapshot(snap => {
+  const d = snap.data({serverTimestamps: 'estimate'});
+  if (!d || !d.active) return ended();
+  if (d.type === 'live') {
+    $('title').textContent = d.ownerName + '’s live location';
+    $('info').textContent = 'Last updated ' + time(d.updatedAt) + '\nUpdates only when they move.';
+    $('map').href = 'https://www.google.com/maps?q=' + d.lat + ',' + d.lng;
+    $('map').hidden = false;
+  } else {
+    $('title').textContent = d.ownerName + '’s planned route: ' + d.tripName;
+    $('info').textContent = 'Route: ' + d.trail +
+      '\nDates: ' + day(d.startDate) + ' to ' + day(d.endDate) +
+      '\nExpected return: ' + time(d.returnAt) +
+      (d.itinerary ? '\n\n' + d.itinerary : '');
+  }
+}, ended);
+</script>
+</body>
+</html>

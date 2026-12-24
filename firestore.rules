@@ -42,6 +42,15 @@ service cloud.firestore {
       }
     }
 
+    // US51 / US52: shared links
+    match /shares/{shareId} {
+      allow get: if resource.data.active == true
+        || (isSignedIn() && resource.data.ownerId == request.auth.uid);
+      allow list: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.ownerId == request.auth.uid;
+      allow update, delete: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+    }
+
     // Root trips collection (if stored at top level with userId attribute)
     match /trips/{tripId} {
       allow read, write: if isSignedIn() && request.auth.uid == resource.data.userId;

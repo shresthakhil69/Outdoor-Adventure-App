@@ -14,10 +14,12 @@ import 'view/my_trips_screen.dart';
 import 'view/onboarding_screen.dart';
 import 'view/profile_screen.dart';
 import 'view/register_screen.dart';
+import 'view/safety_hub_screen.dart';
 import 'view/saved_screen.dart';
 import 'view/settings_screen.dart';
 import 'view/create_trip_screen.dart';
 import 'viewmodel/favorite_view_model.dart';
+import 'viewmodel/share_view_model.dart';
 import 'viewmodel/trail_view_model.dart';
 import 'viewmodel/trip_view_model.dart';
 
@@ -40,6 +42,7 @@ Future<void> main() async {
         ChangeNotifierProvider(create: (_) => TrailViewModel()),
         ChangeNotifierProvider(create: (_) => FavoriteViewModel()),
         ChangeNotifierProvider(create: (_) => TripViewModel()),
+        ChangeNotifierProvider(create: (_) => ShareViewModel()),
       ],
       child: const MyApp(),
     ),
@@ -86,6 +89,7 @@ class _MyAppState extends State<MyApp> {
           '/saved': (_) => const SavedScreen(),
           '/my-trips': (_) => const MyTripsScreen(),
           '/create-trip': (_) => const CreateTripScreen(),
+          '/safety': (_) => const SafetyHubScreen(),
         },
       ),
     );

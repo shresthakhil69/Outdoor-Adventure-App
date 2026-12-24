@@ -548,7 +548,7 @@ class _GreetingHeader extends StatelessWidget {
                     const Icon(Icons.my_location,
                         size: 13, color: _HomeColors.accent),
                     const SizedBox(width: 6),
-                    Text('Pokhara (822m) â€¢ Clear 18Â°C',
+                    Text('Kathmandu (822m)  Clear 18°C',
                         style: _t(11, FontWeight.w500,
                             color: _HomeColors.textSoft, spacing: 0.5)),
                   ],

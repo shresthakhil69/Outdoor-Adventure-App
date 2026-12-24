@@ -1,0 +1,573 @@
+diff --git a/android/app/src/main/AndroidManifest.xml b/android/app/src/main/AndroidManifest.xml
+index ef74bf5..dc95df4 100644
+--- a/android/app/src/main/AndroidManifest.xml
++++ b/android/app/src/main/AndroidManifest.xml
+@@ -1,4 +1,11 @@
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android">
++    <uses-permission android:name="android.permission.INTERNET" />
++    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
++    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
++    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
++    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
++    <uses-permission android:name="android.permission.WAKE_LOCK" />
++    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+     <application
+         android:label="outdoor_adventure"
+         android:name="${applicationName}"
+diff --git a/firebase.json b/firebase.json
+index d9d01cc..cfaa77b 100644
+--- a/firebase.json
++++ b/firebase.json
+@@ -1 +1 @@
+-{"flutter":{"platforms":{"android":{"default":{"projectId":"yak-and-trail","appId":"1:69926564717:android:75c1d9adaeb62babf46064","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"yak-and-trail","configurations":{"android":"1:69926564717:android:75c1d9adaeb62babf46064","ios":"1:69926564717:ios:24b6555bfbbcb8c2f46064","macos":"1:69926564717:ios:24b6555bfbbcb8c2f46064","web":"1:69926564717:web:b5e6c6a9517019f4f46064","windows":"1:69926564717:web:3e1fe8b6a2602272f46064"}}}}}}
+\ No newline at end of file
++{"flutter": {"platforms": {"android": {"default": {"projectId": "yak-and-trail", "appId": "1:69926564717:android:75c1d9adaeb62babf46064", "fileOutput": "android/app/google-services.json"}}, "dart": {"lib/firebase_options.dart": {"projectId": "yak-and-trail", "configurations": {"android": "1:69926564717:android:75c1d9adaeb62babf46064", "ios": "1:69926564717:ios:24b6555bfbbcb8c2f46064", "macos": "1:69926564717:ios:24b6555bfbbcb8c2f46064", "web": "1:69926564717:web:b5e6c6a9517019f4f46064", "windows": "1:69926564717:web:3e1fe8b6a2602272f46064"}}}}}, "hosting": {"public": "public"}}
+\ No newline at end of file
+diff --git a/firestore.rules b/firestore.rules
+index 18f6fa9..9dc5bc6 100644
+--- a/firestore.rules
++++ b/firestore.rules
+@@ -42,6 +42,15 @@ service cloud.firestore {
+       }
+     }
+ 
++    // US51 / US52: shared links
++    match /shares/{shareId} {
++      allow get: if resource.data.active == true
++        || (isSignedIn() && resource.data.ownerId == request.auth.uid);
++      allow list: if isSignedIn() && resource.data.ownerId == request.auth.uid;
++      allow create: if isSignedIn() && request.resource.data.ownerId == request.auth.uid;
++      allow update, delete: if isSignedIn() && resource.data.ownerId == request.auth.uid;
++    }
++
+     // Root trips collection (if stored at top level with userId attribute)
+     match /trips/{tripId} {
+       allow read, write: if isSignedIn() && request.auth.uid == resource.data.userId;
+diff --git a/ios/Runner/Info.plist b/ios/Runner/Info.plist
+index 9678612..aaa8049 100644
+--- a/ios/Runner/Info.plist
++++ b/ios/Runner/Info.plist
+@@ -66,5 +66,11 @@
+ 		<string>UIInterfaceOrientationLandscapeLeft</string>
+ 		<string>UIInterfaceOrientationLandscapeRight</string>
+ 	</array>
++	<key>NSLocationWhenInUseUsageDescription</key>
++	<string>Your location is used to share it with people you choose.</string>
++	<key>UIBackgroundModes</key>
++	<array>
++		<string>location</string>
++	</array>
+ </dict>
+ </plist>
+diff --git a/lib/main.dart b/lib/main.dart
+index eeea065..77aafd8 100644
+--- a/lib/main.dart
++++ b/lib/main.dart
+@@ -14,10 +14,12 @@ import 'view/my_trips_screen.dart';
+ import 'view/onboarding_screen.dart';
+ import 'view/profile_screen.dart';
+ import 'view/register_screen.dart';
++import 'view/safety_hub_screen.dart';
+ import 'view/saved_screen.dart';
+ import 'view/settings_screen.dart';
+ import 'view/create_trip_screen.dart';
+ import 'viewmodel/favorite_view_model.dart';
++import 'viewmodel/share_view_model.dart';
+ import 'viewmodel/trail_view_model.dart';
+ import 'viewmodel/trip_view_model.dart';
+ 
+@@ -40,6 +42,7 @@ Future<void> main() async {
+         ChangeNotifierProvider(create: (_) => TrailViewModel()),
+         ChangeNotifierProvider(create: (_) => FavoriteViewModel()),
+         ChangeNotifierProvider(create: (_) => TripViewModel()),
++        ChangeNotifierProvider(create: (_) => ShareViewModel()),
+       ],
+       child: const MyApp(),
+     ),
+@@ -86,6 +89,7 @@ class _MyAppState extends State<MyApp> {
+           '/saved': (_) => const SavedScreen(),
+           '/my-trips': (_) => const MyTripsScreen(),
+           '/create-trip': (_) => const CreateTripScreen(),
++          '/safety': (_) => const SafetyHubScreen(),
+         },
+       ),
+     );
+diff --git a/lib/repo/share_repo.dart b/lib/repo/share_repo.dart
+new file mode 100644
+index 0000000..b4d134c
+--- /dev/null
++++ b/lib/repo/share_repo.dart
+@@ -0,0 +1,35 @@
++import 'package:cloud_firestore/cloud_firestore.dart';
++
++/// Documents in `shares/{id}`. Anyone with the id can read one while active.
++class ShareRepo {
++  CollectionReference<Map<String, dynamic>> get _shares =>
++      FirebaseFirestore.instance.collection('shares');
++
++  static const _wait = Duration(seconds: 10);
++
++  Future<String> create(Map<String, dynamic> data) async {
++    final doc = _shares.doc();
++    try {
++      await doc.set({
++        ...data,
++        'active': true,
++        'updatedAt': FieldValue.serverTimestamp(),
++      }).timeout(_wait);
++    } catch (_) {
++      doc.delete().ignore(); // do not let a queued write start sharing later
++      rethrow;
++    }
++    return doc.id;
++  }
++
++  Future<void> move(String id, double lat, double lng) => _shares.doc(id).update(
++      {'lat': lat, 'lng': lng, 'updatedAt': FieldValue.serverTimestamp()});
++
++  Future<void> stop(String id) =>
++      _shares.doc(id).update({'active': false}).timeout(_wait);
++
++  Stream<QuerySnapshot<Map<String, dynamic>>> active(String uid) => _shares
++      .where('ownerId', isEqualTo: uid)
++      .where('active', isEqualTo: true)
++      .snapshots();
++}
+diff --git a/lib/view/my_trips_screen.dart b/lib/view/my_trips_screen.dart
+index ecfd5f0..12c5057 100644
+--- a/lib/view/my_trips_screen.dart
++++ b/lib/view/my_trips_screen.dart
+@@ -1,13 +1,14 @@
+-﻿import 'package:flutter/material.dart';
+-import 'package:outdoor_adventure/constants/app_colors.dart';
+-import 'package:outdoor_adventure/constants/app_text_styles.dart';
++import 'package:firebase_auth/firebase_auth.dart';
++import 'package:flutter/material.dart';
+ import 'package:provider/provider.dart';
++import 'package:share_plus/share_plus.dart';
+ 
+-import '../model/trail_model.dart';
+-import '../model/trip_model.dart';
+ import '../constants/app_colors.dart';
+ import '../constants/app_text_styles.dart';
++import '../model/trail_model.dart';
++import '../model/trip_model.dart';
+ import '../utils/current_user.dart';
++import '../viewmodel/share_view_model.dart';
+ import '../viewmodel/trail_view_model.dart';
+ import '../viewmodel/trip_view_model.dart';
+ import '../widgets/primary_button.dart';
+@@ -174,12 +175,51 @@ class _MyTripsScreenState extends State<MyTripsScreen> {
+                   onEdit: () => _edit(trip),
+                   onDelete: () => _confirmDelete(trip),
+                   onStart: () => _start(trip),
++                  onShare: () =>
++                      _shareRoute(trip, _destination(trails, trip)),
+                 );
+               },
+             ),
+     );
+   }
+ 
++  /// US52: ask for the return time, then send a link to the route.
++  Future<void> _shareRoute(TripModel trip, String destination) async {
++    final time = await showTimePicker(
++      context: context,
++      helpText: 'Expected return time on the last day',
++      initialTime: const TimeOfDay(hour: 17, minute: 0),
++    );
++    if (time == null || !mounted) return;
++    final end = trip.endDate;
++    final messenger = ScaffoldMessenger.of(context);
++    final user = FirebaseAuth.instance.currentUser;
++    if (user == null) {
++      messenger.showSnackBar(
++          const SnackBar(content: Text('Log in to share a route')));
++      return;
++    }
++    try {
++      final id = await context.read<ShareViewModel>().repo.create({
++        'ownerId': user.uid,
++        'ownerName': user.displayName ?? 'A Yak & Trail user',
++        'type': 'route',
++        'tripName': trip.tripName,
++        'trail': destination,
++        'startDate': trip.startDate,
++        'endDate': trip.endDate,
++        'returnAt':
++            DateTime(end.year, end.month, end.day, time.hour, time.minute),
++        'itinerary': trip.itineraryNotes,
++      });
++      await SharePlus.instance
++          .share(ShareParams(text: 'My planned route:\n${shareLink(id)}'));
++    } catch (_) {
++      messenger.showSnackBar(const SnackBar(
++          content: Text('Could not share. Check your internet.')));
++    }
++  }
++
+   Widget _buildEmpty(bool loading) {
+     if (loading) return const Center(child: CircularProgressIndicator());
+     return Center(
+@@ -213,6 +253,7 @@ class _TripCard extends StatelessWidget {
+     required this.onEdit,
+     required this.onDelete,
+     required this.onStart,
++    required this.onShare,
+   });
+ 
+   final TripModel trip;
+@@ -221,6 +262,7 @@ class _TripCard extends StatelessWidget {
+   final VoidCallback onEdit;
+   final VoidCallback onDelete;
+   final VoidCallback onStart;
++  final VoidCallback onShare;
+ 
+   @override
+   Widget build(BuildContext context) {
+@@ -276,6 +318,11 @@ class _TripCard extends StatelessWidget {
+           ],
+           const SizedBox(height: 12),
+           PrimaryButton(label: 'Start trip', onPressed: onStart),
++          TextButton.icon(
++            onPressed: onShare,
++            icon: const Icon(Icons.share_outlined),
++            label: const Text('Share route'),
++          ),
+         ],
+       ),
+     );
+diff --git a/lib/view/safety_hub_screen.dart b/lib/view/safety_hub_screen.dart
+new file mode 100644
+index 0000000..10699f6
+--- /dev/null
++++ b/lib/view/safety_hub_screen.dart
+@@ -0,0 +1,106 @@
++import 'package:firebase_auth/firebase_auth.dart';
++import 'package:flutter/material.dart';
++import 'package:provider/provider.dart';
++import 'package:share_plus/share_plus.dart';
++
++import '../constants/app_colors.dart';
++import '../constants/app_text_styles.dart';
++import '../viewmodel/share_view_model.dart';
++
++/// S13 Safety hub: US51 live location, and stopping US52 route links.
++class SafetyHubScreen extends StatelessWidget {
++  const SafetyHubScreen({super.key});
++
++  void _send(String id, String intro) => SharePlus.instance
++      .share(ShareParams(text: '$intro\n${shareLink(id)}'));
++
++  @override
++  Widget build(BuildContext context) {
++    final vm = context.watch<ShareViewModel>();
++    final uid = FirebaseAuth.instance.currentUser?.uid;
++    final live = vm.isLive;
++
++    return Scaffold(
++      backgroundColor: AppColors.background,
++      appBar: AppBar(title: const Text('Safety hub')),
++      body: ListView(
++        padding: const EdgeInsets.all(16),
++        children: [
++          Container(
++            padding: const EdgeInsets.all(16),
++            decoration: BoxDecoration(
++              color: live ? Colors.red.shade700 : AppColors.surface,
++              borderRadius: BorderRadius.circular(16),
++            ),
++            child: Text(
++              live
++                  ? 'Live location sharing is ON'
++                  : 'Live location sharing is off',
++              style: AppTextStyles.cardTitle
++                  .copyWith(color: live ? Colors.white : AppColors.textDark),
++            ),
++          ),
++          const SizedBox(height: 12),
++          FilledButton(
++            style: FilledButton.styleFrom(
++              minimumSize: const Size.fromHeight(56),
++              backgroundColor: AppColors.primary,
++            ),
++            onPressed: vm.busy
++                ? null
++                : () async {
++                    if (live) return vm.stop(vm.liveId!);
++                    await vm.start();
++                    if (vm.liveId != null) {
++                      _send(vm.liveId!, 'Follow my live location:');
++                    }
++                  },
++            child: Text(vm.busy
++                ? 'Starting…'
++                : live
++                    ? 'Stop sharing'
++                    : 'Start sharing'),
++          ),
++          if (vm.error != null)
++            Padding(
++              padding: const EdgeInsets.only(top: 8),
++              child: Text(vm.error!, style: const TextStyle(color: Colors.red)),
++            ),
++          const SizedBox(height: 24),
++          Text('Active links', style: AppTextStyles.cardTitle),
++          if (uid == null)
++            const Text('Log in to see your links.')
++          else
++            StreamBuilder(
++              stream: vm.repo.active(uid),
++              builder: (context, snap) {
++                if (snap.hasError) return const Text('Could not load links.');
++                final docs = snap.data?.docs ?? [];
++                if (docs.isEmpty) return const Text('Nothing is being shared.');
++                return Column(
++                  children: [
++                    for (final d in docs)
++                      ListTile(
++                        contentPadding: EdgeInsets.zero,
++                        title: Text(d['type'] == 'live'
++                            ? 'Live location'
++                            : 'Route: ${d['tripName']}'),
++                        leading: IconButton(
++                          tooltip: 'Send link again',
++                          icon: const Icon(Icons.share_outlined),
++                          onPressed: () => _send(d.id, 'Here is my link:'),
++                        ),
++                        trailing: TextButton(
++                          onPressed: () => vm.stop(d.id),
++                          child: const Text('Stop'),
++                        ),
++                      ),
++                  ],
++                );
++              },
++            ),
++        ],
++      ),
++    );
++  }
++}
+diff --git a/lib/view/settings_screen.dart b/lib/view/settings_screen.dart
+index 1983121..00f5e69 100644
+--- a/lib/view/settings_screen.dart
++++ b/lib/view/settings_screen.dart
+@@ -22,7 +22,6 @@ class SettingsScreen extends StatefulWidget {
+ }
+ 
+ class _SettingsScreenState extends State<SettingsScreen> {
+-  bool _liveLocation = true;
+   bool _hideGeofence = true;
+   bool _telemetry = false;
+   int _unitIndex = 0; // 0 = Metric, 1 = Imperial
+@@ -340,21 +339,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
+               icon: Icons.my_location,
+               title: _t('liveLocation'),
+               description: _t('liveLocationDesc'),
+-              trailing: AppToggle(
+-                value: _liveLocation,
+-                onChanged: (v) {
+-                  setState(() => _liveLocation = v);
+-                  _showSnackBar(v
+-                      ? 'Live location sharing enabled'
+-                      : 'Live location sharing paused');
+-                },
+-              ),
+-              onTap: () {
+-                setState(() => _liveLocation = !_liveLocation);
+-                _showSnackBar(_liveLocation
+-                    ? 'Live location sharing enabled'
+-                    : 'Live location sharing paused');
+-              },
++              trailing: const Icon(Icons.chevron_right),
++              onTap: () => Navigator.of(context).pushNamed('/safety'),
+             ),
+             SettingsTile(
+               icon: Icons.visibility_outlined,
+diff --git a/lib/viewmodel/share_view_model.dart b/lib/viewmodel/share_view_model.dart
+new file mode 100644
+index 0000000..e33e8f8
+--- /dev/null
++++ b/lib/viewmodel/share_view_model.dart
+@@ -0,0 +1,110 @@
++import 'dart:async';
++
++import 'package:firebase_auth/firebase_auth.dart';
++import 'package:flutter/foundation.dart';
++import 'package:geolocator/geolocator.dart';
++
++import '../repo/share_repo.dart';
++
++String shareLink(String id) =>
++    'https://yak-and-trail.web.app/share.html?id=$id';
++
++class ShareViewModel extends ChangeNotifier {
++  final repo = ShareRepo();
++  StreamSubscription<Position>? _positions;
++  StreamSubscription<User?>? _auth;
++
++  String? liveId;
++  bool busy = false;
++  String? error;
++
++  bool get isLive => liveId != null;
++
++  Future<void> start() async {
++    if (busy || isLive) return;
++    busy = true;
++    error = null;
++    notifyListeners();
++    try {
++      final user = FirebaseAuth.instance.currentUser;
++      if (user == null) throw 'Log in to share your location.';
++      if (!await Geolocator.isLocationServiceEnabled()) {
++        throw 'Turn on location (GPS) and try again.';
++      }
++      var permission = await Geolocator.checkPermission();
++      if (permission == LocationPermission.denied) {
++        permission = await Geolocator.requestPermission();
++      }
++      if (permission == LocationPermission.denied ||
++          permission == LocationPermission.deniedForever) {
++        throw 'Allow location access in your phone settings.';
++      }
++      final here = await Geolocator.getCurrentPosition(
++        locationSettings:
++            const LocationSettings(timeLimit: Duration(seconds: 30)),
++      );
++      liveId = await repo.create({
++        'ownerId': user.uid,
++        'ownerName': user.displayName ?? 'A Yak & Trail user',
++        'type': 'live',
++        'lat': here.latitude,
++        'lng': here.longitude,
++      });
++      _positions = Geolocator.getPositionStream(locationSettings: _settings())
++          .listen(
++        (p) => repo.move(liveId!, p.latitude, p.longitude).ignore(),
++        onError: (_) {
++          error = 'Location stopped updating. Check GPS, then restart sharing.';
++          notifyListeners();
++        },
++      );
++      _auth = FirebaseAuth.instance.authStateChanges().listen((u) {
++        if (u == null) _cancel();
++      });
++    } catch (e) {
++      error = e is String ? e : 'Could not start sharing. Check your internet.';
++    }
++    busy = false;
++    notifyListeners();
++  }
++
++  /// Low battery use: medium accuracy, and only after moving 50 m.
++  LocationSettings _settings() {
++    if (defaultTargetPlatform == TargetPlatform.android) {
++      return AndroidSettings(
++        accuracy: LocationAccuracy.medium,
++        distanceFilter: 50,
++        foregroundNotificationConfig: const ForegroundNotificationConfig(
++          notificationTitle: 'Sharing your live location',
++          notificationText: 'Open Yak & Trail to stop sharing.',
++          enableWakeLock: true,
++        ),
++      );
++    }
++    return AppleSettings(
++      accuracy: LocationAccuracy.medium,
++      distanceFilter: 50,
++      allowBackgroundLocationUpdates: true,
++      showBackgroundLocationIndicator: true,
++    );
++  }
++
++  void _cancel() {
++    _positions?.cancel();
++    _auth?.cancel();
++    liveId = null;
++    notifyListeners();
++  }
++
++  /// Stops any share: live or route.
++  Future<void> stop(String id) async {
++    if (id == liveId) _cancel();
++    error = null;
++    try {
++      await repo.stop(id);
++    } catch (_) {
++      error = 'You seem offline. The link stops once you reconnect.';
++    }
++    notifyListeners();
++  }
++}
+diff --git a/public/share.html b/public/share.html
+new file mode 100644
+index 0000000..a1acb9f
+--- /dev/null
++++ b/public/share.html
+@@ -0,0 +1,51 @@
++<!doctype html>
++<html lang="en">
++<head>
++<meta charset="utf-8">
++<meta name="viewport" content="width=device-width,initial-scale=1">
++<meta name="robots" content="noindex">
++<title>Yak &amp; Trail shared plan</title>
++<style>
++body{font-family:system-ui,sans-serif;background:#f8faf6;color:#191c1a;max-width:32rem;margin:auto;padding:1.5rem;line-height:1.6}
++h1{color:#023616;font-size:1.5rem}
++p{white-space:pre-wrap}
++a{display:inline-block;background:#1e4d2b;color:#fff;padding:.8rem 1.2rem;border-radius:.75rem}
++</style>
++</head>
++<body>
++<h1 id="title">Loading…</h1>
++<p id="info"></p>
++<a id="map" hidden target="_blank" rel="noopener">Open in Google Maps</a>
++<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
++<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
++<script src="/__/firebase/init.js"></script>
++<script>
++const $ = id => document.getElementById(id);
++const day = t => t.toDate().toLocaleDateString('en-GB', {dateStyle: 'medium', timeZone: 'Asia/Kathmandu'});
++const time = t => t.toDate().toLocaleString('en-GB', {dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kathmandu'}) + ' (Nepal time)';
++function ended() {
++  $('title').textContent = 'This link is not available';
++  $('info').textContent = 'Sharing was stopped, or the link is wrong.';
++  $('map').hidden = true;
++}
++const id = new URLSearchParams(location.search).get('id');
++if (!id) ended();
++else firebase.firestore().collection('shares').doc(id).onSnapshot(snap => {
++  const d = snap.data({serverTimestamps: 'estimate'});
++  if (!d || !d.active) return ended();
++  if (d.type === 'live') {
++    $('title').textContent = d.ownerName + '’s live location';
++    $('info').textContent = 'Last updated ' + time(d.updatedAt) + '\nUpdates only when they move.';
++    $('map').href = 'https://www.google.com/maps?q=' + d.lat + ',' + d.lng;
++    $('map').hidden = false;
++  } else {
++    $('title').textContent = d.ownerName + '’s planned route: ' + d.tripName;
++    $('info').textContent = 'Route: ' + d.trail +
++      '\nDates: ' + day(d.startDate) + ' to ' + day(d.endDate) +
++      '\nExpected return: ' + time(d.returnAt) +
++      (d.itinerary ? '\n\n' + d.itinerary : '');
++  }
++}, ended);
++</script>
++</body>
++</html>
+diff --git a/pubspec.yaml b/pubspec.yaml
+index eb98d65..c11c16c 100644
+--- a/pubspec.yaml
++++ b/pubspec.yaml
+@@ -18,6 +18,8 @@ dependencies:
+   cloud_firestore: ^7.2.0
+   google_sign_in: ^6.2.2
+   provider: ^6.1.5+1
++  geolocator: ^14.0.2
++  share_plus: ^12.0.1
+ 
+ 
+ dev_dependencies:

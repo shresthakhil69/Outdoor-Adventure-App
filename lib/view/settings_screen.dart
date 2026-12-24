@@ -22,7 +22,6 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
-  bool _liveLocation = true;
   bool _hideGeofence = true;
   bool _telemetry = false;
   int _unitIndex = 0; // 0 = Metric, 1 = Imperial
@@ -340,21 +339,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
               icon: Icons.my_location,
               title: _t('liveLocation'),
               description: _t('liveLocationDesc'),
-              trailing: AppToggle(
-                value: _liveLocation,
-                onChanged: (v) {
-                  setState(() => _liveLocation = v);
-                  _showSnackBar(v
-                      ? 'Live location sharing enabled'
-                      : 'Live location sharing paused');
-                },
-              ),
-              onTap: () {
-                setState(() => _liveLocation = !_liveLocation);
-                _showSnackBar(_liveLocation
-                    ? 'Live location sharing enabled'
-                    : 'Live location sharing paused');
-              },
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context).pushNamed('/safety'),
             ),
             SettingsTile(
               icon: Icons.visibility_outlined,

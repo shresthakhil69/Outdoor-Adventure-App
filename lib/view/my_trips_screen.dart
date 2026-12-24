@@ -1,13 +1,14 @@
-﻿import 'package:flutter/material.dart';
-import 'package:outdoor_adventure/constants/app_colors.dart';
-import 'package:outdoor_adventure/constants/app_text_styles.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:share_plus/share_plus.dart';
 
-import '../model/trail_model.dart';
-import '../model/trip_model.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_text_styles.dart';
+import '../model/trail_model.dart';
+import '../model/trip_model.dart';
 import '../utils/current_user.dart';
+import '../viewmodel/share_view_model.dart';
 import '../viewmodel/trail_view_model.dart';
 import '../viewmodel/trip_view_model.dart';
 import '../widgets/primary_button.dart';
@@ -174,10 +175,49 @@ class _MyTripsScreenState extends State<MyTripsScreen> {
                   onEdit: () => _edit(trip),
                   onDelete: () => _confirmDelete(trip),
                   onStart: () => _start(trip),
+                  onShare: () =>
+                      _shareRoute(trip, _destination(trails, trip)),
                 );
               },
             ),
     );
+  }
+
+  /// US52: ask for the return time, then send a link to the route.
+  Future<void> _shareRoute(TripModel trip, String destination) async {
+    final time = await showTimePicker(
+      context: context,
+      helpText: 'Expected return time on the last day',
+      initialTime: const TimeOfDay(hour: 17, minute: 0),
+    );
+    if (time == null || !mounted) return;
+    final end = trip.endDate;
+    final messenger = ScaffoldMessenger.of(context);
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) {
+      messenger.showSnackBar(
+          const SnackBar(content: Text('Log in to share a route')));
+      return;
+    }
+    try {
+      final id = await context.read<ShareViewModel>().repo.create({
+        'ownerId': user.uid,
+        'ownerName': user.displayName ?? 'A Yak & Trail user',
+        'type': 'route',
+        'tripName': trip.tripName,
+        'trail': destination,
+        'startDate': trip.startDate,
+        'endDate': trip.endDate,
+        'returnAt':
+            DateTime(end.year, end.month, end.day, time.hour, time.minute),
+        'itinerary': trip.itineraryNotes,
+      });
+      await SharePlus.instance
+          .share(ShareParams(text: 'My planned route:\n${shareLink(id)}'));
+    } catch (_) {
+      messenger.showSnackBar(const SnackBar(
+          content: Text('Could not share. Check your internet.')));
+    }
   }
 
   Widget _buildEmpty(bool loading) {
@@ -213,6 +253,7 @@ class _TripCard extends StatelessWidget {
     required this.onEdit,
     required this.onDelete,
     required this.onStart,
+    required this.onShare,
   });
 
   final TripModel trip;
@@ -221,6 +262,7 @@ class _TripCard extends StatelessWidget {
   final VoidCallback onEdit;
   final VoidCallback onDelete;
   final VoidCallback onStart;
+  final VoidCallback onShare;
 
   @override
   Widget build(BuildContext context) {
@@ -276,6 +318,11 @@ class _TripCard extends StatelessWidget {
           ],
           const SizedBox(height: 12),
           PrimaryButton(label: 'Start trip', onPressed: onStart),
+          TextButton.icon(
+            onPressed: onShare,
+            icon: const Icon(Icons.share_outlined),
+            label: const Text('Share route'),
+          ),
         ],
       ),
     );
