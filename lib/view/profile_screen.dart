@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import '../services/app_language.dart';
+import '../services/auth_service.dart';
+import '../utils/user_identity.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_text_styles.dart';
 import '../widgets/app_bottom_nav.dart';
@@ -12,7 +14,9 @@ import '../widgets/settings_tile.dart';
 
 /// Expedition User Profile Screen with Language selection and Log Out button.
 class ProfileScreen extends StatefulWidget {
-  const ProfileScreen({super.key});
+  /// Overridable so tests can run without Firebase.
+  final AuthService? authService;
+  const ProfileScreen({super.key, this.authService});
 
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
@@ -32,6 +36,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
+  Future<void> _logOut() async {
+    final navigator = Navigator.of(context);
+    try {
+      await (widget.authService ?? AuthService.instance).signOut();
+    } catch (e) {
+      debugPrint('Could not sign out: $e');
+      if (mounted) _showSnackBar('Could not log out. Please try again.');
+      return;
+    }
+    navigator.pushNamedAndRemoveUntil('/login', (route) => false);
+  }
+
   void _showLogoutDialog(BuildContext context) {
     showDialog(
       context: context,
@@ -47,10 +63,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             style: ElevatedButton.styleFrom(backgroundColor: AppColors.error),
             onPressed: () {
               Navigator.pop(ctx);
-              Navigator.of(context).pushNamedAndRemoveUntil(
-                '/login',
-                    (route) => false,
-              );
+              _logOut();
             },
             child: const Text('Log Out', style: TextStyle(color: Colors.white)),
           ),
@@ -192,7 +205,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     Row(
                       children: [
                         Flexible(
-                          child: Text('Pemba Dorje',
+                          child: Text(UserIdentity.current(widget.authService).name,
                               style: AppTextStyles.cardTitle),
                         ),
                         const SizedBox(width: 6),
@@ -200,7 +213,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             size: 16, color: AppColors.primary),
                       ],
                     ),
-                    Text('@pemba_dorje • Solukhumbu, Nepal',
+                    Text(UserIdentity.current(widget.authService).email,
                         style: AppTextStyles.labelSmall),
                     const SizedBox(height: 6),
                     Wrap(
@@ -313,6 +326,26 @@ class _ProfileScreenState extends State<ProfileScreen> {
         const SizedBox(height: 8),
         SettingsCard(
           children: [
+            SettingsTile(
+              icon: Icons.route_outlined,
+              iconColor: Colors.white,
+              iconBackground: AppColors.primary,
+              title: 'My activities',
+              caption: 'Past hikes and rides',
+              trailing: const Icon(Icons.chevron_right,
+                  size: 22, color: AppColors.outline),
+              onTap: () => Navigator.pushNamed(context, '/history'),
+            ),
+            SettingsTile(
+              icon: Icons.luggage_outlined,
+              iconColor: Colors.white,
+              iconBackground: AppColors.secondary,
+              title: 'My Trips',
+              caption: 'Upcoming trips and itineraries',
+              trailing: const Icon(Icons.chevron_right,
+                  size: 22, color: AppColors.outline),
+              onTap: () => Navigator.pushNamed(context, '/my-trips'),
+            ),
             SettingsTile(
               icon: Icons.contact_emergency_outlined,
               iconColor: AppColors.error,

@@ -6,6 +6,10 @@ list(APPEND FLUTTER_PLUGIN_LIST
   firebase_core
   cloud_firestore
   firebase_auth
+  geolocator_windows
+  local_auth_windows
+  objectbox_flutter_libs
+  url_launcher_windows
 )
 
 list(APPEND FLUTTER_FFI_PLUGIN_LIST

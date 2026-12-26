@@ -13,7 +13,27 @@ class GoogleSignInException implements Exception {
   String toString() => message;
 }
 
+/// User-facing exception thrown when password reset fails.
+class PasswordResetException implements Exception {
+  final String message;
+  const PasswordResetException(this.message);
+
+  @override
+  String toString() => message;
+}
+
+/// User-facing exception thrown when email sign-in fails.
+class EmailSignInException implements Exception {
+  final String message;
+  const EmailSignInException(this.message);
+
+  @override
+  String toString() => message;
+}
+
 class AuthService {
+  static final AuthService instance = AuthService();
+
   final FirebaseAuth? _auth;
   final GoogleSignIn? _googleSignIn;
   final bool _isWeb;
@@ -30,6 +50,8 @@ class AuthService {
   GoogleSignIn get _googleSignInInstance => _googleSignIn ?? GoogleSignIn();
 
   User? get currentUser => _authInstance.currentUser;
+
+  Stream<User?> get authStateChanges => _authInstance.authStateChanges();
 
   /// Signs in with Google without requiring the user to create an app password.
   ///
@@ -89,10 +111,33 @@ class AuthService {
 
   Future<UserCredential?> signInWithEmailAndPassword(
       String email, String password) async {
-    return await _authInstance.signInWithEmailAndPassword(
-      email: email,
-      password: password,
-    );
+    try {
+      return await _authInstance.signInWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+    } on FirebaseAuthException catch (e) {
+      throw EmailSignInException(_friendlyEmailSignInMessage(e));
+    }
+  }
+
+  String _friendlyEmailSignInMessage(FirebaseAuthException e) {
+    switch (e.code) {
+      case 'invalid-email':
+        return 'Please enter a valid email address.';
+      case 'user-not-found':
+      case 'wrong-password':
+      case 'invalid-credential':
+        return 'Email or password is incorrect.';
+      case 'user-disabled':
+        return 'This account has been disabled.';
+      case 'too-many-requests':
+        return 'Too many attempts. Please wait a moment and try again.';
+      case 'network-request-failed':
+        return 'No internet connection. Please try again.';
+      default:
+        return 'Login failed (${e.code}). Please try again.';
+    }
   }
 
   Future<UserCredential?> createUserWithEmailAndPassword(
@@ -101,6 +146,15 @@ class AuthService {
       email: email,
       password: password,
     );
+  }
+
+  /// Sends a password reset link to the user's registered [email].
+  Future<void> sendPasswordResetEmail(String email) async {
+    try {
+      await _authInstance.sendPasswordResetEmail(email: email.trim());
+    } on FirebaseAuthException catch (e) {
+      throw PasswordResetException(_friendlyPasswordResetMessage(e));
+    }
   }
 
   Future<void> signOut() async {
@@ -112,6 +166,41 @@ class AuthService {
       }
     }
     await _authInstance.signOut();
+  }
+
+  static String message(Object error) {
+    if (error is PasswordResetException) {
+      return error.message;
+    }
+    if (error is GoogleSignInException) {
+      return error.message;
+    }
+    if (error is EmailSignInException) {
+      return error.message;
+    }
+    if (error is FirebaseAuthException) {
+      return _friendlyPasswordResetMessageStatic(error);
+    }
+    return error.toString().isNotEmpty
+        ? error.toString()
+        : 'Could not process request. Please try again.';
+  }
+
+  static String _friendlyPasswordResetMessageStatic(FirebaseAuthException e) {
+    switch (e.code) {
+      case 'user-not-found':
+        return 'No user found with this email address.';
+      case 'invalid-email':
+        return 'Enter a valid email address.';
+      case 'network-request-failed':
+        return 'Network error. Check your internet connection and try again.';
+      default:
+        return e.message ?? 'Could not send password reset email (${e.code}).';
+    }
+  }
+
+  String _friendlyPasswordResetMessage(FirebaseAuthException e) {
+    return _friendlyPasswordResetMessageStatic(e);
   }
 
   String _friendlyFirebaseMessage(FirebaseAuthException e) {

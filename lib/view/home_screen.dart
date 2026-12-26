@@ -4,8 +4,11 @@ import 'package:provider/provider.dart';
 import '../model/expedition_model.dart';
 import 'expedition_detail_screen.dart';
 import '../model/trail_model.dart';
+import '../services/auth_service.dart';
+import '../utils/user_identity.dart';
 import '../viewmodel/trail_view_model.dart';
 import '../widgets/app_bottom_nav.dart';
+import '../widgets/app_image.dart';
 import '../widgets/app_top_bar.dart';
 
 /// Home-only tokens from the S05 spec (private, so they don't clash with
@@ -48,7 +51,8 @@ const _cardShadow = [
 // ---------------------------------------------------------------------------
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  final AuthService? authService;
+  const HomeScreen({super.key, this.authService});
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -66,10 +70,12 @@ class _HomeScreenState extends State<HomeScreen> {
     (Icons.local_cafe, 'Teahouse Routes'),
   ];
 
+  String get _firstName =>
+      UserIdentity.current(widget.authService).firstName;
+
   @override
   void initState() {
     super.initState();
-    // Ask the ViewModel to load the trails once the screen is built.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final vm = context.read<TrailViewModel>();
@@ -83,23 +89,18 @@ class _HomeScreenState extends State<HomeScreen> {
     super.dispose();
   }
 
-  /// Handles bottom navigation taps.
   void _onNavTap(int i) {
     if (i == _navIndex) return;
 
     switch (i) {
       case 0:
-      // Already on Home
         break;
       case 4:
-      // Profile: push the screen, then reset the highlight to Home
-      // when the user comes back.
         Navigator.pushNamed(context, '/profile').then((_) {
           if (mounted) setState(() => _navIndex = 0);
         });
         break;
       default:
-      // Other tabs aren't built yet
         setState(() => _navIndex = i);
     }
   }
@@ -120,9 +121,9 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16),
-              child: _GreetingHeader(),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: _GreetingHeader(name: _firstName),
             ),
             const SizedBox(height: 24),
             Padding(
@@ -132,6 +133,25 @@ class _HomeScreenState extends State<HomeScreen> {
                 filtersActive: vm.hasActiveFilters,
                 onChanged: vm.setQuery,
                 onTune: () => _openFilterSheet(context),
+              ),
+            ),
+            const SizedBox(height: 12),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: ElevatedButton.icon(
+                onPressed: () => Navigator.pushNamed(context, '/map'),
+                icon: const Icon(Icons.map, color: Colors.white),
+                label: Text(
+                  'Open Trail Map',
+                  style: _t(14, FontWeight.w600, color: Colors.white),
+                ),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: _HomeColors.primary,
+                  minimumSize: const Size(double.infinity, 48),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
               ),
             ),
             const SizedBox(height: 12),
@@ -181,6 +201,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     title: 'Annapurna Circuit: High Alpine Crossing',
                     subtitle: 'Manang & Mustang Districts • Western Nepal',
                     tags: const [
+                      'Hard',
                       'Multi-Day Trek',
                       'Thorong La Pass (5,416m)',
                       'Teahouse Route'
@@ -206,6 +227,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     title: 'Langtang Valley & Kyanjin Gompa',
                     subtitle: 'Rasuwa District • Tamang Heritage Trail',
                     tags: const [
+                      'Moderate',
                       'Glacial Valley',
                       '3,870m Peak',
                       'Tamang Culture'
@@ -305,19 +327,14 @@ class _HomeScreenState extends State<HomeScreen> {
       );
     }
     return SizedBox(
-      height: 318,
+      height: 350,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
         itemCount: trails.length,
         separatorBuilder: (_, __) => const SizedBox(width: 16),
-        itemBuilder: (_, i) => GestureDetector(
-          onTap: () => Navigator.of(context).push(MaterialPageRoute(
-            builder: (_) => ExpeditionDetailScreen(
-                expedition: expeditionFromTrail(trails[i])),
-          )),
-          child: _TrailCard(trail: trails[i]),
-        ),
+        // Trail detail screen was removed — cards are display-only for now.
+        itemBuilder: (context, i) => _TrailCard(trail: trails[i]),
       ),
     );
   }
@@ -490,7 +507,8 @@ class _Message extends StatelessWidget {
 // ---------------------------------------------------------------------------
 
 class _GreetingHeader extends StatelessWidget {
-  const _GreetingHeader();
+  final String name;
+  const _GreetingHeader({required this.name});
 
   @override
   Widget build(BuildContext context) {
@@ -505,7 +523,7 @@ class _GreetingHeader extends StatelessWidget {
               Row(
                 children: [
                   Flexible(
-                    child: Text('Namaste, Tenzing',
+                    child: Text('Namaste, $name',
                         overflow: TextOverflow.ellipsis,
                         style: _t(20, FontWeight.w600,
                             height: 28, spacing: -0.5)),
@@ -788,6 +806,8 @@ class _TrailCard extends StatelessWidget {
         return const Color(0xFF023616);
       case 'Easy':
         return _HomeColors.mintText;
+      case 'Hard':
+        return _HomeColors.danger;
       default:
         return _HomeColors.accent;
     }
@@ -813,7 +833,7 @@ class _TrailCard extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  _AppImage(trail.imageUrl ?? ''),
+                  AppImage(trail.imageUrl ?? ''),
                   Positioned(
                     left: 10,
                     top: 10,
@@ -975,7 +995,7 @@ class _ExpeditionCard extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                _AppImage(image),
+                AppImage(image),
                 const DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
@@ -1174,43 +1194,4 @@ class _VDivider extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
       Container(width: 1, height: 16, color: _HomeColors.divider);
-}
-
-// ---------------------------------------------------------------------------
-// Image helper with graceful fallback
-// ---------------------------------------------------------------------------
-
-class _AppImage extends StatelessWidget {
-  final String path;
-  const _AppImage(this.path);
-
-  Widget _fallback() => Container(
-    color: _HomeColors.accent.withOpacity(0.35),
-    child: const Icon(Icons.landscape, color: Colors.white70, size: 40),
-  );
-
-  @override
-  Widget build(BuildContext context) {
-    // Works with a web link ("https://...") or a bundled asset.
-    if (path.startsWith('http')) {
-      return Image.network(
-        path,
-        fit: BoxFit.cover,
-        loadingBuilder: (_, child, progress) => progress == null
-            ? child
-            : Container(
-          color: _HomeColors.chip,
-          alignment: Alignment.center,
-          child: const SizedBox(
-            width: 24,
-            height: 24,
-            child: CircularProgressIndicator(strokeWidth: 2),
-          ),
-        ),
-        errorBuilder: (_, __, ___) => _fallback(),
-      );
-    }
-    return Image.asset(path,
-        fit: BoxFit.cover, errorBuilder: (_, __, ___) => _fallback());
-  }
 }

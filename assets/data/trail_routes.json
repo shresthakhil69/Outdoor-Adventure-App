@@ -1,0 +1,53 @@
+{
+  "annapurna": {
+    "name": "Annapurna Circuit: Thorong La Pass",
+    "difficulty": "Moderate",
+    "distanceKm": 160,
+    "trailhead": {"lat": 28.2333, "lng": 84.3833},
+    "route": [
+      {"lat": 28.2333, "lng": 84.3833},
+      {"lat": 28.3000, "lng": 84.3500},
+      {"lat": 28.3600, "lng": 84.3000},
+      {"lat": 28.4800, "lng": 84.2500},
+      {"lat": 28.5486, "lng": 84.2386},
+      {"lat": 28.6167, "lng": 84.1000},
+      {"lat": 28.6667, "lng": 84.0167},
+      {"lat": 28.7400, "lng": 83.9800},
+      {"lat": 28.7800, "lng": 83.9500},
+      {"lat": 28.7941, "lng": 83.9353},
+      {"lat": 28.8169, "lng": 83.8722},
+      {"lat": 28.8333, "lng": 83.7833},
+      {"lat": 28.7800, "lng": 83.7233}
+    ],
+    "bbox": [83.7033, 28.2133, 84.4033, 28.8533]
+  },
+  "langtang": {
+    "name": "Langtang Valley & Kyanjin Gompa",
+    "difficulty": "Moderate",
+    "distanceKm": 68,
+    "trailhead": {"lat": 28.1597, "lng": 85.3380},
+    "route": [
+      {"lat": 28.1597, "lng": 85.3380},
+      {"lat": 28.1700, "lng": 85.3900},
+      {"lat": 28.1950, "lng": 85.4400},
+      {"lat": 28.2100, "lng": 85.4800},
+      {"lat": 28.2147, "lng": 85.5167},
+      {"lat": 28.2117, "lng": 85.5683}
+    ],
+    "bbox": [85.3180, 28.1397, 85.5883, 28.2347]
+  },
+  "poon-hill": {
+    "name": "Poon Hill Sunrise Trek",
+    "difficulty": "Moderate",
+    "distanceKm": 11.8,
+    "trailhead": {"lat": 28.2800, "lng": 83.7000},
+    "route": [
+      {"lat": 28.2800, "lng": 83.7000},
+      {"lat": 28.3300, "lng": 83.7000},
+      {"lat": 28.3700, "lng": 83.7000},
+      {"lat": 28.3900, "lng": 83.7000},
+      {"lat": 28.4000, "lng": 83.6833}
+    ],
+    "bbox": [83.6633, 28.2600, 83.7200, 28.4200]
+  }
+}

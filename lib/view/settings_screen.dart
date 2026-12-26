@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../services/biometric_auth_service.dart';
 import '../services/app_language.dart';
+import '../services/auth_service.dart';
+import '../utils/user_identity.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_text_styles.dart';
 import '../widgets/app_bottom_nav.dart';
@@ -15,7 +18,9 @@ import '../widgets/settings_tile.dart';
 import '../widgets/small_button.dart';
 
 class SettingsScreen extends StatefulWidget {
-  const SettingsScreen({super.key});
+  /// Overridable so tests can run without Firebase.
+  final AuthService? authService;
+  const SettingsScreen({super.key, this.authService});
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
@@ -25,6 +30,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _liveLocation = true;
   bool _hideGeofence = true;
   bool _telemetry = false;
+  bool _biometricEnabled = false;
   int _unitIndex = 0; // 0 = Metric, 1 = Imperial
   int _navIndex = 4; // Profile
   String get _selectedLanguage => AppLanguage.current(context);
@@ -217,6 +223,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           _AccountSummaryCard(
             manageTitle: _t('manageAccount'),
             manageSubtitle: _t('manageSubtitle'),
+            user: UserIdentity.current(widget.authService),
             onManageAccount: () => _showManageAccountDialog(context),
           ),
           const SizedBox(height: 20),
@@ -383,6 +390,53 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 _showSnackBar(_hideGeofence
                     ? 'Lodging geofence enabled (500m buffer)'
                     : 'Lodging geofence disabled');
+              },
+            ),
+            SettingsTile(
+              icon: Icons.fingerprint,
+              title: 'Passkey & Biometric Sign-In',
+              description: 'Quickly sign in securely using Face ID, Fingerprint, or Passkey',
+              trailing: AppToggle(
+                value: _biometricEnabled,
+                onChanged: (v) async {
+                  if (v) {
+                    final result = await BiometricAuthService.instance.authenticateWithDetails(
+                      reason: 'Confirm biometric setup for Outdoor Adventure',
+                    );
+                    if (result != BiometricAuthResult.success) {
+                      if (!mounted) return;
+                      String msg = 'Biometric setup failed or cancelled.';
+                      if (result == BiometricAuthResult.notEnrolled) {
+                        msg = 'No biometrics/screen lock enrolled. Please set up a fingerprint or passcode in device settings.';
+                      } else if (result == BiometricAuthResult.notAvailable) {
+                        msg = 'Biometrics not available on this device.';
+                      }
+                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+                      return;
+                    }
+                  }
+                  setState(() => _biometricEnabled = v);
+                },
+              ),
+              onTap: () async {
+                final newValue = !_biometricEnabled;
+                if (newValue) {
+                  final result = await BiometricAuthService.instance.authenticateWithDetails(
+                    reason: 'Confirm biometric setup for Outdoor Adventure',
+                  );
+                  if (result != BiometricAuthResult.success) {
+                    if (!mounted) return;
+                    String msg = 'Biometric setup failed or cancelled.';
+                    if (result == BiometricAuthResult.notEnrolled) {
+                      msg = 'No biometrics/screen lock enrolled. Please set up a fingerprint or passcode in device settings.';
+                    } else if (result == BiometricAuthResult.notAvailable) {
+                      msg = 'Biometrics not available on this device.';
+                    }
+                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+                    return;
+                  }
+                }
+                setState(() => _biometricEnabled = newValue);
               },
             ),
             SettingsTile(
@@ -763,10 +817,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
           children: [
             Text('Expedition Account', style: AppTextStyles.pageTitle),
             const SizedBox(height: 12),
-            const ListTile(
-              leading: Icon(Icons.person_outline),
-              title: Text('Pemba Dorje'),
-              subtitle: Text('@pemba_dorje'),
+            ListTile(
+              leading: const Icon(Icons.person_outline),
+              title: Text(UserIdentity.current(widget.authService).name),
+              subtitle: Text(UserIdentity.current(widget.authService).email),
             ),
             const ListTile(
               leading: Icon(Icons.badge_outlined),
@@ -790,6 +844,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
+  Future<void> _logOut() async {
+    final navigator = Navigator.of(context);
+    try {
+      await (widget.authService ?? AuthService.instance).signOut();
+    } catch (e) {
+      debugPrint('Could not sign out: $e');
+      if (mounted) _showSnackBar('Could not log out. Please try again.');
+      return;
+    }
+    navigator.pushNamedAndRemoveUntil('/login', (route) => false);
+  }
+
   void _showLogoutDialog(BuildContext context) {
     showDialog(
       context: context,
@@ -805,10 +871,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             style: ElevatedButton.styleFrom(backgroundColor: AppColors.error),
             onPressed: () {
               Navigator.pop(ctx);
-              Navigator.of(context).pushNamedAndRemoveUntil(
-                '/login',
-                (route) => false,
-              );
+              _logOut();
             },
             child: const Text('Log Out', style: TextStyle(color: Colors.white)),
           ),
@@ -876,11 +939,13 @@ class _AccountSummaryCard extends StatelessWidget {
   const _AccountSummaryCard({
     required this.manageTitle,
     required this.manageSubtitle,
+    required this.user,
     required this.onManageAccount,
   });
 
   final String manageTitle;
   final String manageSubtitle;
+  final UserIdentity user;
   final VoidCallback onManageAccount;
 
   @override
@@ -936,7 +1001,7 @@ class _AccountSummaryCard extends StatelessWidget {
                     Row(
                       children: [
                         Flexible(
-                          child: Text('Pemba Dorje',
+                          child: Text(user.name,
                               style: AppTextStyles.cardTitle),
                         ),
                         const SizedBox(width: 6),
@@ -944,7 +1009,7 @@ class _AccountSummaryCard extends StatelessWidget {
                             size: 16, color: AppColors.primary),
                       ],
                     ),
-                    Text('@pemba_dorje • Solukhumbu, Nepal',
+                    Text(user.email,
                         style: AppTextStyles.labelSmall),
                     const SizedBox(height: 4),
                     Wrap(
