@@ -1,0 +1,12 @@
+{
+  "name": "outdoor-adventure-seed",
+  "private": true,
+  "description": "Fills the Firestore trails collection (Admin SDK, bypasses security rules).",
+  "scripts": {
+    "seed": "node seed.js",
+    "check": "node seed.js --dry-run"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.0"
+  }
+}

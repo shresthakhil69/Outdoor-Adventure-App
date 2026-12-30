@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 /// Icon, colour and label for each MarkerModel.type (US24).
 /// Known types: viewpoint, campsite, water, peak, shelter, teahouse, reststop.

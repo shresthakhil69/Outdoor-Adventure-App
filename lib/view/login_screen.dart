@@ -271,7 +271,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 const SizedBox(width: 4),
                 Text(
-                  'Alpine Grid • Active'.toUpperCase(),
+                  'Alpine Grid â€¢ Active'.toUpperCase(),
                   style: AppText.style(
                     size: 11,
                     weight: FontWeight.w600,

@@ -1,4 +1,4 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
+﻿import 'package:cloud_firestore/cloud_firestore.dart';
 import '../model/marker_model.dart';
 import '../model/trail_model.dart';
 import 'trail_repo.dart';

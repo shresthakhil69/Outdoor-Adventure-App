@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../services/auth_service.dart';
 import '../constants/app_colors.dart';
@@ -219,7 +219,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               ),
               const SizedBox(width: 6),
               Text(
-                'ALPINE GRID • ACTIVE',
+                'ALPINE GRID â€¢ ACTIVE',
                 style: AppText.style(
                   size: 11,
                   weight: FontWeight.w600,
@@ -361,7 +361,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'Solukhumbu • Annapurna • Langtang',
+                  'Solukhumbu â€¢ Annapurna â€¢ Langtang',
                   style: AppText.style(
                     size: 11,
                     weight: FontWeight.w400,
@@ -438,7 +438,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
           _buildField(
             label: 'Security Passcode',
             rightNote: 'Min. 8 characters',
-            hint: '••••••••',
+            hint: 'â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢',
             prefixIcon: Icons.lock_outline,
             controller: _passwordController,
             obscureText: _obscurePassword,

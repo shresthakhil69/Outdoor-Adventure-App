@@ -1,15 +1,19 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../model/expedition_model.dart';
 import 'expedition_detail_screen.dart';
 import '../model/trail_model.dart';
+import '../utils/current_user.dart';
+import '../viewmodel/favorite_view_model.dart';
 import '../services/auth_service.dart';
 import '../utils/user_identity.dart';
 import '../viewmodel/trail_view_model.dart';
 import '../widgets/app_bottom_nav.dart';
 import '../widgets/app_image.dart';
 import '../widgets/app_top_bar.dart';
+import '../widgets/favorite_button.dart';
+import '../widgets/quick_actions_row.dart';
 
 /// Home-only tokens from the S05 spec (private, so they don't clash with
 /// the shared AppColors in ../constants/app_colors.dart).
@@ -80,6 +84,8 @@ class _HomeScreenState extends State<HomeScreen> {
       if (!mounted) return;
       final vm = context.read<TrailViewModel>();
       if (vm.allTrails.isEmpty) vm.loadTrails();
+      // Needed so the heart on every trail shows the right state.
+      context.read<FavoriteViewModel>().loadFavorites(currentUserId());
     });
   }
 
@@ -108,6 +114,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final vm = context.watch<TrailViewModel>();
+    final favs = context.watch<FavoriteViewModel>();
     final trails = vm.visibleTrails;
     return Scaffold(
       backgroundColor: _HomeColors.bg,
@@ -124,6 +131,11 @@ class _HomeScreenState extends State<HomeScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: _GreetingHeader(name: _firstName),
+            ),
+            const SizedBox(height: 16),
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16),
+              child: QuickActionsRow(),
             ),
             const SizedBox(height: 24),
             Padding(
@@ -163,7 +175,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 title: 'Weather Advisory',
                 updated: 'Updated 15m ago',
                 message:
-                'Thorong La Pass (5,416m) — Heavy snowfall warning above 4,800m. Technical crampons required.',
+                'Thorong La Pass (5,416m) â€” Heavy snowfall warning above 4,800m. Technical crampons required.',
                 linkText: 'View Mountain Safety Protocol',
               ),
             ),
@@ -199,7 +211,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     badgeFilled: true,
                     secondBadge: 'TIMS Required',
                     title: 'Annapurna Circuit: High Alpine Crossing',
-                    subtitle: 'Manang & Mustang Districts • Western Nepal',
+                    subtitle: 'Manang & Mustang Districts â€¢ Western Nepal',
                     tags: const [
                       'Hard',
                       'Multi-Day Trek',
@@ -207,15 +219,18 @@ class _HomeScreenState extends State<HomeScreen> {
                       'Teahouse Route'
                     ],
                     distance: '160 km',
-                    duration: '12–14 Days',
+                    duration: '12â€“14 Days',
                     extraIcon: Icons.cloud_done_outlined,
                     extra: '100% Offline Topo',
                     extraColor: _HomeColors.primary,
                     onLoad: () => Navigator.of(context).push(MaterialPageRoute(
                       builder: (_) => const ExpeditionDetailScreen(
-                          expedition: ExpeditionData.annapurna),
+                          expedition: ExpeditionData.annapurna,
+                          trailId: 'annapurna'),
                     )),
-                    onBookmark: () {},
+                    bookmarked: favs.isFavorite('annapurna'),
+                    onBookmark: () =>
+                        favs.toggleFavorite(currentUserId(), 'annapurna'),
                   ),
                   const SizedBox(height: 16),
                   _ExpeditionCard(
@@ -225,7 +240,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     badgeFilled: false,
                     secondBadge: 'Permit Available On-Trail',
                     title: 'Langtang Valley & Kyanjin Gompa',
-                    subtitle: 'Rasuwa District • Tamang Heritage Trail',
+                    subtitle: 'Rasuwa District â€¢ Tamang Heritage Trail',
                     tags: const [
                       'Moderate',
                       'Glacial Valley',
@@ -233,15 +248,18 @@ class _HomeScreenState extends State<HomeScreen> {
                       'Tamang Culture'
                     ],
                     distance: '68 km',
-                    duration: '6–7 Days',
+                    duration: '6â€“7 Days',
                     extraIcon: Icons.health_and_safety_outlined,
                     extra: 'Low AMS Risk',
                     extraColor: _HomeColors.accent,
                     onLoad: () => Navigator.of(context).push(MaterialPageRoute(
                       builder: (_) => const ExpeditionDetailScreen(
-                          expedition: ExpeditionData.langtang),
+                          expedition: ExpeditionData.langtang,
+                          trailId: 'langtang'),
                     )),
-                    onBookmark: () {},
+                    bookmarked: favs.isFavorite('langtang'),
+                    onBookmark: () =>
+                        favs.toggleFavorite(currentUserId(), 'langtang'),
                   ),
                 ],
               ),
@@ -333,8 +351,14 @@ class _HomeScreenState extends State<HomeScreen> {
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
         itemCount: trails.length,
         separatorBuilder: (_, __) => const SizedBox(width: 16),
-        // Trail detail screen was removed — cards are display-only for now.
-        itemBuilder: (context, i) => _TrailCard(trail: trails[i]),
+        itemBuilder: (_, i) => GestureDetector(
+          onTap: () => Navigator.of(context).push(MaterialPageRoute(
+            builder: (_) => ExpeditionDetailScreen(
+                expedition: expeditionFromTrail(trails[i]),
+                trailId: trails[i].id),
+          )),
+          child: _TrailCard(trail: trails[i]),
+        ),
       ),
     );
   }
@@ -547,7 +571,7 @@ class _GreetingHeader extends StatelessWidget {
                     const Icon(Icons.my_location,
                         size: 13, color: _HomeColors.accent),
                     const SizedBox(width: 6),
-                    Text('Pokhara (822m) • Clear 18°C',
+                    Text('Kathmandu (822m)  Clear 18°C',
                         style: _t(11, FontWeight.w500,
                             color: _HomeColors.textSoft, spacing: 0.5)),
                   ],
@@ -863,6 +887,12 @@ class _TrailCard extends StatelessWidget {
                       ),
                     ),
                   ),
+                  // Save button (heart)
+                  Positioned(
+                    right: 10,
+                    bottom: 10,
+                    child: FavoriteButton(trailId: trail.id),
+                  ),
                 ],
               ),
             ),
@@ -958,6 +988,7 @@ class _ExpeditionCard extends StatelessWidget {
   final String distance, duration, extra;
   final Color extraColor;
   final VoidCallback onLoad, onBookmark;
+  final bool bookmarked;
 
   const _ExpeditionCard({
     required this.image,
@@ -975,6 +1006,7 @@ class _ExpeditionCard extends StatelessWidget {
     required this.extraColor,
     required this.onLoad,
     required this.onBookmark,
+    this.bookmarked = false,
   });
 
   @override
@@ -1149,8 +1181,14 @@ class _ExpeditionCard extends StatelessWidget {
                         child: InkWell(
                           borderRadius: BorderRadius.circular(12),
                           onTap: onBookmark,
-                          child: const Icon(Icons.bookmark_border,
-                              size: 22, color: _HomeColors.textSoft),
+                          child: Icon(
+                              bookmarked
+                                  ? Icons.bookmark
+                                  : Icons.bookmark_border,
+                              size: 22,
+                              color: bookmarked
+                                  ? _HomeColors.primary
+                                  : _HomeColors.textSoft),
                         ),
                       ),
                     ),
@@ -1195,3 +1233,43 @@ class _VDivider extends StatelessWidget {
   Widget build(BuildContext context) =>
       Container(width: 1, height: 16, color: _HomeColors.divider);
 }
+
+// ---------------------------------------------------------------------------
+// Image helper with graceful fallback
+// ---------------------------------------------------------------------------
+
+class _AppImage extends StatelessWidget {
+  final String path;
+  const _AppImage(this.path);
+
+  Widget _fallback() => Container(
+    color: _HomeColors.accent.withOpacity(0.35),
+    child: const Icon(Icons.landscape, color: Colors.white70, size: 40),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    // Works with a web link ("https://...") or a bundled asset.
+    if (path.startsWith('http')) {
+      return Image.network(
+        path,
+        fit: BoxFit.cover,
+        loadingBuilder: (_, child, progress) => progress == null
+            ? child
+            : Container(
+          color: _HomeColors.chip,
+          alignment: Alignment.center,
+          child: const SizedBox(
+            width: 24,
+            height: 24,
+            child: CircularProgressIndicator(strokeWidth: 2),
+          ),
+        ),
+        errorBuilder: (_, __, ___) => _fallback(),
+      );
+    }
+    return Image.asset(path,
+        fit: BoxFit.cover, errorBuilder: (_, __, ___) => _fallback());
+  }
+}
+>>>>>>> 9437386ec63eef4dab1b96a2e2fd18d977c43ff3

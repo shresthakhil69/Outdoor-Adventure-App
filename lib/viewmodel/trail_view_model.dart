@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart';
+﻿import 'package:flutter/foundation.dart';
 
 import '../constants/sample_trails.dart';
 import '../model/trail_model.dart';

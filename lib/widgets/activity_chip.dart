@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:outdoor_adventure/model/activity.dart';
 import 'package:outdoor_adventure/constants/app_colors.dart';
 import 'package:outdoor_adventure/constants/app_shadows.dart';

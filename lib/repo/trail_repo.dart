@@ -1,4 +1,4 @@
-import '../model/marker_model.dart';
+﻿import '../model/marker_model.dart';
 import '../model/trail_model.dart';
 
 /// What the app needs from the trail data, whatever the data source is.

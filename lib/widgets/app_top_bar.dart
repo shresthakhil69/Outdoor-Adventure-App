@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 import '../constants/app_colors.dart';
 import '../constants/app_text_styles.dart';
@@ -46,7 +46,7 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('S15 Safety Hub', style: AppTextStyles.appTitle),
-                Text('Yak & Trail • Nepal Himalaya',
+                Text('Yak & Trail â€¢ Nepal Himalaya',
                     style: AppTextStyles.labelSmall),
               ],
             ),

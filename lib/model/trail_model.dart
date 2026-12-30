@@ -1,4 +1,4 @@
-/// One trail, as stored in the Firestore `trails` collection.
+﻿/// One trail, as stored in the Firestore `trails` collection.
 /// Numbers are stored as numbers (so we can filter), and the getters at the
 /// bottom turn them into the text the cards show.
 class TrailModel {

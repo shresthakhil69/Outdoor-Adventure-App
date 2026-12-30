@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:outdoor_adventure/constants/app_colors.dart';
 import 'package:outdoor_adventure/constants/app_shadows.dart';
 import 'package:outdoor_adventure/constants/app_text_styles.dart';
 
-/// Top row: "ALPINE GRID • ACTIVE" pill on the left, GPS reading on the right.
+/// Top row: "ALPINE GRID â€¢ ACTIVE" pill on the left, GPS reading on the right.
 class AlpineStatusBar extends StatelessWidget {
   final String statusLabel;
   final String gpsLabel;

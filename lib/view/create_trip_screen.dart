@@ -1,26 +1,29 @@
-import 'package:firebase_auth/firebase_auth.dart';
+﻿import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
-
+import '../constants/app_colors.dart';
+import '../constants/app_text_styles.dart';
 import '../viewmodel/trail_view_model.dart';
 import '../viewmodel/trip_view_model.dart';
+import '../widgets/day_hike_packing_card.dart';
+import '../widgets/invite_friends_card.dart';
+import '../widgets/weekend_ride_card.dart';
 
-/// US31: create a multi-day adventure (name, trail, start and end date).
-/// Saving calls TripViewModel.createTrip for the logged-in user.
+/// S09 Create trip: the parts for US34 (day-hike packing list),
+/// US35 (invite friends) and US38 (weekend ride).
 class CreateTripScreen extends StatefulWidget {
-  /// Optional: pre-select a trail (for example when opened from a trail card).
+  final int initialMode; // 0 = day hike, 1 = weekend ride
   final String? initialTrailId;
-
-  const CreateTripScreen({super.key, this.initialTrailId});
+  const CreateTripScreen({super.key, this.initialMode = 0, this.initialTrailId});
 
   @override
   State<CreateTripScreen> createState() => _CreateTripScreenState();
 }
 
 class _CreateTripScreenState extends State<CreateTripScreen> {
+  late int _mode = widget.initialMode;
   static const _primary = Color(0xFF1E4D2B);
-  static const _bg = Color(0xFFF8FAF6);
   static const _hint = Color(0xFF717970);
 
   final _formKey = GlobalKey<FormState>();
@@ -56,9 +59,7 @@ class _CreateTripScreenState extends State<CreateTripScreen> {
   Future<void> _pickDate({required bool isStart}) async {
     final today = DateTime.now();
     final first = DateTime(today.year, today.month, today.day);
-    final initial = isStart
-        ? (_start ?? first)
-        : (_end ?? _start ?? first);
+    final initial = isStart ? (_start ?? first) : (_end ?? _start ?? first);
     final picked = await showDatePicker(
       context: context,
       initialDate: initial.isBefore(first) ? first : initial,
@@ -70,7 +71,6 @@ class _CreateTripScreenState extends State<CreateTripScreen> {
       _dateError = null;
       if (isStart) {
         _start = picked;
-        // keep the end date valid
         if (_end != null && _end!.isBefore(picked)) _end = null;
       } else {
         _end = picked;
@@ -103,13 +103,13 @@ class _CreateTripScreenState extends State<CreateTripScreen> {
     try {
       final name = _nameCtrl.text.trim();
       await context.read<TripViewModel>().createTrip(
-            userId: uid,
-            trailId: _trailId!,
-            tripName: name,
-            startDate: _start!,
-            endDate: _end!,
-            itineraryNotes: '',
-          );
+        userId: uid,
+        trailId: _trailId!,
+        tripName: name,
+        startDate: _start!,
+        endDate: _end!,
+        itineraryNotes: '',
+      );
       messenger.showSnackBar(SnackBar(content: Text('Trip "$name" created')));
       navigator.maybePop();
     } on ArgumentError catch (e) {
@@ -132,21 +132,45 @@ class _CreateTripScreenState extends State<CreateTripScreen> {
         : null;
 
     return Scaffold(
-      backgroundColor: _bg,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: _bg,
+        backgroundColor: AppColors.background,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
         foregroundColor: Colors.black87,
-        title: Text('Plan a trip', style: _t(18, FontWeight.w700)),
+        title: Text('Create trip', style: AppTextStyles.pageTitle),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
           child: Form(
             key: _formKey,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                // Mode chips
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    ChoiceChip(
+                      label: const Text('Day hike'),
+                      avatar: const Icon(Icons.hiking, size: 18),
+                      selected: _mode == 0,
+                      selectedColor: AppColors.mint,
+                      onSelected: (_) => setState(() => _mode = 0),
+                    ),
+                    ChoiceChip(
+                      label: const Text('Weekend ride'),
+                      avatar: const Icon(Icons.directions_bike, size: 18),
+                      selected: _mode == 1,
+                      selectedColor: AppColors.mint,
+                      onSelected: (_) => setState(() => _mode = 1),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 20),
+
+                // Trip details form
                 Text('Trip name', style: _t(13, FontWeight.w600)),
                 const SizedBox(height: 8),
                 TextFormField(
@@ -212,7 +236,18 @@ class _CreateTripScreenState extends State<CreateTripScreen> {
                     child: Text(_dateError!,
                         style: _t(12, FontWeight.w500, color: Colors.red[800]!)),
                   ),
+                const SizedBox(height: 20),
+
+                // Mode-specific card + invites
+                if (_mode == 0)
+                  const DayHikePackingCard()
+                else
+                  const WeekendRideCard(),
+                const SizedBox(height: 16),
+                const InviteFriendsCard(tripId: TripViewModel.draftTripId),
                 const SizedBox(height: 28),
+
+                // Save
                 SizedBox(
                   width: double.infinity,
                   height: 52,
@@ -225,13 +260,13 @@ class _CreateTripScreenState extends State<CreateTripScreen> {
                     onPressed: _saving ? null : _save,
                     child: _saving
                         ? const SizedBox(
-                            width: 22,
-                            height: 22,
-                            child: CircularProgressIndicator(
-                                strokeWidth: 2, color: Colors.white),
-                          )
+                      width: 22,
+                      height: 22,
+                      child: CircularProgressIndicator(
+                          strokeWidth: 2, color: Colors.white),
+                    )
                         : Text('Create trip',
-                            style: _t(15, FontWeight.w700, color: Colors.white)),
+                        style: _t(15, FontWeight.w700, color: Colors.white)),
                   ),
                 ),
               ],
@@ -243,17 +278,17 @@ class _CreateTripScreenState extends State<CreateTripScreen> {
   }
 
   InputDecoration _decoration(String hint) => InputDecoration(
-        hintText: hint,
-        hintStyle: _t(14, FontWeight.w400, color: _hint),
-        filled: true,
-        fillColor: Colors.white,
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: BorderSide.none,
-        ),
-      );
+    hintText: hint,
+    hintStyle: _t(14, FontWeight.w400, color: _hint),
+    filled: true,
+    fillColor: Colors.white,
+    contentPadding:
+    const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+    border: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(14),
+      borderSide: BorderSide.none,
+    ),
+  );
 }
 
 class _DateBox extends StatelessWidget {

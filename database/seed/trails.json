@@ -1,0 +1,425 @@
+{
+  "poon-hill": {
+    "name": "Poon Hill Sunrise Trek",
+    "subtitle": "Ghorepani • Rhododendron Woods",
+    "region": "Annapurna",
+    "activity": "Trekking",
+    "difficulty": "Moderate",
+    "distanceKm": 11.8,
+    "durationHours": 4.5,
+    "elevationGainM": 1120.0,
+    "maxElevationM": 3210.0,
+    "lat": 28.4,
+    "lng": 83.6833,
+    "rating": 4.9,
+    "reviewCount": 1200,
+    "tags": [
+      "Teahouse"
+    ],
+    "description": "",
+    "imageUrl": "assets/images/poon_hill.jpg",
+    "aliases": [
+      "Poon Hill",
+      "Ghorepani Poon Hill"
+    ],
+    "bestSeason": "Mar – May, Oct – Nov",
+    "permits": [
+      "ACAP (Annapurna Conservation Area Permit)",
+      "TIMS card"
+    ],
+    "permitRequired": true,
+    "featured": true,
+    "difficultyNote": "Moderate: a steady uphill walk with many steps. A fit beginner can do it; start before sunrise and take breaks.",
+    "searchKeywords": [
+      "annapurna",
+      "ghorepani",
+      "hill",
+      "poon",
+      "rhododendron",
+      "sunrise",
+      "teahouse",
+      "trek",
+      "trekking",
+      "woods"
+    ]
+  },
+  "phewa-ridge": {
+    "name": "Phewa Lake Ridge Circuit",
+    "subtitle": "Pokhara Rim • Singletrack MTB",
+    "region": "Pokhara",
+    "activity": "Cycling",
+    "difficulty": "Moderate",
+    "distanceKm": 24.5,
+    "durationHours": 2.25,
+    "elevationGainM": 640.0,
+    "maxElevationM": 1200.0,
+    "lat": 28.2096,
+    "lng": 83.9856,
+    "rating": 4.8,
+    "reviewCount": 860,
+    "tags": [],
+    "description": "",
+    "imageUrl": "assets/images/phewa_ridge.jpg",
+    "aliases": [
+      "Phewa Lake ride",
+      "Pokhara MTB"
+    ],
+    "bestSeason": "Oct – Apr",
+    "permits": [],
+    "permitRequired": false,
+    "featured": false,
+    "difficultyNote": "Moderate: singletrack with short steep climbs. Some riding experience helps.",
+    "searchKeywords": [
+      "circuit",
+      "cycling",
+      "lake",
+      "mtb",
+      "phewa",
+      "pokhara",
+      "ride",
+      "ridge",
+      "rim",
+      "singletrack"
+    ]
+  },
+  "sarangkot": {
+    "name": "Sarangkot Viewpoint Trail",
+    "subtitle": "Old Village Stairway • Valley Panoramas",
+    "region": "Pokhara",
+    "activity": "Hiking",
+    "difficulty": "Easy",
+    "distanceKm": 5.2,
+    "durationHours": 1.75,
+    "elevationGainM": 520.0,
+    "maxElevationM": 1592.0,
+    "lat": 28.243,
+    "lng": 83.948,
+    "rating": 4.7,
+    "reviewCount": 2100,
+    "tags": [],
+    "description": "",
+    "imageUrl": "assets/images/sarangkot.jpg",
+    "aliases": [
+      "Sarangkot sunrise"
+    ],
+    "bestSeason": "Oct – Apr",
+    "permits": [],
+    "permitRequired": false,
+    "featured": true,
+    "difficultyNote": "Easy: a short climb on a stairway and paths. Good for beginners and families.",
+    "searchKeywords": [
+      "hiking",
+      "old",
+      "panoramas",
+      "pokhara",
+      "sarangkot",
+      "stairway",
+      "sunrise",
+      "trail",
+      "valley",
+      "viewpoint",
+      "village"
+    ]
+  },
+  "abc": {
+    "name": "Annapurna Base Camp Trek",
+    "subtitle": "Modi Khola Valley • Sanctuary Trail",
+    "region": "Annapurna",
+    "activity": "Trekking",
+    "difficulty": "Hard",
+    "distanceKm": 115.0,
+    "durationHours": 168.0,
+    "elevationGainM": 3000.0,
+    "maxElevationM": 4130.0,
+    "lat": 28.53,
+    "lng": 83.878,
+    "rating": 4.9,
+    "reviewCount": 3400,
+    "tags": [
+      "Teahouse"
+    ],
+    "description": "",
+    "imageUrl": "assets/images/annapurna.jpg",
+    "aliases": [
+      "ABC trek",
+      "Annapurna Sanctuary"
+    ],
+    "bestSeason": "Mar – May, Oct – Nov",
+    "permits": [
+      "ACAP (Annapurna Conservation Area Permit)",
+      "TIMS card"
+    ],
+    "permitRequired": true,
+    "featured": true,
+    "difficultyNote": "Hard: about a week of walking, up to 4,130 m. Needs good fitness and time to adjust to altitude.",
+    "searchKeywords": [
+      "abc",
+      "annapurna",
+      "base",
+      "camp",
+      "khola",
+      "modi",
+      "sanctuary",
+      "teahouse",
+      "trail",
+      "trek",
+      "trekking",
+      "valley"
+    ]
+  },
+  "shivapuri": {
+    "name": "Shivapuri Nagarjun Day Hike",
+    "subtitle": "Kathmandu Valley Rim • Forest Trail",
+    "region": "Kathmandu",
+    "activity": "Hiking",
+    "difficulty": "Easy",
+    "distanceKm": 12.0,
+    "durationHours": 5.0,
+    "elevationGainM": 700.0,
+    "maxElevationM": 2730.0,
+    "lat": 27.801,
+    "lng": 85.378,
+    "rating": 4.5,
+    "reviewCount": 540,
+    "tags": [],
+    "description": "",
+    "imageUrl": null,
+    "aliases": [
+      "Shivapuri National Park",
+      "Nagarjun"
+    ],
+    "bestSeason": "Oct – Nov, Mar – Apr",
+    "permits": [],
+    "permitRequired": false,
+    "featured": false,
+    "difficultyNote": "Easy to moderate: a forest climb close to Kathmandu. Wear good shoes.",
+    "searchKeywords": [
+      "day",
+      "forest",
+      "hike",
+      "hiking",
+      "kathmandu",
+      "nagarjun",
+      "national",
+      "park",
+      "rim",
+      "shivapuri",
+      "trail",
+      "valley"
+    ]
+  },
+  "langtang": {
+    "name": "Langtang Valley & Kyanjin Gompa",
+    "subtitle": "Rasuwa District • Tamang Heritage",
+    "region": "Langtang",
+    "activity": "Trekking",
+    "difficulty": "Moderate",
+    "distanceKm": 68.0,
+    "durationHours": 144.0,
+    "elevationGainM": 2500.0,
+    "maxElevationM": 3870.0,
+    "lat": 28.2113,
+    "lng": 85.567,
+    "rating": 4.8,
+    "reviewCount": 920,
+    "tags": [
+      "Teahouse"
+    ],
+    "description": "",
+    "imageUrl": "assets/images/langtang.jpg",
+    "aliases": [
+      "Langtang National Park",
+      "Kyanjin Gompa"
+    ],
+    "bestSeason": "Mar – May, Oct – Nov",
+    "permits": [
+      "Langtang National Park entry permit",
+      "TIMS card"
+    ],
+    "permitRequired": true,
+    "featured": true,
+    "difficultyNote": "Moderate: about 6 days of steady walking, up to 3,870 m. Go slowly for the altitude.",
+    "searchKeywords": [
+      "district",
+      "gompa",
+      "heritage",
+      "kyanjin",
+      "langtang",
+      "national",
+      "park",
+      "rasuwa",
+      "tamang",
+      "teahouse",
+      "trekking",
+      "valley"
+    ]
+  },
+  "phulchoki": {
+    "name": "Phulchoki Hill Ride",
+    "subtitle": "Godawari • Forest Road Climb",
+    "region": "Kathmandu",
+    "activity": "Cycling",
+    "difficulty": "Moderate",
+    "distanceKm": 30.0,
+    "durationHours": 4.0,
+    "elevationGainM": 1400.0,
+    "maxElevationM": 2780.0,
+    "lat": 27.575,
+    "lng": 85.401,
+    "rating": 4.6,
+    "reviewCount": 310,
+    "tags": [],
+    "description": "",
+    "imageUrl": null,
+    "aliases": [
+      "Phulchoki Hill"
+    ],
+    "bestSeason": "Mar – Apr, Oct – Nov",
+    "permits": [],
+    "permitRequired": false,
+    "featured": false,
+    "difficultyNote": "Moderate: a long uphill road ride of 30 km. Needs steady fitness.",
+    "searchKeywords": [
+      "climb",
+      "cycling",
+      "forest",
+      "godawari",
+      "hill",
+      "kathmandu",
+      "phulchoki",
+      "ride",
+      "road"
+    ]
+  },
+  "muktinath": {
+    "name": "Muktinath Pilgrimage Route",
+    "subtitle": "Mustang • Sacred Temple Trail",
+    "region": "Mustang",
+    "activity": "Trekking",
+    "difficulty": "Moderate",
+    "distanceKm": 26.0,
+    "durationHours": 10.0,
+    "elevationGainM": 900.0,
+    "maxElevationM": 3800.0,
+    "lat": 28.8171,
+    "lng": 83.8717,
+    "rating": 4.7,
+    "reviewCount": 410,
+    "tags": [
+      "Pilgrimage",
+      "Teahouse"
+    ],
+    "description": "",
+    "imageUrl": null,
+    "aliases": [
+      "Muktinath Temple",
+      "Mustang"
+    ],
+    "bestSeason": "Mar – May, Sep – Nov",
+    "permits": [
+      "ACAP (Annapurna Conservation Area Permit)",
+      "TIMS card"
+    ],
+    "permitRequired": true,
+    "featured": false,
+    "difficultyNote": "Moderate: high altitude (up to 3,800 m) rather than steep. Go slowly and drink water.",
+    "searchKeywords": [
+      "muktinath",
+      "mustang",
+      "pilgrimage",
+      "route",
+      "sacred",
+      "teahouse",
+      "temple",
+      "trail",
+      "trekking"
+    ]
+  },
+  "panchase": {
+    "name": "Panchase Ridge Campsite Trail",
+    "subtitle": "Pokhara • Ridge Camping",
+    "region": "Pokhara",
+    "activity": "Camping",
+    "difficulty": "Easy",
+    "distanceKm": 8.0,
+    "durationHours": 4.0,
+    "elevationGainM": 600.0,
+    "maxElevationM": 2500.0,
+    "lat": 28.2395,
+    "lng": 83.896,
+    "rating": 4.6,
+    "reviewCount": 280,
+    "tags": [
+      "Campsite"
+    ],
+    "description": "",
+    "imageUrl": null,
+    "aliases": [
+      "Panchase Hill",
+      "Panchase camping"
+    ],
+    "bestSeason": "Mar – Apr, Oct – Nov",
+    "permits": [],
+    "permitRequired": false,
+    "featured": false,
+    "difficultyNote": "Easy: a gentle ridge walk to a campsite. Good for families.",
+    "searchKeywords": [
+      "camping",
+      "campsite",
+      "hill",
+      "panchase",
+      "pokhara",
+      "ridge",
+      "trail"
+    ]
+  },
+  "ebc": {
+    "name": "Everest Base Camp Trek",
+    "subtitle": "Khumbu • Sagarmatha National Park",
+    "region": "Khumbu",
+    "activity": "Trekking",
+    "difficulty": "Hard",
+    "distanceKm": 130.0,
+    "durationHours": 288.0,
+    "elevationGainM": 2500.0,
+    "maxElevationM": 5364.0,
+    "lat": 28.0026,
+    "lng": 86.8528,
+    "rating": 4.9,
+    "reviewCount": 2600,
+    "tags": [
+      "Teahouse"
+    ],
+    "description": "",
+    "imageUrl": "assets/images/mountain_hero.jpg",
+    "aliases": [
+      "EBC",
+      "Everest Base Camp",
+      "Everest trek",
+      "Kala Patthar"
+    ],
+    "bestSeason": "Mar – May, Oct – Nov",
+    "permits": [
+      "Sagarmatha National Park permit",
+      "Khumbu local permit"
+    ],
+    "permitRequired": true,
+    "featured": true,
+    "difficultyNote": "Hard: about 12 days of walking, up to 5,364 m. Needs very good fitness and rest days to adjust to altitude.",
+    "searchKeywords": [
+      "base",
+      "camp",
+      "ebc",
+      "everest",
+      "kala",
+      "khumbu",
+      "national",
+      "park",
+      "patthar",
+      "sagarmatha",
+      "teahouse",
+      "trek",
+      "trekking"
+    ]
+  }
+}

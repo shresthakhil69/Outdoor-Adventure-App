@@ -1,4 +1,4 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
+﻿import 'package:cloud_firestore/cloud_firestore.dart';
 import '../model/trip_model.dart';
 import 'trip_repo.dart';
 
@@ -55,6 +55,20 @@ class TripRepoImplement implements TripRepo {
     return _localTrips
         .where((t) => t.userId == userId && !t.isCompleted)
         .toList();
+  }
+
+  @override
+  Future<void> deleteTrip(String tripId, String userId) async {
+    try {
+      await _firestore
+          .collection('users')
+          .doc(userId)
+          .collection('trips')
+          .doc(tripId)
+          .delete();
+    } catch (_) {}
+
+    _localTrips.removeWhere((t) => t.id == tripId);
   }
 
   @override
