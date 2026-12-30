@@ -1,0 +1,13 @@
+[
+  {"id": "ann_chame", "trailId": "annapurna", "title": "Chame Teahouses", "description": "Main village with lodges and a bakery.", "latitude": 28.5486, "longitude": 84.2386, "type": "teahouse"},
+  {"id": "ann_manang", "trailId": "annapurna", "title": "Manang Teahouse", "description": "Acclimatisation stop with lodges.", "latitude": 28.6667, "longitude": 84.0167, "type": "teahouse"},
+  {"id": "ann_water", "trailId": "annapurna", "title": "Yak Kharka Water Tap", "description": "Refill point. Treat the water.", "latitude": 28.74, "longitude": 83.98, "type": "water"},
+  {"id": "ann_highcamp", "trailId": "annapurna", "title": "Thorong High Camp", "description": "Basic shelter below the pass.", "latitude": 28.78, "longitude": 83.95, "type": "shelter"},
+  {"id": "ann_pass", "trailId": "annapurna", "title": "Thorong La Pass", "description": "Highest point, 5,416 m.", "latitude": 28.7941, "longitude": 83.9353, "type": "viewpoint"},
+  {"id": "lang_lama", "trailId": "langtang", "title": "Lama Hotel", "description": "Teahouse in the forest.", "latitude": 28.195, "longitude": 85.44, "type": "teahouse"},
+  {"id": "lang_water", "trailId": "langtang", "title": "Langtang River Crossing", "description": "Water source. Treat before drinking.", "latitude": 28.21, "longitude": 85.48, "type": "water"},
+  {"id": "lang_village", "trailId": "langtang", "title": "Langtang Village Shelter", "description": "Lodges and a rebuilt village.", "latitude": 28.2147, "longitude": 85.5167, "type": "shelter"},
+  {"id": "lang_kyanjin", "trailId": "langtang", "title": "Kyanjin Gompa", "description": "Monastery with views of Langtang Lirung.", "latitude": 28.2117, "longitude": 85.5683, "type": "viewpoint"},
+  {"id": "poon_ghorepani", "trailId": "poon-hill", "title": "Ghorepani Teahouses", "description": "Overnight stop before sunrise.", "latitude": 28.39, "longitude": 83.7, "type": "teahouse"},
+  {"id": "poon_top", "trailId": "poon-hill", "title": "Poon Hill Viewpoint", "description": "Sunrise view of Dhaulagiri and Annapurna.", "latitude": 28.4, "longitude": 83.6833, "type": "viewpoint"}
+]
